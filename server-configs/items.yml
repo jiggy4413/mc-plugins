@@ -1,0 +1,955 @@
+# ==============================================================================
+#  PrisonCore special items (crate prizes, event rewards...)
+#  Give one with:  /prisoncore give <player> <item> [amount]     (permission prisoncore.admin)
+#
+#  For SpecializedCrates: make the reward a COMMAND reward that runs
+#    prisoncore give {player} <item>
+#  (use whatever player placeholder SpecializedCrates uses), and use any item as its display icon.
+#  The item is built fresh every time with real enchants, so nothing gets lost.
+#
+#  Each item:
+#    material, name, lore, glow, amount, model-data, texture (player heads)
+#    enchants:   any enchant from enchants.yml, by its name there, with a level.
+#                Crate-only enchants (lifesteal, explosive...) work here too.
+#  Apply changes with /prisoncore reload.
+#  Formatting: & codes, &#RRGGBB, <gradient:#FF0000:#FFD700>text</gradient>, <smallcaps>
+# ==============================================================================
+
+items:
+#######################
+#LEGENDARY CRATE ITEMS#
+#######################
+
+  legend_pick:
+    material: NETHERITE_PICKAXE
+    name: "&cLegend's Pickaxe"
+    lore:
+      - "&6&oFound only in &c&oLegendary Crate"
+      - "&7-"
+      - "&eChance: &65.0%"
+    enchants:
+      efficiency: 6
+      fortune: 3
+      unbreaking: 3
+      mending: 1
+      haste: 1
+      token-finder: 1
+      explosive: 1
+      key-finder: 1
+
+
+##############
+#CUSTOM ITEMS#
+##############
+
+# ---- WINTER SET ---- #
+  frostsword:
+    material: NETHERITE_SWORD
+    show-attributes: true
+    model-data: 2001
+    unbreakable: true
+    name: "&b&lFrost Sword"
+    lore: ["", "&eFreeze: {freeze}% chance to slow your", "&etarget for 3 seconds.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      freeze: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  frostaxe:
+    material: NETHERITE_AXE
+    show-attributes: true
+    model-data: 2002
+    unbreakable: true
+    name: "&b&lFrost Axe"
+    lore: ["", "&eExecutioner: +{executioner}% damage to", "&etargets below 30% health.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      executioner: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  frostbow:
+    material: BOW
+    model-data: 2003
+    unbreakable: true
+    name: "&b&lFrost Bow"
+    lore: ["", "&eFreeze: {freeze}% chance your arrows", "&eslow the target for 3 seconds.", "&eEnder Shot: sneak while shooting to teleport", "&ewhere the arrow lands ({ender-shot}s cooldown).", "", "&7When Fully Drawn:", "&9 6-10 Arrow Damage", "", "&7A Winter Crate exclusive."]
+    enchants:
+      freeze: {1: 40, 2: 30, 3: 20, 4: 10}
+      ender-shot: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  frostscythe:
+    material: NETHERITE_HOE
+    show-attributes: true
+    model-data: 2004
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&b&lFrost Scythe"
+    lore: ["", "&eArmor Pierce: {armor-pierce}% chance a hit", "&eignores all armor and protection.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      armor-pierce: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  frostpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:frostpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lFrost Pickaxe"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  frosttrident:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:frosttrident"
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lFrost Trident"
+    lore: ["", "&eFrost Launch: {frost-launch}% chance to launch", "&eyour target into the air (3 hearts", "&eof fall damage when they land).", "", "&7A Winter Crate exclusive."]
+    enchants:
+      frost-launch: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  goldfrostsword:
+    material: NETHERITE_SWORD
+    show-attributes: true
+    model-data: 2011
+    unbreakable: true
+    name: "&6&lGolden Frost Sword"
+    lore: ["", "&eFreeze: {freeze}% chance to slow your", "&etarget for 3 seconds.", "", "&7A Winter Crate exclusive."]
+    enchants: {freeze: 5}
+
+  goldfrostaxe:
+    material: NETHERITE_AXE
+    show-attributes: true
+    model-data: 2012
+    unbreakable: true
+    name: "&6&lGolden Frost Axe"
+    lore: ["", "&eExecutioner: +{executioner}% damage to", "&etargets below 30% health.", "", "&7A Winter Crate exclusive."]
+    enchants: {executioner: 5}
+
+  goldfrostbow:
+    material: BOW
+    model-data: 2013
+    unbreakable: true
+    name: "&6&lGolden Frost Bow"
+    lore: ["", "&eFreeze: {freeze}% chance your arrows", "&eslow the target for 3 seconds.", "&eEnder Shot: sneak while shooting to teleport", "&ewhere the arrow lands ({ender-shot}s cooldown).", "", "&7When Fully Drawn:", "&9 6-10 Arrow Damage", "", "&7A Winter Crate exclusive."]
+    enchants: {freeze: 5, ender-shot: 5}
+
+  goldfrostscythe:
+    material: NETHERITE_HOE
+    show-attributes: true
+    model-data: 2014
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&6&lGolden Frost Scythe"
+    lore: ["", "&eArmor Pierce: {armor-pierce}% chance a hit", "&eignores all armor and protection.", "", "&7A Winter Crate exclusive."]
+    enchants: {armor-pierce: 5}
+
+  goldfrostpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldfrostpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Frost Pickaxe"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  goldfrosttrident:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldfrosttrident"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Frost Trident"
+    lore: ["", "&eFrost Launch: {frost-launch}% chance to launch", "&eyour target into the air (3 hearts", "&eof fall damage when they land).", "", "&7A Winter Crate exclusive."]
+    enchants:
+      frost-launch: 5
+
+  winterhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:winter_helmet"
+    equipment: "model"
+    set: winter
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lWinter Nova Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
+
+  winterchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:winter_chestplate"
+    equipment: "classicprison:winter"
+    set: winter
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lWinter Nova Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
+
+  winterleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:winter_leggings"
+    equipment: "classicprison:winter"
+    set: winter
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lWinter Nova Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
+
+  winterboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:winter_boots"
+    equipment: "classicprison:winter"
+    set: winter
+    show-attributes: true
+    unbreakable: true
+    name: "&b&lWinter Nova Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
+    enchants: {speed: 1}
+
+  goldwinterhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldwinter_helmet"
+    equipment: "model"
+    set: goldwinter
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Winter Nova Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
+
+  goldwinterchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldwinter_chestplate"
+    equipment: "classicprison:goldwinter"
+    set: goldwinter
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Winter Nova Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
+
+  goldwinterleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldwinter_leggings"
+    equipment: "classicprison:goldwinter"
+    set: goldwinter
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Winter Nova Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
+
+  goldwinterboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldwinter_boots"
+    equipment: "classicprison:goldwinter"
+    set: goldwinter
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Winter Nova Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eSpeed II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
+    enchants: {speed: 2}
+
+  # ---- Aurora ---- #
+  aurorahelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:aurora_helmet"
+    equipment: "model"
+    set: aurora
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Helmet"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  aurorachestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:aurora_chestplate"
+    equipment: "classicprison:aurora"
+    set: aurora
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Chestplate"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  auroraleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:aurora_leggings"
+    equipment: "classicprison:aurora"
+    set: aurora
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Leggings"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  auroraboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:aurora_boots"
+    equipment: "classicprison:aurora"
+    set: aurora
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Boots"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  aurorasword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:aurorasword"
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Sword"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  auroraaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:auroraaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Axe"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  aurorabow:
+    material: BOW
+    item-model: "classicprison:aurorabow"
+    unbreakable: true
+    name: "&3&lAurora Bow"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  aurorascythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:aurorascythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&3&lAurora Scythe"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  aurorapickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:aurorapickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Pickaxe"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  auroratrident:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:auroratrident"
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lAurora Trident"
+    lore: ["", "&7A Winter Crate exclusive."]
+
+  # ---- Golden Aurora ---- #
+  goldaurorahelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldaurora_helmet"
+    equipment: "model"
+    set: goldaurora
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Helmet"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldaurorachestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldaurora_chestplate"
+    equipment: "classicprison:goldaurora"
+    set: goldaurora
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Chestplate"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldauroraleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldaurora_leggings"
+    equipment: "classicprison:goldaurora"
+    set: goldaurora
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Leggings"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldauroraboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldaurora_boots"
+    equipment: "classicprison:goldaurora"
+    set: goldaurora
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Boots"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldaurorasword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldaurorasword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Sword"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldauroraaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:goldauroraaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Axe"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldaurorabow:
+    material: BOW
+    item-model: "classicprison:goldaurorabow"
+    unbreakable: true
+    name: "&6&lGolden Aurora Bow"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldaurorascythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:goldaurorascythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&6&lGolden Aurora Scythe"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldaurorapickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldaurorapickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Pickaxe"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  goldauroratrident:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldauroratrident"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Aurora Trident"
+    lore: ["", "&7A rare Winter Crate exclusive."]
+
+  # ---- Thornheart ---- #
+  thornhearthelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:thornheart_helmet"
+    equipment: "model"
+    set: thornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard I", "&7Players who hit you take 10%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  thornheartchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:thornheart_chestplate"
+    equipment: "classicprison:thornheart"
+    set: thornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard I", "&7Players who hit you take 10%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+    enchants: {thornguard: 1}
+
+  thornheartleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:thornheart_leggings"
+    equipment: "classicprison:thornheart"
+    set: thornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard I", "&7Players who hit you take 10%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  thornheartboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:thornheart_boots"
+    equipment: "classicprison:thornheart"
+    set: thornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard I", "&7Players who hit you take 10%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  thornheartsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:thornheartsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Sword"
+    lore: ["&e{rosebleed}% chance to make your", "&etarget bleed.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      rosebleed: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:thornheartaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Axe"
+    lore: ["&e+{lacerate}% damage to bleeding targets.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      lacerate: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:thornheartspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Spear"
+    lore: ["&e{impale}% chance to pin your target", "&ein place for a moment.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      impale: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:thornheartscythe"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Scythe"
+    lore: ["&eHeal {reap} hearts when you", "&ekill a player.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      reap: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:thornheartpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Pickaxe"
+    lore: ["&e{creeping-vines}% chance per block for a vine", "&eto break a trail of blocks.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      creeping-vines: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartbow:
+    material: BOW
+    item-model: "classicprison:thornheartbow"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Bow"
+    lore: ["&e{thorn-arrow}% chance for your arrows to", "&emake the target bleed.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      thorn-arrow: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  thornheartshield:
+    material: SHIELD
+    item-model: "classicprison:thornheartshield"
+    show-attributes: true
+    unbreakable: true
+    name: "&4&lThornheart Shield"
+    lore: ["&eBlocking a hit deals {thornwall} hearts", "&eback and knocks the attacker away.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      thornwall: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  # ---- Golden Thornheart ---- #
+  goldthornhearthelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldthornheart_helmet"
+    equipment: "model"
+    set: goldthornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard II", "&7Players who hit you take 20%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldthornheartchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldthornheart_chestplate"
+    equipment: "classicprison:goldthornheart"
+    set: goldthornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard II", "&7Players who hit you take 20%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+    enchants: {thornguard: 2}
+
+  goldthornheartleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldthornheart_leggings"
+    equipment: "classicprison:goldthornheart"
+    set: goldthornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard II", "&7Players who hit you take 20%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldthornheartboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldthornheart_boots"
+    equipment: "classicprison:goldthornheart"
+    set: goldthornheart
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eThornguard II", "&7Players who hit you take 20%", "&7of the damage back.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldthornheartsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldthornheartsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Sword"
+    lore: ["&e{rosebleed}% chance to make your", "&etarget bleed.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      rosebleed: 5
+
+  goldthornheartaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:goldthornheartaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Axe"
+    lore: ["&e+{lacerate}% damage to bleeding targets.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      lacerate: 5
+
+  goldthornheartspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldthornheartspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Spear"
+    lore: ["&e{impale}% chance to pin your target", "&ein place for a moment.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      impale: 5
+
+  goldthornheartscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:goldthornheartscythe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Scythe"
+    lore: ["&eHeal {reap} hearts when you", "&ekill a player.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      reap: 5
+
+  goldthornheartpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldthornheartpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Pickaxe"
+    lore: ["&e{creeping-vines}% chance per block for a vine", "&eto break a trail of blocks.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      creeping-vines: 5
+
+  goldthornheartbow:
+    material: BOW
+    item-model: "classicprison:goldthornheartbow"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Bow"
+    lore: ["&e{thorn-arrow}% chance for your arrows to", "&emake the target bleed.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      thorn-arrow: 5
+
+  goldthornheartshield:
+    material: SHIELD
+    item-model: "classicprison:goldthornheartshield"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Thornheart Shield"
+    lore: ["&eBlocking a hit deals {thornwall} hearts", "&eback and knocks the attacker away.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      thornwall: 5
+
+  # ---- Cupid ---- #
+  cupidhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:cupid_helmet"
+    equipment: "model"
+    set: cupid
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption I", "&7+2 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  cupidchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:cupid_chestplate"
+    equipment: "classicprison:cupid"
+    set: cupid
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption I", "&7+2 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+    enchants: {absorption: 1}
+
+  cupidleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:cupid_leggings"
+    equipment: "classicprison:cupid"
+    set: cupid
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption I", "&7+2 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  cupidboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:cupid_boots"
+    equipment: "classicprison:cupid"
+    set: cupid
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption I", "&7+2 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A limited Valentines Crate exclusive."]
+
+  cupidsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:cupidsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Sword"
+    lore: ["&e{lovestruck}% chance to weaken your", "&etarget for 3 seconds.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      lovestruck: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:cupidaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Axe"
+    lore: ["&e+{heartsplitter}% damage to targets", "&eat full health.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      heartsplitter: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:cupidspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Spear"
+    lore: ["&e{smitten}% chance to slow your target", "&eand speed yourself up.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      smitten: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:cupidscythe"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Scythe"
+    lore: ["&eHeal {soul-harvest}% of the damage you deal.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      soul-harvest: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:cupidpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Pickaxe"
+    lore: ["&e{lucky-charm}% chance per block to find", "&ebonus tokens or money.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      lucky-charm: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidbow:
+    material: BOW
+    item-model: "classicprison:cupidbow"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Bow"
+    lore: ["&e{cupids-arrow}% chance for your arrows to make", "&ethe target glow and slow down.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      cupids-arrow: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  cupidshield:
+    material: SHIELD
+    item-model: "classicprison:cupidshield"
+    show-attributes: true
+    unbreakable: true
+    name: "&d&lCupid Shield"
+    lore: ["&eBlocking a hit gives you {sanctuary}s", "&eof Regeneration.", "", "&7A limited Valentines Crate exclusive."]
+    enchants:
+      sanctuary: {1: 40, 2: 30, 3: 20, 4: 10}
+
+  # ---- Golden Cupid ---- #
+  goldcupidhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldcupid_helmet"
+    equipment: "model"
+    set: goldcupid
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption II", "&7+4 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldcupidchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldcupid_chestplate"
+    equipment: "classicprison:goldcupid"
+    set: goldcupid
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption II", "&7+4 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+    enchants: {absorption: 2}
+
+  goldcupidleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldcupid_leggings"
+    equipment: "classicprison:goldcupid"
+    set: goldcupid
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption II", "&7+4 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldcupidboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldcupid_boots"
+    equipment: "classicprison:goldcupid"
+    set: goldcupid
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eAbsorption II", "&7+4 hearts, back 10 seconds after", "&7you last took damage.", "", "&7Wear all 4 pieces to activate.", "&7A rare limited Valentines Crate exclusive."]
+
+  goldcupidsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldcupidsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Sword"
+    lore: ["&e{lovestruck}% chance to weaken your", "&etarget for 3 seconds.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      lovestruck: 5
+
+  goldcupidaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:goldcupidaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Axe"
+    lore: ["&e+{heartsplitter}% damage to targets", "&eat full health.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      heartsplitter: 5
+
+  goldcupidspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldcupidspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Spear"
+    lore: ["&e{smitten}% chance to slow your target", "&eand speed yourself up.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      smitten: 5
+
+  goldcupidscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:goldcupidscythe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Scythe"
+    lore: ["&eHeal {soul-harvest}% of the damage you deal.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      soul-harvest: 5
+
+  goldcupidpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldcupidpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Pickaxe"
+    lore: ["&e{lucky-charm}% chance per block to find", "&ebonus tokens or money.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      lucky-charm: 5
+
+  goldcupidbow:
+    material: BOW
+    item-model: "classicprison:goldcupidbow"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Bow"
+    lore: ["&e{cupids-arrow}% chance for your arrows to make", "&ethe target glow and slow down.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      cupids-arrow: 5
+
+  goldcupidshield:
+    material: SHIELD
+    item-model: "classicprison:goldcupidshield"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Cupid Shield"
+    lore: ["&eBlocking a hit gives you {sanctuary}s", "&eof Regeneration.", "", "&7A rare limited Valentines Crate exclusive."]
+    enchants:
+      sanctuary: 5
+
+
+
+  # ---- Agamemnon ---- #
+  agamemnonhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:agamemnon_helmet"
+    equipment: "model"
+    set: agamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Helmet"
+    lore: ["", "&7A Spring Crate exclusive."]
+
+  agamemnonchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:agamemnon_chestplate"
+    equipment: "classicprison:agamemnon"
+    set: agamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Chestplate"
+    lore: ["", "&7A Spring Crate exclusive."]
+
+  agamemnonleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:agamemnon_leggings"
+    equipment: "classicprison:agamemnon"
+    set: agamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Leggings"
+    lore: ["", "&7A Spring Crate exclusive."]
+
+  agamemnonboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:agamemnon_boots"
+    equipment: "classicprison:agamemnon"
+    set: agamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Boots"
+    lore: ["", "&7A Spring Crate exclusive."]
+
+
+
+  # ---- Tidecaller --- #
+  tidecallerhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:tidecaller_helmet"
+    equipment: "model"
+    set: tidecaller
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lTidecaller Helmet"
+    lore: ["", "&7A Summer Crate exclusive."]
+
+  tidecallerchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:tidecaller_chestplate"
+    equipment: "classicprison:tidecaller"
+    set: tidecaller
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lTidecaller Chestplate"
+    lore: ["", "&7A Summer Crate exclusive."]
+
+  tidecallerleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:tidecaller_leggings"
+    equipment: "classicprison:tidecaller"
+    set: tidecaller
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lTidecaller Leggings"
+    lore: ["", "&7A Summer Crate exclusive."]
+
+  tidecallerboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:tidecaller_boots"
+    equipment: "classicprison:tidecaller"
+    set: tidecaller
+    show-attributes: true
+    unbreakable: true
+    name: "&3&lTidecaller Boots"
+    lore: ["", "&7A Summer Crate exclusive."]

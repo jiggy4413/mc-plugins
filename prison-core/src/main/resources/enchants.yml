@@ -60,6 +60,11 @@ messages:
 
 # Extra settings for some prison enchants.
 enchant-settings:
+  frost-launch:
+    # how hard the target is thrown upward
+    launch-power: 1.35
+    # the landing always deals this many hearts of fall damage (feather falling / protection still help)
+    fall-damage-hearts: 3
   rosebleed:
     damage-per-second: 1
     seconds: 3
@@ -113,7 +118,7 @@ enchant-settings:
     seconds: 3
   freeze:
     # also works on bows: arrows that hit can slow the target
-    seconds: 2
+    seconds: 3
   executioner:
     below-health-percent: 30
   thunder:
@@ -390,7 +395,7 @@ enchants:
         - 10         # level 4
         - 12         # level 5
       icon: PACKED_ICE
-      description: ["Chance to slow your target for 2 seconds."]
+      description: ["Chance to slow your target for 3 seconds."]
       in-menu: false
 
     executioner:
@@ -458,11 +463,11 @@ enchants:
       only-for: [HOE]
       # % chance per hit to ignore armor
       strength:
-        - 0.4        # level 1
-        - 0.55       # level 2
-        - 0.7        # level 3
-        - 0.85       # level 4
-        - 1          # level 5
+        - 2          # level 1
+        - 2.75       # level 2
+        - 3.5        # level 3
+        - 4.25       # level 4
+        - 5          # level 5
       icon: TRIDENT
       description: ["Rare chance for a hit to", "ignore armor completely."]
       in-menu: false
@@ -648,6 +653,20 @@ enchants:
         - 6          # level 5
       icon: GOLDEN_APPLE
       description: ["Blocking a hit gives you Regeneration", "for a few seconds."]
+      in-menu: false
+
+    frost-launch:
+      name: Frost Launch
+      only-for: [SWORD]
+      # % chance a hit throws the target into the air; they take 3 hearts of fall damage landing
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+        - 3          # level 3
+        - 4          # level 4
+        - 5          # level 5
+      icon: PACKED_ICE
+      description: ["Chance to launch your target into the air.", "They take 3 hearts of fall damage landing."]
       in-menu: false
 
   armor:

@@ -68,9 +68,11 @@ the "Latest build" release. See README.md for commands and setup.
   back bling, all with gold versions. Gold Aurora is LIGHT gold (goldify lo/hi 0.45/0.97) and keeps the aurora
   glow colours. New Winter items sit in the winter part of items.yml (not at the bottom). Art:
   `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
-  `concepts/winter-collection.png`. Enchants and set bonus still to decide (ideas: Avalanche, Northern Lights,
-  Haste I/II).
+  `concepts/winter-collection.png`. Frost Sword: Freeze only (3 s). Frost Scythe Armor Pierce 2/2.75/3.5/4.25/5%. Frost Trident: Frost Launch
+  (1-5% chance, launches the target, landing = 3 hearts). Still to decide: pickaxes, Aurora weapons, Aurora set bonus.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added
   to it; the bundled default cosmetics.yml uses the same values. Keep server-configs/ updated when he sends a newer copy.
+  `server-configs/items.yml` and `server-configs/enchants.yml` are the latest server copies we handed over
+  (edit those, not old attachments, when he asks for changes).

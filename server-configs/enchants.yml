@@ -1,0 +1,795 @@
+# ==============================================================================
+#  PrisonCore enchants
+#  Players open the menu by right-clicking an enchanting table, or with /enchanter.
+#  Pickaxe enchants cost Tokens (found while mining). Sword and armor enchants cost PvP points
+#  (1 per kill). Apply changes with /prisoncore reload.
+#
+#  Each enchant:
+#    name          what players see
+#    vanilla       a normal Minecraft enchant to use (efficiency, sharpness...). Leave it out
+#                  for prison enchants, which PrisonCore handles itself.
+#    costs         the price of each level, level 1 first. The number of prices is the max level,
+#                  so add or remove lines to change how high it goes.
+#                  (Instead of costs you can use cost + cost-growth + max-level for a fixed
+#                  % increase per level.)
+#    strength      for prison enchants: how strong each level is, level 1 first (see each
+#                  description). Use "per-level: 2" instead for the same increase every level.
+#    only-for      limit to some items, e.g. [BOOTS]
+#    in-menu       false = crate-only: not sold in the Enchanter, only added by staff with
+#                  /enchanter apply <enchant> <level> (for crate rewards). Its levels come from
+#                  "strength:", and it has no costs.
+#    icon          item shown in the menu
+#  Set enabled: false on an enchant to hide it.
+# ==============================================================================
+
+# Right-clicking an enchanting table opens this menu instead of the normal one.
+replace-enchanting-table: true
+
+# How enchants are listed on the item (normal Minecraft enchant names are hidden so levels
+# above 10 don't show as "enchantment.level.11").
+lore-format: "&7{name} {level}"
+# Show levels as Roman numerals like vanilla (Efficiency X). false = plain numbers (Efficiency 10).
+roman-numerals: true
+
+# Fortune is Minecraft's own Fortune. To use PrisonCore's version instead (more of EVERY block
+# mined in a mine), remove "vanilla: fortune" from it and add e.g. "per-level: 2" (% per level).
+# That version only works inside PrisonCore mines when this is true:
+fortune-only-in-mines: true
+# Explosive breaks a cube this many blocks out from the mined block (1 = 3x3x3).
+explosive-radius: 1
+# Ores blown up by Explosive come out smelted (iron ore -> iron ingot, gold ore -> gold ingot).
+explosive-auto-smelt: true
+# Fortune and Explosive put blocks straight into the inventory. When it's full, drop the rest
+# on the ground (true) or lose them (false, which avoids lag from piles of items).
+drop-when-inventory-full: false
+
+currency:
+  tokens: "&eTokens"
+  pvp-points: "&cPvP Points"
+
+menu:
+  title: "<gradient:#FFAA00:#FFFF55>&lEnchanter</gradient>"
+  armor-title: "<gradient:#FFAA00:#FFFF55>&lArmor</gradient>"
+  item-title: "<gradient:#FFAA00:#FFFF55>&lUpgrade {item}</gradient>"
+
+messages:
+  inventory-full: "&cYour inventory is full!"
+
+# Extra settings for some prison enchants.
+enchant-settings:
+  frost-launch:
+    # how hard the target is thrown upward
+    launch-power: 1.35
+    # the landing always deals this many hearts of fall damage (feather falling / protection still help)
+    fall-damage-hearts: 3
+  rosebleed:
+    damage-per-second: 1
+    seconds: 3
+    # each new bleed hit on a bleeding target adds this many seconds (up to max-seconds)
+    extra-seconds: 2
+    max-seconds: 8
+  thorn-arrow:
+    damage-per-second: 1
+    seconds: 3
+    extra-seconds: 2
+    max-seconds: 8
+  impale:
+    seconds: 1.5
+    slowness-level: 4
+  lovestruck:
+    seconds: 3
+  smitten:
+    seconds: 2
+  cupids-arrow:
+    glow-seconds: 5
+    slow-seconds: 2
+  thornwall:
+    knockback: 0.6
+  sanctuary:
+    cooldown-seconds: 8
+  creeping-vines:
+    # how many blocks the vine breaks
+    blocks: 8
+  lucky-charm:
+    # each find is tokens or money (50/50)
+    tokens: 25
+    money: 2500
+  key-finder:
+    # After finding a key, no more keys for this long, and never more than max-per-day keys a day,
+    # so fast pickaxes can't farm keys. (Explosive blocks never find keys.)
+    cooldown-minutes: 15
+    max-per-day: 6
+    # The console command that gives each level's key. Test them in the console first and
+    # use your crate names from SpecializedCrates.
+    commands:
+      - "scrates givekey {player} ClassicCrate 1"
+      - "scrates givekey {player} MegaCrate 1"
+      - "scrates givekey {player} LegendaryCrate 1"
+    key-names: ["&7a Classic Key", "&da Mega Key", "&6a Legendary Key"]
+    message: "&6&lKEY FINDER! &7You found {key}&7!"
+  money-finder:
+    # % chance per block mined (in a mine) to find money.
+    chance-percent: 0.5
+  bleed:
+    damage-per-second: 1
+    seconds: 3
+  freeze:
+    seconds: 3
+  executioner:
+    below-health-percent: 30
+  thunder:
+    bonus-damage: 3
+  bounty-hunter:
+    # No tokens for killing the same player again within this many seconds.
+    same-player-cooldown-seconds: 300
+  last-stand:
+    below-health-percent: 25
+    cooldown-seconds: 60
+  absorption:
+    # The extra hearts come back this long after the wearer last took damage (not during a fight).
+    refill-after-seconds: 10
+  thornguard:
+    # Action bar shown to the attacker when their hit is sent back ("" = none).
+    message: "&cThornguard!"
+  swiftness:
+    speed-level: 2
+    seconds: 3
+  armor-pierce:
+    message: "&b&lARMOR PIERCED!"
+  ender-shot:
+    only-while-sneaking: true
+    cooldown-seconds: 10
+
+enchants:
+  pickaxe:
+    efficiency:
+      name: Efficiency
+      vanilla: efficiency
+      icon: SUGAR
+      description: ["Mine faster.", "Levels 6-10 go past normal Minecraft.", "Efficiency X + Haste III mines every block instantly."]
+      costs:
+        - 500        # level 1
+        - 750        # level 2
+        - 1125       # level 3
+        - 1688       # level 4
+        - 2531       # level 5
+        - 3797       # level 6
+        - 5695       # level 7
+        - 8543       # level 8
+        - 12814      # level 9
+        - 19222      # level 10
+
+    fortune:
+      name: Fortune
+      vanilla: fortune
+      icon: DIAMOND
+      description: ["Minecraft's Fortune: more drops from", "coal, diamond, emerald, redstone and lapis ore."]
+      costs:
+        - 2000       # level 1
+        - 8000       # level 2
+        - 25000      # level 3
+    unbreaking:
+      name: Unbreaking
+      vanilla: unbreaking
+      icon: ANVIL
+      description: ["Your pickaxe lasts longer."]
+      costs:
+        - 15         # level 1
+        - 20         # level 2
+        - 26         # level 3
+    mending:
+      name: Mending
+      vanilla: mending
+      icon: EXPERIENCE_BOTTLE
+      description: ["XP repairs your pickaxe."]
+      costs:
+        - 2500       # level 1
+    token-finder:
+      name: Token Finder
+      # % more chance to find tokens
+      strength:
+        - 40         # level 1
+        - 80         # level 2
+        - 120        # level 3
+        - 160        # level 4
+        - 200        # level 5 (x3)
+      icon: SUNFLOWER
+      description: ["Find tokens more often.", "+40% chance per level (x3 at level 5)."]
+      costs:
+        - 500        # level 1
+        - 1500       # level 2
+        - 4000       # level 3
+        - 10000      # level 4
+        - 25000      # level 5
+
+    explosive:
+      name: Explosive
+      # % chance per block mined to blow up the blocks around it
+      strength:
+        - 1          # level 1: about every 100 blocks
+        - 10         # level 2: about every 10 blocks
+      icon: TNT
+      description: ["Chance to blow up the blocks", "around the one you mine.", "Level 1: about every 100 blocks.", "Level 2: about every 10 blocks."]
+      costs:
+        - 5000       # level 1
+        - 50000      # level 2
+
+    haste:
+      name: Haste
+      icon: GOLDEN_PICKAXE
+      description: ["Haste while holding the pickaxe."]
+      costs:
+        - 500        # level 1
+        - 1500       # level 2
+        - 4500       # level 3
+
+    key-finder:
+      name: Key Finder
+      slot: 31
+      # % chance per block (0.025 = about 1 in 4,000 blocks)
+      strength:
+        - 0.025      # level 1
+        - 0.025      # level 2
+        - 0.025      # level 3
+      icon: TRIPWIRE_HOOK
+      description: ["Rare chance to find a crate key while mining.", "Level 1: Classic key. Level 2: Mega key.", "Level 3: Legendary key.", "At most one key every 15 minutes, 6 a day."]
+      costs:
+        - 10000      # level 1
+        - 50000      # level 2
+        - 150000     # level 3
+
+    money-finder:
+      name: Money Finder
+      # money per find (the chance is enchant-settings.money-finder.chance-percent)
+      strength:
+        - 1000       # level 1
+        - 2500       # level 2
+        - 5000       # level 3
+      icon: GOLD_NUGGET
+      description: ["Small chance to find bonus money while mining.", "$1,000 / $2,500 / $5,000 per find."]
+      in-menu: false
+
+    xp-boost:
+      name: XP Boost
+      # % chance per block for 1 XP
+      strength:
+        - 10         # level 1
+        - 20         # level 2
+        - 30         # level 3
+      icon: EXPERIENCE_BOTTLE
+      description: ["Chance to get XP from every block mined.", "Works with Mending."]
+      in-menu: false
+
+    # ---- Valentines pickaxes (crate-only; regular I-IV, gold V) ---- #
+    creeping-vines:
+      name: Creeping Vines
+      only-for: [PICKAXE]
+      # % chance per block for a vine to break a trail of blocks next to it
+      strength:
+        - 0.5        # level 1
+        - 0.75       # level 2
+        - 1          # level 3
+        - 1.25       # level 4
+        - 1.5        # level 5
+      icon: VINE
+      description: ["Chance for a vine to creep out and", "break a trail of blocks."]
+      in-menu: false
+
+    lucky-charm:
+      name: Lucky Charm
+      only-for: [PICKAXE]
+      # % chance per block to find bonus tokens or money
+      strength:
+        - 0.2        # level 1
+        - 0.3        # level 2
+        - 0.4        # level 3
+        - 0.5        # level 4
+        - 0.6        # level 5
+      icon: PINK_DYE
+      description: ["Chance to find bonus tokens", "or money while mining."]
+      in-menu: false
+
+  sword:
+    sharpness:
+      name: Sharpness
+      only-for: [SWORD, AXE, HOE]
+      vanilla: sharpness
+      icon: IRON_SWORD
+      description: ["More damage.", "Level 6 is one past normal Minecraft."]
+      costs:
+        - 2          # level 1
+        - 3          # level 2
+        - 4          # level 3
+        - 5          # level 4
+        - 7          # level 5
+        - 9          # level 6
+    fire-aspect:
+      name: Fire Aspect
+      only-for: [SWORD, AXE, HOE]
+      vanilla: fire_aspect
+      icon: BLAZE_POWDER
+      description: ["Sets your target on fire."]
+      costs:
+        - 15         # level 1
+        - 30         # level 2
+    knockback:
+      name: Knockback
+      only-for: [SWORD, AXE, HOE]
+      vanilla: knockback
+      icon: PISTON
+      description: ["Knocks your target back."]
+      costs:
+        - 10         # level 1
+        - 20         # level 2
+    looting:
+      name: Looting
+      only-for: [SWORD, AXE, HOE]
+      vanilla: looting
+      icon: GOLD_INGOT
+      description: ["More drops from mobs."]
+      costs:
+        - 10         # level 1
+        - 20         # level 2
+        - 40         # level 3
+
+    unbreaking:
+      name: Unbreaking
+      vanilla: unbreaking
+      icon: ANVIL
+      description: ["Your sword lasts longer."]
+      costs:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+    mending:
+      name: Mending
+      vanilla: mending
+      icon: EXPERIENCE_BOTTLE
+      description: ["XP repairs your sword."]
+      costs:
+        - 25         # level 1
+
+    lifesteal:
+      name: Lifesteal
+      # % of damage dealt that heals you
+      strength:
+        - 3          # level 1
+        - 6          # level 2
+        - 9          # level 3
+      icon: REDSTONE
+      description: ["Heal for part of the damage you deal.", "3% / 6% / 9%."]
+      in-menu: false
+
+    bleed:
+      name: Bleed
+      # % chance per hit
+      strength:
+        - 5          # level 1
+        - 8          # level 2
+        - 12         # level 3
+      icon: RED_DYE
+      description: ["Chance to make your target bleed", "for half a heart a second, 3 seconds."]
+      in-menu: false
+
+    freeze:
+      name: Freeze
+      # % chance per hit
+      strength:
+        - 4          # level 1
+        - 6          # level 2
+        - 8          # level 3
+        - 10         # level 4
+        - 12         # level 5
+      icon: PACKED_ICE
+      description: ["Chance to slow your target for 3 seconds."]
+      in-menu: false
+
+    executioner:
+      name: Executioner
+      # % more damage to low-health targets
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: IRON_AXE
+      description: ["More damage to targets below 30% health.", "+10% / +15% / +20% / +25% / +30%."]
+      in-menu: false
+
+    thunder:
+      name: Thunder
+      # % chance per hit
+      strength:
+        - 2          # level 1
+        - 4          # level 2
+        - 6          # level 3
+      icon: TRIDENT
+      description: ["Rare chance to strike lightning", "for 1.5 hearts of bonus damage."]
+      in-menu: false
+
+    bounty-hunter:
+      name: Bounty Hunter
+      # tokens per kill
+      strength:
+        - 10         # level 1
+        - 25         # level 2
+        - 50         # level 3
+      icon: SUNFLOWER
+      description: ["Earn tokens for every player kill.", "10 / 25 / 50 tokens."]
+      in-menu: false
+
+    head-hunter:
+      name: Head Hunter
+      # % chance per kill
+      strength:
+        - 10         # level 1
+        - 20         # level 2
+        - 30         # level 3
+      icon: PLAYER_HEAD
+      description: ["Chance to drop your victim's head."]
+      in-menu: false
+
+    swiftness:
+      name: Swiftness
+      only-for: [SWORD]
+      # % chance per hit to get Speed (level and seconds in enchant-settings)
+      strength:
+        - 7          # level 1
+        - 9          # level 2
+        - 11         # level 3
+        - 13         # level 4
+        - 15         # level 5
+      icon: SUGAR
+      description: ["Chance to gain Speed II for 3 seconds", "when you hit something."]
+      in-menu: false
+
+    armor-pierce:
+      name: Armor Pierce
+      only-for: [HOE]
+      # % chance per hit to ignore armor
+      strength:
+        - 2          # level 1
+        - 2.75       # level 2
+        - 3.5        # level 3
+        - 4.25       # level 4
+        - 5          # level 5
+      icon: TRIDENT
+      description: ["Rare chance for a hit to", "ignore armor completely."]
+      in-menu: false
+
+    ender-shot:
+      name: Ender Shot
+      only-for: [BOW]
+      # cooldown in seconds at each level
+      strength:
+        - 24         # level 1
+        - 20         # level 2
+        - 16         # level 3
+        - 13         # level 4
+        - 10         # level 5
+      icon: ENDER_PEARL
+      description: ["Sneak while shooting: you teleport", "where the arrow lands."]
+      in-menu: false
+      
+    # ---- Valentines weapons (crate-only; regular I-IV, gold V) ---- #
+    rosebleed:
+      name: Rosebleed
+      only-for: [SWORD]
+      # % chance to make the target bleed (hits on a bleeding target make it last longer)
+      strength:
+        - 4          # level 1
+        - 6          # level 2
+        - 8          # level 3
+        - 10         # level 4
+        - 12         # level 5
+      icon: ROSE_BUSH
+      description: ["Chance to make your target bleed.", "Hitting a bleeding target makes it last longer."]
+      in-menu: false
+
+    lacerate:
+      name: Lacerate
+      only-for: [AXE]
+      # % more damage to bleeding targets
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: IRON_AXE
+      description: ["More damage to bleeding targets."]
+      in-menu: false
+
+    impale:
+      name: Impale
+      only-for: [SWORD]
+      # % chance to pin the target in place (heavy Slowness)
+      strength:
+        - 4          # level 1
+        - 6          # level 2
+        - 8          # level 3
+        - 10         # level 4
+        - 12         # level 5
+      icon: POINTED_DRIPSTONE
+      description: ["Chance to pin your target in place", "for a moment."]
+      in-menu: false
+
+    reap:
+      name: Reap
+      only-for: [HOE]
+      # hearts healed when you kill a player
+      strength:
+        - 1          # level 1
+        - 1.5        # level 2
+        - 2          # level 3
+        - 2.5        # level 4
+        - 3          # level 5
+      icon: WITHER_SKELETON_SKULL
+      description: ["Heal when you kill a player."]
+      in-menu: false
+
+    thorn-arrow:
+      name: Thorn Arrow
+      only-for: [BOW]
+      # % chance for an arrow to make the target bleed
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: TIPPED_ARROW
+      description: ["Chance for your arrows to", "make the target bleed."]
+      in-menu: false
+
+    thornwall:
+      name: Thornwall
+      only-for: [SHIELD]
+      # hearts of damage to an attacker whose hit you block (plus knockback)
+      strength:
+        - 1          # level 1
+        - 1.5        # level 2
+        - 2          # level 3
+        - 2.5        # level 4
+        - 3          # level 5
+      icon: SWEET_BERRIES
+      description: ["Blocking a hit hurts the attacker", "and knocks them back."]
+      in-menu: false
+
+    lovestruck:
+      name: Lovestruck
+      only-for: [SWORD]
+      # % chance to charm the target (Weakness for a few seconds)
+      strength:
+        - 4          # level 1
+        - 6          # level 2
+        - 8          # level 3
+        - 10         # level 4
+        - 12         # level 5
+      icon: PINK_TULIP
+      description: ["Chance to charm your target,", "weakening their hits for a while."]
+      in-menu: false
+
+    heartsplitter:
+      name: Heartsplitter
+      only-for: [AXE]
+      # % more damage to a target at full health
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: GOLDEN_AXE
+      description: ["More damage to a target", "at full health."]
+      in-menu: false
+
+    smitten:
+      name: Smitten
+      only-for: [SWORD]
+      # % chance to slow the target and give yourself Speed
+      strength:
+        - 4          # level 1
+        - 6          # level 2
+        - 8          # level 3
+        - 10         # level 4
+        - 12         # level 5
+      icon: SUGAR
+      description: ["Chance to slow your target and", "speed yourself up."]
+      in-menu: false
+
+    soul-harvest:
+      name: Soul Harvest
+      only-for: [HOE]
+      # % of the damage you deal healed back
+      strength:
+        - 2          # level 1
+        - 3          # level 2
+        - 4          # level 3
+        - 5          # level 4
+        - 6          # level 5
+      icon: GHAST_TEAR
+      description: ["Heal for part of the damage you deal."]
+      in-menu: false
+
+    cupids-arrow:
+      name: Cupid's Arrow
+      only-for: [BOW]
+      # % chance for an arrow to make the target glow and slow down
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: SPECTRAL_ARROW
+      description: ["Chance for your arrows to make the", "target glow and slow down."]
+      in-menu: false
+
+    sanctuary:
+      name: Sanctuary
+      only-for: [SHIELD]
+      # seconds of Regeneration after blocking a hit (once every 8 seconds)
+      strength:
+        - 2          # level 1
+        - 3          # level 2
+        - 4          # level 3
+        - 5          # level 4
+        - 6          # level 5
+      icon: GOLDEN_APPLE
+      description: ["Blocking a hit gives you Regeneration", "for a few seconds."]
+      in-menu: false
+
+    frost-launch:
+      name: Frost Launch
+      only-for: [SWORD]
+      # % chance a hit throws the target into the air; they take 3 hearts of fall damage landing
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+        - 3          # level 3
+        - 4          # level 4
+        - 5          # level 5
+      icon: PACKED_ICE
+      description: ["Chance to launch your target into the air.", "They take 3 hearts of fall damage landing."]
+      in-menu: false
+
+  armor:
+    protection:
+      name: Protection
+      vanilla: protection
+      icon: SHIELD
+      description: ["Take less damage.", "Level 6 is one past normal Minecraft."]
+      costs:
+        - 3          # level 1
+        - 4          # level 2
+        - 7          # level 3
+        - 10         # level 4
+        - 15         # level 5
+        - 23         # level 6
+    fire-protection:
+      name: Fire Protection
+      vanilla: fire_protection
+      icon: MAGMA_CREAM
+      description: ["Take less fire and lava damage.", "Level 6 is two past normal Minecraft."]
+      costs:
+        - 3          # level 1
+        - 4          # level 2
+        - 7          # level 3
+        - 10         # level 4
+        - 15         # level 5
+        - 23         # level 6
+    blast-protection:
+      name: Blast Protection
+      vanilla: blast_protection
+      icon: TNT
+      description: ["Take less explosion damage.", "Level 6 is two past normal Minecraft."]
+      costs:
+        - 3          # level 1
+        - 4          # level 2
+        - 7          # level 3
+        - 10         # level 4
+        - 15         # level 5
+        - 23         # level 6
+    thorns:
+      name: Thorns
+      vanilla: thorns
+      icon: CACTUS
+      description: ["Hurts players who hit you."]
+      costs:
+        - 15         # level 1
+        - 30         # level 2
+        - 60         # level 3
+    feather-falling:
+      name: Feather Falling
+      vanilla: feather_falling
+      only-for: [BOOTS]
+      icon: FEATHER
+      description: ["Less fall damage."]
+      costs:
+        - 5          # level 1
+        - 8          # level 2
+        - 11         # level 3
+        - 17         # level 4
+    aqua-affinity:
+      name: Aqua Affinity
+      vanilla: aqua_affinity
+      only-for: [HELMET]
+      icon: PRISMARINE_CRYSTALS
+      description: ["Mine at normal speed underwater."]
+      costs:
+        - 10         # level 1
+    unbreaking:
+      name: Unbreaking
+      vanilla: unbreaking
+      icon: ANVIL
+      description: ["Your armor lasts longer."]
+      costs:
+        - 2          # level 1
+        - 3          # level 2
+        - 3          # level 3
+    mending:
+      name: Mending
+      vanilla: mending
+      icon: EXPERIENCE_BOTTLE
+      description: ["XP repairs your armor."]
+      costs:
+        - 25         # level 1
+
+    dodge:
+      name: Dodge
+      only-for: [CHESTPLATE]
+      # % chance per hit
+      strength:
+        - 3          # level 1
+        - 6          # level 2
+        - 9          # level 3
+      icon: PHANTOM_MEMBRANE
+      description: ["Chance to take no damage from a player's hit.", "3% / 6% / 9%."]
+      in-menu: false
+
+    last-stand:
+      name: Last Stand
+      only-for: [LEGGINGS]
+      # seconds the boost lasts
+      strength:
+        - 3          # level 1
+        - 5          # level 2
+        - 7          # level 3
+      icon: TOTEM_OF_UNDYING
+      description: ["Strength and Resistance when you drop", "below 25% health (once a minute)."]
+      in-menu: false
+
+    speed:
+      name: Speed
+      only-for: [BOOTS]
+      # Speed level while worn
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+      icon: RABBIT_FOOT
+      description: ["Speed while wearing these boots."]
+      in-menu: false
+
+    absorption:
+      name: Absorption
+      only-for: [CHESTPLATE]
+      # Absorption level while the full set is worn (I = 2 extra hearts, II = 4)
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+      icon: GOLDEN_APPLE
+      description: ["Extra absorption hearts while the full set is worn.", "They come back 10 seconds after you last took damage."]
+      in-menu: false
+
+    thornguard:
+      name: Thornguard
+      only-for: [CHESTPLATE]
+      # % of a melee hit's damage sent back to the player who hit you
+      strength:
+        - 10         # level 1
+        - 20         # level 2
+      icon: ROSE_BUSH
+      description: ["Players who hit you take part of", "the damage back. 10% / 20%."]
+      in-menu: false

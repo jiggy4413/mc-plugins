@@ -29,7 +29,7 @@ import org.bukkit.scheduler.BukkitRunnable;
  * The Valentines weapon enchants (crate-only, 5 levels each; the strength per level is in enchants.yml).
  * Thornheart: Rosebleed (sword), Lacerate (axe), Impale (spear), Reap (scythe), Thorn Arrow (bow), Thornwall (shield).
  * Cupid: Lovestruck (sword), Heartsplitter (axe), Smitten (spear), Soul Harvest (scythe), Cupid's Arrow (bow),
- * Sanctuary (shield). The pickaxe ones (Creeping Vines, Lucky Charm) are with the other pickaxe enchants.
+ * Sanctuary (shield). Winter: Frost Launch (Frost Trident). The pickaxe ones (Creeping Vines, Lucky Charm) are with the other pickaxe enchants.
  */
 public final class WeaponEnchants implements Listener {
 
@@ -37,6 +37,8 @@ public final class WeaponEnchants implements Listener {
     /** Who is bleeding from Rosebleed / Thorn Arrow, and until when (Lacerate hits these harder). */
     private final Map<UUID, Long> bleedingUntil = new HashMap<UUID, Long>();
     private final Map<UUID, Long> sanctuaryAt = new HashMap<UUID, Long>();
+    /** Who Frost Launch threw into the air, and until when their landing counts. */
+    private final Map<UUID, Long> launched = new HashMap<UUID, Long>();
 
     public WeaponEnchants(Enchants enchants) {
         this.enchants = enchants;
@@ -184,6 +186,28 @@ public final class WeaponEnchants implements Listener {
             effect(p, PotionEffectType.SPEED, secs, 0);
             p.getWorld().playSound(p.getLocation(), Sound.ENTITY_PHANTOM_FLAP, 0.6f, 1.8f);
         }
+        int launch = held(p, "frost-launch");
+        if (launch > 0 && roll(strength("frost-launch", launch))) {
+            final double power = settings("frost-launch").getDouble("launch-power", 1.35);
+            final LivingEntity t = target;
+            // next tick, so the hit's own knockback can't overwrite the launch
+            org.bukkit.Bukkit.getScheduler().runTask(enchants.plugin(), new Runnable() {
+                @Override
+                public void run() {
+                    if (t.isValid() && !t.isDead()) {
+                        org.bukkit.util.Vector v = t.getVelocity();
+                        t.setVelocity(new org.bukkit.util.Vector(v.getX() * 0.3, power, v.getZ() * 0.3));
+                        t.setFallDistance(0f);
+                    }
+                }
+            });
+            launched.put(target.getUniqueId(), System.currentTimeMillis() + 8000L);
+            target.getWorld().spawnParticle(Particle.SNOWFLAKE, target.getLocation().add(0, 0.5, 0), 30, 0.4, 0.3, 0.4, 0.05);
+            target.getWorld().playSound(target.getLocation(), Sound.BLOCK_POWDER_SNOW_BREAK, 1f, 0.7f);
+            if (target instanceof Player) {
+                enchants.actionBar((Player) target, "&bYou've been launched!");
+            }
+        }
         int soul = held(p, "soul-harvest");
         if (soul > 0) {
             double heal = event.getFinalDamage() * strength("soul-harvest", soul) / 100.0;
@@ -290,8 +314,22 @@ public final class WeaponEnchants implements Listener {
         }
     }
 
+    /** Frost Launch: the landing after a launch always deals the set fall damage (3 hearts by default). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onLand(EntityDamageEvent event) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.FALL) {
+            return;
+        }
+        Long until = launched.remove(event.getEntity().getUniqueId());
+        if (until == null || until < System.currentTimeMillis()) {
+            return;
+        }
+        event.setDamage(settings("frost-launch").getDouble("fall-damage-hearts", 3) * 2);
+    }
+
     @EventHandler
     public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+        launched.remove(event.getPlayer().getUniqueId());
         bleedingUntil.remove(event.getPlayer().getUniqueId());
         sanctuaryAt.remove(event.getPlayer().getUniqueId());
     }
