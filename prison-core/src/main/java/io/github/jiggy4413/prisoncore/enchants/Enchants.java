@@ -535,8 +535,8 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
     }
 
     /**
-     * Creeping Vines (crate pickaxes): sometimes a vine creeps out from the mined block and breaks a short,
-     * winding trail of blocks next to it (only inside the same mine). Drops go to the inventory like Explosive.
+     * Creeping Vines (crate pickaxes): sometimes vines creep out from the mined block, each breaking a winding
+     * trail of blocks (vines x blocks in enchant-settings) (only inside the same mine). Drops go to the inventory like Explosive.
      */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onVines(BlockBreakEvent event) {
@@ -555,29 +555,38 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
             return;
         }
         org.bukkit.configuration.ConfigurationSection s = config.getConfigurationSection("enchant-settings.creeping-vines");
-        int length = Math.max(1, Math.min(32, s == null ? 8 : s.getInt("blocks", 8)));
+        int length = Math.max(1, Math.min(32, s == null ? 10 : s.getInt("blocks", 10)));
+        int vines = Math.max(1, Math.min(8, s == null ? 3 : s.getInt("vines", 3)));
         ItemStack tool = p.getInventory().getItemInMainHand();
         boolean smelt = config.getBoolean("explosive-auto-smelt", true) || (autoSmelt != null && autoSmelt.test(p));
         List<ItemStack> items = new ArrayList<ItemStack>();
         int[][] dirs = {{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 1, 0}};
         int broken = 0;
-        int tries = 0;
-        Block cur = at;
-        while (broken < length && tries++ < length * 6) {
-            int[] dir = dirs[ThreadLocalRandom.current().nextInt(dirs.length)];
-            Block b = cur.getRelative(dir[0], dir[1], dir[2]);
-            if (b.getType().isAir() || b.getType() == Material.BEDROCK
-                    || !m.contains(b.getWorld(), b.getX(), b.getY(), b.getZ())) {
-                continue;
+        for (int v = 0; v < vines; v++) {
+            Block cur = at;
+            for (int step = 0; step < length; step++) {
+                // grow into a solid neighbour of the vine's tip (never stalls on air it already cleared)
+                List<Block> next = new ArrayList<Block>();
+                for (int[] dir : dirs) {
+                    Block b = cur.getRelative(dir[0], dir[1], dir[2]);
+                    if (!b.getType().isAir() && b.getType() != Material.BEDROCK
+                            && m.contains(b.getWorld(), b.getX(), b.getY(), b.getZ())) {
+                        next.add(b);
+                    }
+                }
+                if (next.isEmpty()) {
+                    break;
+                }
+                Block b = next.get(ThreadLocalRandom.current().nextInt(next.size()));
+                for (ItemStack drop : b.getDrops(tool)) {
+                    items.add(smelt ? smelted(drop) : drop.clone());
+                }
+                b.getWorld().spawnParticle(org.bukkit.Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 6, 0.3, 0.3, 0.3,
+                        Material.OAK_LEAVES.createBlockData());
+                b.setType(Material.AIR, false);
+                broken++;
+                cur = b;
             }
-            for (ItemStack drop : b.getDrops(tool)) {
-                items.add(smelt ? smelted(drop) : drop.clone());
-            }
-            b.getWorld().spawnParticle(org.bukkit.Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 6, 0.3, 0.3, 0.3,
-                    Material.OAK_LEAVES.createBlockData());
-            b.setType(Material.AIR, false);
-            broken++;
-            cur = b;
         }
         if (broken > 0) {
             mines.blocksChanged(m, broken);

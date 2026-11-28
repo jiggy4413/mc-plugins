@@ -151,7 +151,7 @@ public final class WeaponEnchants implements Listener {
         int split = held(p, "heartsplitter");
         if (split > 0) {
             double max = target.getAttribute(Attribute.MAX_HEALTH).getValue();
-            if (target.getHealth() >= max - 0.01) {
+            if (target.getHealth() >= max * settings("heartsplitter").getDouble("above-health-percent", 75) / 100.0 - 0.01) {
                 event.setDamage(event.getDamage() * (1 + strength("heartsplitter", split) / 100.0));
                 target.getWorld().spawnParticle(Particle.HEART, target.getLocation().add(0, 2, 0), 3, 0.3, 0.2, 0.3);
             }

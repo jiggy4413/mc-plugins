@@ -98,7 +98,7 @@ enchant-settings:
     extra-seconds: 2
     max-seconds: 8
   impale:
-    seconds: 1.5
+    seconds: 2
     slowness-level: 4
   lovestruck:
     seconds: 3
@@ -109,15 +109,19 @@ enchant-settings:
     slow-seconds: 2
   thornwall:
     knockback: 0.6
+  heartsplitter:
+    # the bonus works while the target has at least this much of their health
+    above-health-percent: 75
   sanctuary:
     cooldown-seconds: 8
   creeping-vines:
-    # how many blocks the vine breaks
-    blocks: 8
+    # how many vines grow out of the mined block, and how many blocks each one breaks
+    vines: 3
+    blocks: 10
   lucky-charm:
     # each find is tokens or money (50/50)
-    tokens: 25
-    money: 2500
+    tokens: 500
+    money: 100000
   key-finder:
     # After finding a key, no more keys for this long, and never more than max-per-day keys a day,
     # so fast pickaxes can't farm keys. (Explosive blocks never find keys.)
@@ -290,15 +294,15 @@ enchants:
     creeping-vines:
       name: Creeping Vines
       only-for: [PICKAXE]
-      # % chance per block for a vine to break a trail of blocks next to it
+      # % chance per block for vines to creep out and break trails of blocks (3 vines x 10 blocks by default)
       strength:
-        - 0.5        # level 1
-        - 0.75       # level 2
-        - 1          # level 3
-        - 1.25       # level 4
-        - 1.5        # level 5
+        - 1          # level 1
+        - 1.5        # level 2
+        - 2          # level 3
+        - 2.5        # level 4
+        - 3          # level 5
       icon: VINE
-      description: ["Chance for a vine to creep out and", "break a trail of blocks."]
+      description: ["Chance for vines to creep out and", "break trails of blocks."]
       in-menu: false
 
     lucky-charm:
@@ -628,7 +632,7 @@ enchants:
     heartsplitter:
       name: Heartsplitter
       only-for: [AXE]
-      # % more damage to a target at full health
+      # % more damage to a target above 75% health
       strength:
         - 10         # level 1
         - 15         # level 2
@@ -636,7 +640,7 @@ enchants:
         - 25         # level 4
         - 30         # level 5
       icon: GOLDEN_AXE
-      description: ["More damage to a target", "at full health."]
+      description: ["More damage to a target", "above 75% health."]
       in-menu: false
 
     smitten:

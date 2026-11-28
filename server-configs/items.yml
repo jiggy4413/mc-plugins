@@ -538,7 +538,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&4&lThornheart Pickaxe"
-    lore: ["&e{creeping-vines}% chance per block for a vine", "&eto break a trail of blocks.", "", "&7A limited Valentines Crate exclusive."]
+    lore: ["&e{creeping-vines}% chance per block for vines", "&eto break trails of blocks.", "", "&7A limited Valentines Crate exclusive."]
     enchants:
       creeping-vines: {1: 40, 2: 30, 3: 20, 4: 10}
 
@@ -650,7 +650,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Thornheart Pickaxe"
-    lore: ["&e{creeping-vines}% chance per block for a vine", "&eto break a trail of blocks.", "", "&7A rare limited Valentines Crate exclusive."]
+    lore: ["&e{creeping-vines}% chance per block for vines", "&eto break trails of blocks.", "", "&7A rare limited Valentines Crate exclusive."]
     enchants:
       creeping-vines: 5
 
@@ -732,7 +732,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&d&lCupid Axe"
-    lore: ["&e+{heartsplitter}% damage to targets", "&eat full health.", "", "&7A limited Valentines Crate exclusive."]
+    lore: ["&e+{heartsplitter}% damage to targets", "&eabove 75% health.", "", "&7A limited Valentines Crate exclusive."]
     enchants:
       heartsplitter: {1: 40, 2: 30, 3: 20, 4: 10}
 
@@ -844,7 +844,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Cupid Axe"
-    lore: ["&e+{heartsplitter}% damage to targets", "&eat full health.", "", "&7A rare limited Valentines Crate exclusive."]
+    lore: ["&e+{heartsplitter}% damage to targets", "&eabove 75% health.", "", "&7A rare limited Valentines Crate exclusive."]
     enchants:
       heartsplitter: 5
 
