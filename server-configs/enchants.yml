@@ -141,7 +141,7 @@ enchant-settings:
   armor-pierce:
     message: "&b&lARMOR PIERCED!"
     # a player can pierce armor at most once every this many seconds
-    cooldown-seconds: 10
+    cooldown-seconds: 20
   ender-shot:
     only-while-sneaking: true
     cooldown-seconds: 10
@@ -469,11 +469,11 @@ enchants:
       only-for: [HOE]
       # % chance per hit to ignore armor
       strength:
-        - 1          # level 1
-        - 1.5        # level 2
-        - 2          # level 3
-        - 2.5        # level 4
-        - 3          # level 5
+        - 2          # level 1
+        - 2.75       # level 2
+        - 3.5        # level 3
+        - 4.25       # level 4
+        - 5          # level 5
       icon: TRIDENT
       description: ["Rare chance for a hit to", "ignore armor completely."]
       in-menu: false

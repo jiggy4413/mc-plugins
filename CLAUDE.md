@@ -68,7 +68,7 @@ the "Latest build" release. See README.md for commands and setup.
   back bling, all with gold versions. Gold Aurora is LIGHT gold (goldify lo/hi 0.45/0.97) and keeps the aurora
   glow colours. New Winter items sit in the winter part of items.yml (not at the bottom). Art:
   `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
-  `concepts/winter-collection.png`. Frost Sword: Freeze only (3 s). Frost Scythe Armor Pierce 1/1.5/2/2.5/3% with a 10 s cooldown. Frost Trident: Frost Launch
+  `concepts/winter-collection.png`. Frost Sword: Freeze only (3 s). Frost Scythe Armor Pierce 2/2.75/3.5/4.25/5% with a 20 s cooldown. Frost Trident: Frost Launch
   (1-5% chance, launches the target, landing = 3 hearts). Frost Pickaxe: Blizzard (0.1-0.3% per block, 5 s of double drops). Still to decide: Aurora weapons, Aurora set bonus.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
