@@ -70,3 +70,6 @@ the "Latest build" release. See README.md for commands and setup.
   `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
   `concepts/winter-collection.png`. Enchants and set bonus still to decide (ideas: Avalanche, Northern Lights,
   Haste I/II).
+- The server's cosmetics.yml position settings (server owner, Nov 2026): `rider-up: -0.5` (keep this line in
+  every cosmetics.yml you hand over; the old server copy didn't have it). When editing the owner's cosmetics.yml,
+  start from his latest copy and never drop or reset his position/size values.
