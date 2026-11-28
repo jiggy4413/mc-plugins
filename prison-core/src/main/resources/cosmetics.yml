@@ -93,6 +93,10 @@ back-offset: 0.32
 # rider-up: with PacketEvents (normal), the back bling rides on top of the player's head and is moved
 # down by this much (negative = down) to sit on the back. It follows the player with no delay.
 rider-up: -0.5
+# Should players see their own back bling (in F5)? Off by default: their game turns their own body instantly,
+# so on a fast turn their own back bling trails for a moment (and peeks into view in first person). Other
+# players always see it, and it lines up for them.
+show-to-self: false
 # Without PacketEvents only (fallback): height of the centre above the feet, and how much lower when sneaking.
 back-height: 1.32
 sneak-drop: 0.18

@@ -84,6 +84,17 @@ public final class Cosmetics implements Listener, CommandExecutor {
             plugin.saveResource(FILE, false);
         }
         config = YamlConfiguration.loadConfiguration(file);
+        // settings like show-to-self, size or position may have changed: drop the client-side back blings
+        // (also from their wearers' screens) and let the next tick send them again with the new settings
+        for (Map.Entry<UUID, PacketBackBling> e : new ArrayList<Map.Entry<UUID, PacketBackBling>>(packets.entrySet())) {
+            Player p = Bukkit.getPlayer(e.getKey());
+            if (p != null) {
+                for (Player v : allViewers(p)) {
+                    e.getValue().hide(v);
+                }
+            }
+        }
+        packets.clear();
         backBlings.clear();
         ConfigurationSection s = config.getConfigurationSection("back-blings");
         if (s != null) {
@@ -255,7 +266,21 @@ public final class Cosmetics implements Listener, CommandExecutor {
 
     // ------------------------------------------------------------------ client-side mode (PacketEvents)
 
+    /**
+     * Who sees a player's back bling. The wearer only sees their own when show-to-self is on: their game turns
+     * their own body instantly while the back bling follows the server's 20 updates a second, so on a fast turn
+     * it trails for a moment in their own view (other players see both update together).
+     */
     private List<Player> viewers(Player wearer) {
+        List<Player> out = new ArrayList<Player>(wearer.getTrackedBy());
+        if (config.getBoolean("show-to-self", false)) {
+            out.add(wearer);
+        }
+        return out;
+    }
+
+    /** Everyone who might have it on screen (also the wearer, so turning show-to-self off cleans up). */
+    private List<Player> allViewers(Player wearer) {
         List<Player> out = new ArrayList<Player>(wearer.getTrackedBy());
         out.add(wearer);
         return out;
@@ -266,7 +291,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
         if (id == null) {
             if (b != null) {
                 packets.remove(p.getUniqueId());
-                for (Player v : viewers(p)) {
+                for (Player v : allViewers(p)) {
                     b.hide(v);
                 }
             }
@@ -274,7 +299,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
         }
         if (b == null || !b.cosmeticId.equals(id)) {
             if (b != null) {
-                for (Player v : viewers(p)) {
+                for (Player v : allViewers(p)) {
                     b.hide(v);
                 }
             }
@@ -352,7 +377,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
             public void run() {
                 PacketBackBling b = packets.remove(p.getUniqueId());
                 if (b != null && p.isOnline()) {
-                    for (Player v : viewers(p)) {
+                    for (Player v : allViewers(p)) {
                         b.hide(v);
                     }
                 }
@@ -458,7 +483,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
         for (Map.Entry<UUID, PacketBackBling> e : new ArrayList<Map.Entry<UUID, PacketBackBling>>(packets.entrySet())) {
             Player p = Bukkit.getPlayer(e.getKey());
             if (p != null) {
-                for (Player v : viewers(p)) {
+                for (Player v : allViewers(p)) {
                     e.getValue().hide(v);
                 }
             }
