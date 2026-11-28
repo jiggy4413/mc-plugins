@@ -115,3 +115,20 @@ def pick_head(s, H, mat, half=10.5, thick=1.9, bow=0.045, tip_mat=None, tip_len=
     for (p, rp, ap), (q, rq, aq) in zip(pts, pts[1:]):
         m = tip_mat if (tip_mat and min(ap, aq) > half - tip_len) else mat
         s.line(p, q, (rp + rq) / 2, m)
+
+
+def trident_head(s, base_pt, mat, tips=None, length=9.0, spread=3.4):
+    """three prongs pointing to the top right from base_pt: a crossbar across the shaft, a long centre prong
+    and two shorter side prongs, each with a small barb. tips: (left, centre, right) materials for the points."""
+    A = (0.707, -0.707)      # along the shaft
+    N = (0.707, 0.707)       # across it
+    P = lambda a, o: (base_pt[0] + A[0] * a + N[0] * o, base_pt[1] + A[1] * a + N[1] * o)
+    s.line(P(0, -spread), P(0, spread), 1.0, mat)                       # crossbar
+    s.line(P(0, -spread), P(length - 2.5, -spread), 0.8, mat)           # side prongs
+    s.line(P(0, spread), P(length - 2.5, spread), 0.8, mat)
+    s.line(P(-1, 0), P(length, 0), 0.95, mat)                           # centre prong
+    for o, L, t in ((-spread, length - 2.5, 0), (0, length, 1), (spread, length - 2.5, 2)):
+        tip_mat = tips[t] if tips else mat
+        s.line(P(L - 1.8, o), P(L + 0.8, o), 0.75, tip_mat)
+        side = -1 if o < 0 else 1
+        s.line(P(L - 2.2, o), P(L - 3.4, o + side * 1.2), 0.45, tip_mat)   # barb
