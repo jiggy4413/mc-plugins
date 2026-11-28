@@ -164,21 +164,23 @@ def feather_wing(s, cx, side, span=22):
 
 
 def backbling_wings():
-    """Angel Wings: big raised white feathered wings with blush-pink feather tips and a gold heart clasp."""
-    s = base(48)
+    """Angel Wings: big raised white feathered wings with blush-pink feather tips and a gold heart clasp.
+    Drawn on a 64x64 sprite (centre 32) so the wing tips have room and never get cut off."""
+    s = base(64)
+    C, Y = 32, 28
     for side in (-1, 1):
-        f = parts.wing_shape(24, side, root_y=20, span=22, rise=13, drop=18, scallops=6)
+        f = parts.wing_shape(C, side, root_y=Y, span=22, rise=13, drop=18, scallops=6)
         s.where(lambda x, y: f(x, y) is not None, 'feather')
         s.where(lambda x, y: f(x, y) is not None and f(x, y)[1] > .62, 'pink')
         s.where(lambda x, y: f(x, y) is not None and .55 < f(x, y)[1] <= .62, 'gold')
         for k in range(1, 6):                                   # feather separations
             u = k / 6
-            x0 = 24 + side * (3 + 22 * u)
-            y0 = 20 - 13 * u ** .75
+            x0 = C + side * (3 + 22 * u)
+            y0 = Y - 13 * u ** .75
             for t in range(2, 9):
                 s.color(int(x0 - side * t * .35), int(y0 + t * 1.1), FEATHER[2])
-    s.disc((24, 19), 3.4, 'gold')
-    s.stamp(22, 17, HEART5, HKEY)
+    s.disc((C, Y - 1), 3.4, 'gold')
+    s.stamp(C - 2, Y - 3, HEART5, HKEY)
     return s
 
 

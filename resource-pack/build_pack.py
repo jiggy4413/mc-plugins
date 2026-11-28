@@ -505,15 +505,24 @@ def flake_sprite(kind, size=48):
                     px[x, y] = pal['outline'] + (255,)
     return img
 
-for bid, kind in (('snowflake', 'blue'), ('goldsnowflake', 'gold')):
-    flake_sprite(kind).save(p('assets', NS, 'textures', 'item', 'backbling', bid + '.png'))
-    write_json({'parent': 'minecraft:item/generated',
-                'textures': {'layer0': f'{NS}:item/backbling/{bid}'},
+def flat_backbling(bid, img):
+    """A back bling as a completely flat picture: one paper-thin plane with the sprite on both sides
+    (no extruded edges). Any square PNG works; cosmetics.yml `item-model: classicprison:<bid>_backbling`."""
+    img.save(p('assets', NS, 'textures', 'item', 'backbling', bid + '.png'))
+    t = f'{NS}:item/backbling/{bid}'
+    write_json({'textures': {'0': t, 'particle': t}, 'gui_light': 'front',
+                'elements': [{'from': [0, 0, 8], 'to': [16, 16, 8],
+                              'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#0'},
+                                        'north': {'uv': [16, 0, 0, 16], 'texture': '#0'}}}],
                 'display': {'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
                             'gui': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]}}},
                'assets', NS, 'models', 'item', 'backbling', bid + '.json')
     write_json({'model': {'type': 'minecraft:model', 'model': f'{NS}:item/backbling/{bid}'}},
                'assets', NS, 'items', bid + '_backbling.json')
+
+for bid, kind in (('snowflake', 'blue'), ('goldsnowflake', 'gold')):
+    flake_sprite(kind).save(p('assets', NS, 'textures', 'item', 'backbling', bid + '.png'))
+    flat_backbling(bid, flake_sprite(kind))
 
 # ---------------------------------------------------------------- Valentines tools (item-model, 32x32)
 # Every tool gets its own item model (items.yml `item-model: "classicprison:<id>"`), so no custom_model_data
@@ -621,21 +630,21 @@ for vset, mod, gold_, vd in VSETS:
                    'assets', NS, 'models', 'item', 'valentines', name + '.json')
         write_json({'model': m(f'{NS}:item/valentines/{name}')}, 'assets', NS, 'items', name + '.json')
 
-# ---------------------------------------------------------------- Valentines back blings (48x48)
+# ---------------------------------------------------------------- Valentines back blings (48x48, wings 64x64)
 VBLINGS = [('heartofthorns', VT, 'backbling'), ('thornwings', VT, 'backbling_wings'), ('blackrose', VT, 'backbling_rose'),
            ('angelwings', VC, 'backbling_wings'), ('cupidquiver', VC, 'backbling_quiver'), ('wingedheart', VC, 'backbling_heart')]
 for bid, mod, fn in VBLINGS:
     for gold_ in (False, True):
         full = ('gold' + bid) if gold_ else bid
-        img = vsprite(mod, fn, gold_, gold_ and mod is VT)
-        img.save(p('assets', NS, 'textures', 'item', 'backbling', full + '.png'))
-        write_json({'parent': 'minecraft:item/generated',
-                    'textures': {'layer0': f'{NS}:item/backbling/{full}'},
-                    'display': {'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
-                                'gui': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]}}},
-                   'assets', NS, 'models', 'item', 'backbling', full + '.json')
-        write_json({'model': {'type': 'minecraft:model', 'model': f'{NS}:item/backbling/{full}'}},
-                   'assets', NS, 'items', full + '_backbling.json')
+        flat_backbling(full, vsprite(mod, fn, gold_, gold_ and mod is VT))
+
+# ---------------------------------------------------------------- drop-in back blings
+# Any PNG in resource-pack/backblings/ becomes a flat back bling named after the file
+# (backblings/heartballoon.png -> item-model classicprison:heartballoon_backbling).
+DROPIN = os.path.join(HERE, 'backblings')
+for fn in sorted(os.listdir(DROPIN)) if os.path.isdir(DROPIN) else []:
+    if fn.lower().endswith('.png'):
+        flat_backbling(os.path.splitext(fn)[0].lower(), Image.open(os.path.join(DROPIN, fn)).convert('RGBA'))
 
 # ---------------------------------------------------------------- Soulbound Scroll (soulbound.yml item-model)
 import scroll as SCROLL  # noqa: E402

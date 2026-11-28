@@ -185,27 +185,29 @@ def shield():
 
 
 def backbling_wings():
-    """Thorn Wings: two raised black-steel wings, crimson blade tips, a thorny vine along the top edge."""
-    s = base(48)
+    """Thorn Wings: two raised black-steel wings, crimson blade tips, a thorny vine along the top edge.
+    Drawn on a 64x64 sprite (centre 32) so the wing tips have room and never get cut off."""
+    s = base(64)
+    C, Y = 32, 28                                                # spine x, wing root y
     for side in (-1, 1):
-        f = parts.wing_shape(24, side, root_y=20, span=21, rise=12, drop=17)
+        f = parts.wing_shape(C, side, root_y=Y, span=21, rise=12, drop=17)
         s.where(lambda x, y: f(x, y) is not None, 'steel')
         s.where(lambda x, y: f(x, y) is not None and f(x, y)[2], 'edge')
         for k in range(1, 5):                                     # wing bones fanning out
             u = k / 5
-            s.line((24 + side * 4, 19), (24 + side * (3 + 21 * u), 20 - 12 * u ** .75 + 13),
+            s.line((C + side * 4, Y - 1), (C + side * (3 + 21 * u), Y - 12 * u ** .75 + 13),
                    0.45, 'wine')
-        top = [(24 + side * (3 + 21 * u / 10), 20 - 12 * (u / 10) ** .75) for u in range(0, 11)]
+        top = [(C + side * (3 + 21 * u / 10), Y - 12 * (u / 10) ** .75) for u in range(0, 11)]
         s.path(top, 0.9, 'vine')
         thorns(s, [(int(x), int(y) - 2) for x, y in top[2::2]])
-    s.stamp(20, 15, ["..LLRR..",
-                     ".LRRRRR.",
-                     "LRRddRRR",
-                     "RRdKKdRR",
-                     "RRdKKdRD",
-                     "RRRddRRD",
-                     ".RRRRDD.",
-                     "..RDDD.."], RKEY)
+    s.stamp(C - 4, Y - 5, ["..LLRR..",
+                           ".LRRRRR.",
+                           "LRRddRRR",
+                           "RRdKKdRR",
+                           "RRdKKdRD",
+                           "RRRddRRD",
+                           ".RRRRDD.",
+                           "..RDDD.."], RKEY)
     return s
 
 

@@ -58,3 +58,7 @@ the "Latest build" release. See README.md for commands and setup.
 - Soulbound (PrisonCore 2.9.0, `soulbound.yml`): Soulbound Scrolls (`/prisoncore soulbound <player> [amount]`)
   are clicked onto a weapon/tool/armor piece; that item survives the owner's next death, then loses the
   protection (one save, the server owner's choice). Pack icon `classicprison:soulbound_scroll`.
+- Back blings are flat pictures (one thin plane, `flat_backbling()` in build_pack.py), not extruded items.
+  New ones: drop a PNG in `resource-pack/backblings/` (file name = id) and add a cosmetics.yml entry; see the
+  README there. Wings are drawn on 64x64 (tips need room), the rest on 48x48; cosmetics.yml `size` is the width
+  of the whole picture, so the wings use 2.1.
