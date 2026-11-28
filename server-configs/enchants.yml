@@ -35,6 +35,9 @@ roman-numerals: true
 # mined in a mine), remove "vanilla: fortune" from it and add e.g. "per-level: 2" (% per level).
 # That version only works inside PrisonCore mines when this is true:
 fortune-only-in-mines: true
+# After a Lucky Charm, Money Finder, Blizzard or Northern Lights message, the normal "+tokens" mining
+# message stays hidden this many seconds so it can't replace it (the tokens are still given).
+enchant-message-seconds: 3
 # Explosive breaks a cube this many blocks out from the mined block (1 = 3x3x3).
 explosive-radius: 1
 # Ores blown up by Explosive come out smelted (iron ore -> iron ingot, gold ore -> gold ingot).

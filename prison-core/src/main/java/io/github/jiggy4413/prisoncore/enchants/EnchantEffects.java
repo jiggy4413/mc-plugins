@@ -592,7 +592,7 @@ public final class EnchantEffects implements Listener {
         if (amount <= 0 || !pay(p, amount)) {
             return;
         }
-        enchants.actionBar(p, "&aMoney Finder: +$" + new java.text.DecimalFormat("#,##0").format(amount));
+        enchants.priorityActionBar(p, "&aMoney Finder: +$" + new java.text.DecimalFormat("#,##0").format(amount));
     }
 
     /** When each player last pierced armor (Armor Pierce has a cooldown). */
@@ -617,7 +617,7 @@ public final class EnchantEffects implements Listener {
         }
         final long secs = Math.max(1, settings("blizzard").getLong("seconds", 5));
         blizzardUntil.put(p.getUniqueId(), now + secs * 1000L);
-        enchants.actionBar(p, "&b&lBlizzard! &fDouble drops for " + secs + "s");
+        enchants.priorityActionBar(p, "&b&lBlizzard! &fDouble drops for " + secs + "s");
         p.playSound(p.getLocation(), Sound.ITEM_ELYTRA_FLYING, 0.5f, 1.6f);
         new org.bukkit.scheduler.BukkitRunnable() {
             int ticks = 0;
@@ -665,7 +665,7 @@ public final class EnchantEffects implements Listener {
             long t = min + ThreadLocalRandom.current().nextLong(max - min + 1);
             if (t > 0) {
                 tokens.add(p, t);
-                enchants.actionBar(p, "&a&lNorthern Lights &e+" + Tokens.format(t) + " tokens");
+                enchants.priorityActionBar(p, "&a&lNorthern Lights &e+" + Tokens.format(t) + " tokens");
             }
             return;   // one at a time
         }
@@ -675,7 +675,7 @@ public final class EnchantEffects implements Listener {
         }
         final long secs = Math.max(1, s.getLong("seconds", 8));
         lightsUntil.put(p.getUniqueId(), now + secs * 1000L);
-        enchants.actionBar(p, "&a&lNorthern Lights! &fEvery block gives tokens for " + secs + "s");
+        enchants.priorityActionBar(p, "&a&lNorthern Lights! &fEvery block gives tokens for " + secs + "s");
         p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1f, 1.4f);
         final org.bukkit.Particle.DustOptions[] colours = {
                 new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(70, 240, 160), 1.6f),
@@ -714,11 +714,11 @@ public final class EnchantEffects implements Listener {
         if (ThreadLocalRandom.current().nextBoolean()) {
             long t = s.getLong("tokens", 25);
             tokens.add(p, t);
-            enchants.actionBar(p, "&dLucky Charm: &e+" + Tokens.format(t) + " tokens");
+            enchants.priorityActionBar(p, "&dLucky Charm: &e+" + Tokens.format(t) + " tokens");
         } else {
             double amount = s.getDouble("money", 2500);
             if (pay(p, amount)) {
-                enchants.actionBar(p, "&dLucky Charm: &a+$" + new java.text.DecimalFormat("#,##0").format(amount));
+                enchants.priorityActionBar(p, "&dLucky Charm: &a+$" + new java.text.DecimalFormat("#,##0").format(amount));
             }
         }
         p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.6f, 1.8f);

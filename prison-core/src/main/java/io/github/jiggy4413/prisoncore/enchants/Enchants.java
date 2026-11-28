@@ -827,6 +827,15 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                 : config.getString("currency.pvp-points", "&cPvP Points");
     }
 
+    /**
+     * An action bar the normal mining "+tokens" message must not replace straight away (Lucky Charm, Money Finder,
+     * Blizzard, Northern Lights). How long it's protected: enchant-message-seconds in enchants.yml.
+     */
+    void priorityActionBar(Player p, String msg) {
+        actionBar(p, msg);
+        tokens.holdActionBar(p, (long) (Math.max(0, config.getDouble("enchant-message-seconds", 3)) * 1000L));
+    }
+
     void actionBar(Player p, String msg) {
         if (msg != null && !msg.isEmpty()) {
             p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(Text.color(p, msg)));

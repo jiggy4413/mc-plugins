@@ -49,6 +49,13 @@ public final class Tokens implements Listener, CommandExecutor, TabCompleter {
     private final File dataFile;
     private FileConfiguration config;
     private final Map<UUID, Long> balances = new HashMap<UUID, Long>();
+    /** Until when the normal "+tokens" action bar stays quiet for a player (an enchant message is showing). */
+    private final Map<UUID, Long> quietUntil = new java.util.concurrent.ConcurrentHashMap<UUID, Long>();
+
+    /** Keeps the normal mining "+tokens" action bar from replacing a more important message for a while. */
+    public void holdActionBar(Player player, long millis) {
+        quietUntil.put(player.getUniqueId(), System.currentTimeMillis() + millis);
+    }
     private final Map<UUID, String> names = new HashMap<UUID, String>();
     private boolean dirty;
     private BukkitTask saveTask;
@@ -279,6 +286,10 @@ public final class Tokens implements Listener, CommandExecutor, TabCompleter {
         if (where.equals("chat")) {
             player.sendMessage(text);
         } else {
+            Long quiet = quietUntil.get(player.getUniqueId());
+            if (quiet != null && quiet > System.currentTimeMillis()) {
+                return;   // an enchant message (Lucky Charm etc.) is showing; the tokens were still given
+            }
             player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text));
         }
     }
