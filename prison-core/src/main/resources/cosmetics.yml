@@ -90,19 +90,19 @@ back-blings:
     name: "&d&lWinged Heart"
     item-model: "classicprison:wingedheart_backbling"
     lore: ["&7A winged heart with a golden halo.", "", "&7A limited Valentines Crate exclusive."]
-    size: 1.2
+    size: 2.1
   goldwingedheart:
     name: "&6&lGolden Winged Heart"
     item-model: "classicprison:goldwingedheart_backbling"
     lore: ["&7A golden winged heart with a halo.", "", "&7A rare limited Valentines Crate exclusive."]
-    size: 1.2
+    size: 2.1
 
 # Where back blings sit, in blocks.
 # back-offset: how far behind the body the centre is.
 back-offset: 0.32
 # rider-up: with PacketEvents (normal), the back bling rides on top of the player's head and is moved
 # down by this much (negative = down) to sit on the back. It follows the player with no delay.
-rider-up: -0.5
+rider-up: -0.7
 # Without PacketEvents only (fallback): height of the centre above the feet, and how much lower when sneaking.
 back-height: 1.32
 sneak-drop: 0.18
