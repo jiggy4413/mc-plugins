@@ -64,7 +64,8 @@ enchant-settings:
   frost-launch:
     # how hard the target is thrown upward
     launch-power: 1.35
-    # the landing always deals this many hearts of fall damage (feather falling / protection still help)
+    # the landing always deals this many hearts, also where fall damage is off (PvP area); body armor doesn't
+    # reduce it, Protection does; the launcher gets the kill
     fall-damage-hearts: 3
   rosebleed:
     damage-per-second: 1

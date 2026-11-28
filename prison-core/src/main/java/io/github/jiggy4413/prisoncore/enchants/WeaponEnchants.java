@@ -37,8 +37,18 @@ public final class WeaponEnchants implements Listener {
     /** Who is bleeding from Rosebleed / Thorn Arrow, and until when (Lacerate hits these harder). */
     private final Map<UUID, Long> bleedingUntil = new HashMap<UUID, Long>();
     private final Map<UUID, Long> sanctuaryAt = new HashMap<UUID, Long>();
-    /** Who Frost Launch threw into the air, and until when their landing counts. */
-    private final Map<UUID, Long> launched = new HashMap<UUID, Long>();
+    /** Who Frost Launch threw into the air: until when their landing counts, and who launched them. */
+    private final Map<UUID, Launch> launched = new HashMap<UUID, Launch>();
+
+    private static final class Launch {
+        final long until;
+        final UUID by;
+
+        Launch(long until, UUID by) {
+            this.until = until;
+            this.by = by;
+        }
+    }
 
     public WeaponEnchants(Enchants enchants) {
         this.enchants = enchants;
@@ -201,7 +211,7 @@ public final class WeaponEnchants implements Listener {
                     }
                 }
             });
-            launched.put(target.getUniqueId(), System.currentTimeMillis() + 8000L);
+            launched.put(target.getUniqueId(), new Launch(System.currentTimeMillis() + 8000L, p.getUniqueId()));
             target.getWorld().spawnParticle(Particle.SNOWFLAKE, target.getLocation().add(0, 0.5, 0), 30, 0.4, 0.3, 0.4, 0.05);
             target.getWorld().playSound(target.getLocation(), Sound.BLOCK_POWDER_SNOW_BREAK, 1f, 0.7f);
             if (target instanceof Player) {
@@ -314,17 +324,41 @@ public final class WeaponEnchants implements Listener {
         }
     }
 
-    /** Frost Launch: the landing after a launch always deals the set fall damage (3 hearts by default). */
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    /**
+     * Frost Launch: the landing after a launch always deals the set damage (3 hearts by default), even where fall
+     * damage is turned off (the PvP area). The normal fall damage is cancelled and PrisonCore hits them itself with a
+     * different damage type, credited to the launcher, so a region's fall-damage rule doesn't stop it. Runs first
+     * (LOWEST) and also sees fall damage another plugin already cancelled.
+     */
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onLand(EntityDamageEvent event) {
-        if (event.getCause() != EntityDamageEvent.DamageCause.FALL) {
+        if (event.getCause() != EntityDamageEvent.DamageCause.FALL || !(event.getEntity() instanceof LivingEntity)) {
             return;
         }
-        Long until = launched.remove(event.getEntity().getUniqueId());
-        if (until == null || until < System.currentTimeMillis()) {
+        Launch launch = launched.remove(event.getEntity().getUniqueId());
+        if (launch == null || launch.until < System.currentTimeMillis()) {
             return;
         }
-        event.setDamage(settings("frost-launch").getDouble("fall-damage-hearts", 3) * 2);
+        event.setCancelled(true);
+        final LivingEntity target = (LivingEntity) event.getEntity();
+        final double damage = settings("frost-launch").getDouble("fall-damage-hearts", 3) * 2;
+        final Player by = org.bukkit.Bukkit.getPlayer(launch.by);
+        org.bukkit.Bukkit.getScheduler().runTask(enchants.plugin(), new Runnable() {
+            @Override
+            public void run() {
+                if (!target.isValid() || target.isDead()) {
+                    return;
+                }
+                org.bukkit.damage.DamageSource.Builder b =
+                        org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.FLY_INTO_WALL);
+                if (by != null && by.isOnline() && !by.equals(target)) {
+                    b = b.withCausingEntity(by).withDirectEntity(by);
+                }
+                target.setNoDamageTicks(0);
+                target.damage(damage, b.build());
+                target.getWorld().spawnParticle(Particle.SNOWFLAKE, target.getLocation().add(0, 0.2, 0), 20, 0.4, 0.1, 0.4, 0.05);
+            }
+        });
     }
 
     @EventHandler
