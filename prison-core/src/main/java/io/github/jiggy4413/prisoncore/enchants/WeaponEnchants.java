@@ -301,6 +301,10 @@ public final class WeaponEnchants implements Listener {
         }
         double max = killer.getAttribute(Attribute.MAX_HEALTH).getValue();
         killer.setHealth(Math.min(max, killer.getHealth() + strength("reap", reap) * 2));   // strength is in hearts
+        double regen = settings("reap").getDouble("regen-seconds", 4);
+        if (regen > 0) {
+            effect(killer, PotionEffectType.REGENERATION, regen, 1);
+        }
         killer.getWorld().playSound(killer.getLocation(), Sound.ENTITY_WITHER_SKELETON_HURT, 0.6f, 0.6f);
         enchants.actionBar(killer, "&4Reaped!");
     }

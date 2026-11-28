@@ -527,8 +527,10 @@ items:
     item-model: "classicprison:thornheartscythe"
     show-attributes: true
     unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
     name: "&4&lThornheart Scythe"
-    lore: ["&eHeal {reap} hearts when you", "&ekill a player.", "", "&7A limited Valentines Crate exclusive."]
+    lore: ["&eKill a player to heal {reap} hearts", "&eand regenerate for 4 seconds.", "", "&7A limited Valentines Crate exclusive."]
     enchants:
       reap: {1: 40, 2: 30, 3: 20, 4: 10}
 
@@ -639,8 +641,10 @@ items:
     item-model: "classicprison:goldthornheartscythe"
     show-attributes: true
     unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
     name: "&6&lGolden Thornheart Scythe"
-    lore: ["&eHeal {reap} hearts when you", "&ekill a player.", "", "&7A rare limited Valentines Crate exclusive."]
+    lore: ["&eKill a player to heal {reap} hearts", "&eand regenerate for 4 seconds.", "", "&7A rare limited Valentines Crate exclusive."]
     enchants:
       reap: 5
 
@@ -751,6 +755,8 @@ items:
     item-model: "classicprison:cupidscythe"
     show-attributes: true
     unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
     name: "&d&lCupid Scythe"
     lore: ["&eHeal {soul-harvest}% of the damage you deal.", "", "&7A limited Valentines Crate exclusive."]
     enchants:
@@ -863,6 +869,8 @@ items:
     item-model: "classicprison:goldcupidscythe"
     show-attributes: true
     unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
     name: "&6&lGolden Cupid Scythe"
     lore: ["&eHeal {soul-harvest}% of the damage you deal.", "", "&7A rare limited Valentines Crate exclusive."]
     enchants:
