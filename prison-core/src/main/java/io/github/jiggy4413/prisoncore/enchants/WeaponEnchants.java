@@ -29,7 +29,8 @@ import org.bukkit.scheduler.BukkitRunnable;
  * The Valentines weapon enchants (crate-only, 5 levels each; the strength per level is in enchants.yml).
  * Thornheart: Rosebleed (sword), Lacerate (axe), Impale (spear), Reap (scythe), Thorn Arrow (bow), Thornwall (shield).
  * Cupid: Lovestruck (sword), Heartsplitter (axe), Smitten (spear), Soul Harvest (scythe), Cupid's Arrow (bow),
- * Sanctuary (shield). Winter: Frost Launch (Frost Trident). The pickaxe ones (Creeping Vines, Lucky Charm) are with the other pickaxe enchants.
+ * Sanctuary (shield). Winter: Frost Launch (Frost Trident); Aurora: Starfall (sword), Eclipse (axe), Shooting Star (bow),
+ * Polar Night (scythe), Gravity Pull (trident). Northern Lights (Aurora pickaxe) is with the other pickaxe enchants. The pickaxe ones (Creeping Vines, Lucky Charm) are with the other pickaxe enchants.
  */
 public final class WeaponEnchants implements Listener {
 
@@ -155,6 +156,24 @@ public final class WeaponEnchants implements Listener {
                 target.getWorld().spawnParticle(Particle.HEART, target.getLocation().add(0, 2, 0), 3, 0.3, 0.2, 0.3);
             }
         }
+        int star = held(p, "starfall");
+        if (star > 0 && roll(strength("starfall", star))) {
+            event.setDamage(event.getDamage() + settings("starfall").getDouble("bonus-hearts", 3) * 2);
+            starBurst(target);
+            if (target instanceof Player) {
+                enchants.actionBar((Player) target, "&eA shooting star hit you!");
+            }
+        }
+    }
+
+    /** A shooting star coming down onto the target: a trail of sparks from above and a starburst. */
+    private void starBurst(LivingEntity target) {
+        org.bukkit.Location at = target.getLocation().add(0, 1, 0);
+        for (int i = 0; i < 8; i++) {
+            target.getWorld().spawnParticle(Particle.END_ROD, at.clone().add(-1.2 + i * 0.15, 4 - i * 0.5, 0.6 - i * 0.08), 2, 0.05, 0.05, 0.05, 0);
+        }
+        target.getWorld().spawnParticle(Particle.FIREWORK, at, 30, 0.3, 0.4, 0.3, 0.12);
+        target.getWorld().playSound(at, Sound.ENTITY_FIREWORK_ROCKET_TWINKLE, 1f, 1.2f);
     }
 
     // ================================================================== melee: after the hit
@@ -218,6 +237,49 @@ public final class WeaponEnchants implements Listener {
                 enchants.actionBar((Player) target, "&bYou've been launched!");
             }
         }
+        int ecl = held(p, "eclipse");
+        if (ecl > 0 && roll(strength("eclipse", ecl))) {
+            effect(target, PotionEffectType.BLINDNESS, settings("eclipse").getDouble("blind-seconds", 2), 0);
+            target.getWorld().spawnParticle(Particle.SQUID_INK, target.getLocation().add(0, 1.6, 0), 15, 0.3, 0.3, 0.3, 0.02);
+            target.getWorld().playSound(target.getLocation(), Sound.ENTITY_PHANTOM_AMBIENT, 0.7f, 0.6f);
+            if (target instanceof Player) {
+                enchants.actionBar((Player) target, "&8An eclipse darkens your sight!");
+            }
+        }
+        int polar = held(p, "polar-night");
+        if (polar > 0 && roll(strength("polar-night", polar))) {
+            effect(target, PotionEffectType.WEAKNESS, settings("polar-night").getDouble("weakness-seconds", 3), 0);
+            target.getWorld().spawnParticle(Particle.SNOWFLAKE, target.getLocation().add(0, 1, 0), 20, 0.4, 0.5, 0.4, 0.02);
+            target.getWorld().playSound(target.getLocation(), Sound.BLOCK_GLASS_BREAK, 0.6f, 0.6f);
+            if (target instanceof Player) {
+                enchants.actionBar((Player) target, "&3Polar Night weakens you!");
+            }
+        }
+        int pull = held(p, "gravity-pull");
+        if (pull > 0 && roll(strength("gravity-pull", pull))) {
+            final double power = settings("gravity-pull").getDouble("pull-power", 1.0);
+            final LivingEntity t = target;
+            final Player by = p;
+            // next tick, so the hit's own knockback can't undo the pull
+            org.bukkit.Bukkit.getScheduler().runTask(enchants.plugin(), new Runnable() {
+                @Override
+                public void run() {
+                    if (!t.isValid() || t.isDead() || !by.isOnline() || !t.getWorld().equals(by.getWorld())) {
+                        return;
+                    }
+                    org.bukkit.util.Vector to = by.getLocation().toVector().subtract(t.getLocation().toVector()).setY(0);
+                    if (to.lengthSquared() < 0.0001) {
+                        return;
+                    }
+                    t.setVelocity(to.normalize().multiply(power).setY(0.3));
+                }
+            });
+            target.getWorld().spawnParticle(Particle.PORTAL, target.getLocation().add(0, 1, 0), 40, 0.3, 0.5, 0.3, 0.6);
+            target.getWorld().playSound(target.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.6f, 0.6f);
+            if (target instanceof Player) {
+                enchants.actionBar((Player) target, "&5You're being pulled in!");
+            }
+        }
         int soul = held(p, "soul-harvest");
         if (soul > 0) {
             double heal = event.getFinalDamage() * strength("soul-harvest", soul) / 100.0;
@@ -258,7 +320,7 @@ public final class WeaponEnchants implements Listener {
         if (bow == null) {
             return;
         }
-        for (String id : new String[] {"thorn-arrow", "cupids-arrow"}) {
+        for (String id : new String[] {"thorn-arrow", "cupids-arrow", "shooting-star"}) {
             Enchants.Def d = enchants.def(Enchants.Category.SWORD, id);
             int lvl = d == null ? 0 : enchants.level(bow, d);
             if (lvl > 0) {
@@ -284,6 +346,35 @@ public final class WeaponEnchants implements Listener {
             effect(target, PotionEffectType.GLOWING, s.getDouble("glow-seconds", 5), 0);
             effect(target, PotionEffectType.SLOWNESS, s.getDouble("slow-seconds", 2), 0);
             target.getWorld().spawnParticle(Particle.HEART, target.getLocation().add(0, 2, 0), 5, 0.3, 0.2, 0.3);
+        }
+        Integer comet = data.get(arrowKey("shooting-star"), PersistentDataType.INTEGER);
+        if (comet != null && roll(strength("shooting-star", comet))) {
+            comet(target, ((Projectile) event.getDamager()).getShooter());
+        }
+    }
+
+    /**
+     * Shooting Star: the arrow lands like a comet. Every other player close to the target takes the splash damage,
+     * credited to the shooter (so a no-PvP area still protects them), never the shooter or the target itself.
+     */
+    private void comet(LivingEntity target, org.bukkit.projectiles.ProjectileSource source) {
+        ConfigurationSection s = settings("shooting-star");
+        double r = s.getDouble("radius", 3);
+        double dmg = s.getDouble("damage-hearts", 2) * 2;
+        Player shooter = source instanceof Player ? (Player) source : null;
+        starBurst(target);
+        target.getWorld().playSound(target.getLocation(), Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 1f, 0.9f);
+        for (org.bukkit.entity.Entity e : target.getNearbyEntities(r, r, r)) {
+            if (!(e instanceof Player) || e.equals(shooter) || e.equals(target) || ((Player) e).isDead()) {
+                continue;
+            }
+            org.bukkit.damage.DamageSource.Builder b =
+                    org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.MAGIC);
+            if (shooter != null) {
+                b = b.withCausingEntity(shooter).withDirectEntity(shooter);
+            }
+            ((Player) e).damage(dmg, b.build());
+            e.getWorld().spawnParticle(Particle.FIREWORK, ((Player) e).getEyeLocation(), 8, 0.2, 0.2, 0.2, 0.05);
         }
     }
 

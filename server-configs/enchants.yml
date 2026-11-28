@@ -61,6 +61,25 @@ enchant-settings:
     # how long a blizzard lasts, and how much every mined block drops during it
     seconds: 5
     drop-multiplier: 2
+  starfall:
+    # bonus damage when the shooting star hits (armor still reduces it)
+    bonus-hearts: 3
+  eclipse:
+    blind-seconds: 2
+  shooting-star:
+    # damage to every other player this close to the one the arrow hit (credited to the shooter)
+    damage-hearts: 2
+    radius: 3
+  polar-night:
+    weakness-seconds: 3
+  gravity-pull:
+    # how hard the target is pulled toward you
+    pull-power: 1.0
+  northern-lights:
+    # how long the northern lights last, and the tokens every mined block gives during them
+    seconds: 8
+    tokens-min: 1
+    tokens-max: 3
   frost-launch:
     # how hard the target is thrown upward
     launch-power: 1.35
@@ -308,6 +327,20 @@ enchants:
         - 0.3        # level 5
       icon: SNOW_BLOCK
       description: ["Chance to start a 5-second blizzard:", "double drops from every block you mine."]
+      in-menu: false
+
+    northern-lights:
+      name: Northern Lights
+      only-for: [PICKAXE]
+      # % chance per block to start 8 seconds of northern lights: every block mined gives tokens
+      strength:
+        - 0.1        # level 1
+        - 0.15       # level 2
+        - 0.2        # level 3
+        - 0.25       # level 4
+        - 0.3        # level 5
+      icon: PRISMARINE_CRYSTALS
+      description: ["Chance to start 8 seconds of northern", "lights: every block you mine gives tokens."]
       in-menu: false
 
   sword:
@@ -676,6 +709,76 @@ enchants:
       description: ["Chance to launch your target into the air.", "They take 3 hearts of fall damage landing."]
       in-menu: false
 
+    starfall:
+      name: Starfall
+      only-for: [SWORD]
+      # % chance a hit calls down a shooting star for bonus damage
+      strength:
+        - 2          # level 1
+        - 3          # level 2
+        - 4          # level 3
+        - 5          # level 4
+        - 6          # level 5
+      icon: NETHER_STAR
+      description: ["Chance for a shooting star to strike", "your target for bonus damage."]
+      in-menu: false
+
+    eclipse:
+      name: Eclipse
+      only-for: [AXE]
+      # % chance a hit blinds the target
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: BLACK_DYE
+      description: ["Chance to blind your target", "for 2 seconds."]
+      in-menu: false
+
+    shooting-star:
+      name: Shooting Star
+      only-for: [BOW]
+      # % chance an arrow comes down as a comet, hurting players near the target
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: FIREWORK_STAR
+      description: ["Chance for an arrow to hit like a comet,", "hurting players near your target."]
+      in-menu: false
+
+    polar-night:
+      name: Polar Night
+      only-for: [HOE]
+      # % chance a hit gives the target Weakness I
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: BLUE_ICE
+      description: ["Chance to weaken your target", "for 3 seconds."]
+      in-menu: false
+
+    gravity-pull:
+      name: Gravity Pull
+      only-for: [SWORD]
+      # % chance a hit pulls the target toward you
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+        - 3          # level 3
+        - 4          # level 4
+        - 5          # level 5
+      icon: ENDER_EYE
+      description: ["Chance to pull your target", "toward you."]
+      in-menu: false
+
   armor:
     protection:
       name: Protection
@@ -813,4 +916,15 @@ enchants:
         - 20         # level 2
       icon: ROSE_BUSH
       description: ["Players who hit you take part of", "the damage back. 10% / 20%."]
+      in-menu: false
+
+    aurora-haste:
+      name: Haste
+      only-for: [CHESTPLATE]
+      # Haste level while the full set is worn (on top of a pickaxe's own Haste)
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+      icon: GOLDEN_PICKAXE
+      description: ["Haste while the full set is worn."]
       in-menu: false

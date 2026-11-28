@@ -69,7 +69,12 @@ the "Latest build" release. See README.md for commands and setup.
   glow colours. New Winter items sit in the winter part of items.yml (not at the bottom). Art:
   `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
   `concepts/winter-collection.png`. Frost Sword: Freeze only (3 s). Frost Scythe Armor Pierce 2/2.75/3.5/4.25/5% with a 20 s cooldown. Frost Trident: Frost Launch
-  (1-5% chance, launches the target, landing = 3 hearts, dealt by PrisonCore as its own damage so it also works where fall damage is off, e.g. the PvP area; launcher gets the kill). Frost Pickaxe: Blizzard (0.1-0.3% per block, 5 s of double drops). Still to decide: Aurora weapons, Aurora set bonus.
+  (1-5% chance, launches the target, landing = 3 hearts, dealt by PrisonCore as its own damage so it also works where fall damage is off, e.g. the PvP area; launcher gets the kill). Frost Pickaxe: Blizzard (0.1-0.3% per block, 5 s of double drops). Aurora (PrisonCore 2.12.0): set bonus Haste I/II (`aurora-haste` on the chestplate, stacks on top of a pickaxe's
+  Haste); Starfall sword (2-6%, +3 hearts), Eclipse axe (3-7%, 2 s Blindness), Shooting Star bow (3-7%, 2 hearts to
+  players within 3 blocks of the target), Polar Night scythe (3-7%, 3 s Weakness I), Gravity Pull trident (1-5%, pulls
+  the target in), Northern Lights pickaxe (0.1-0.3% per block, 8 s where every mined block gives 1-3 tokens).
+  Winter crate (SpecialCrate.crate, IN_ORDER_MULTIPAGE, all 10): Winter Nova + 6 frost tools + snowflake, gold of
+  those, then Aurora armor + 6 tools + Aurora Moon, then gold Aurora.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

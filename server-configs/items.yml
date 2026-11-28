@@ -253,7 +253,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Helmet"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
 
   aurorachestplate:
     material: NETHERITE_CHESTPLATE
@@ -263,7 +263,8 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Chestplate"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
+    enchants: {aurora-haste: 1}
 
   auroraleggings:
     material: NETHERITE_LEGGINGS
@@ -273,7 +274,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Leggings"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
 
   auroraboots:
     material: NETHERITE_BOOTS
@@ -283,7 +284,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Boots"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste I", "", "&7Wear all 4 pieces to activate.", "&7A Winter Crate exclusive."]
 
   aurorasword:
     material: NETHERITE_SWORD
@@ -291,7 +292,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Sword"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{starfall}% chance for a shooting star to", "&estrike your target for 3 bonus hearts.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      starfall: {1: 40, 2: 30, 3: 20, 4: 10}
 
   auroraaxe:
     material: NETHERITE_AXE
@@ -299,14 +302,18 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Axe"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{eclipse}% chance to blind your", "&etarget for 2 seconds.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      eclipse: {1: 40, 2: 30, 3: 20, 4: 10}
 
   aurorabow:
     material: BOW
     item-model: "classicprison:aurorabow"
     unbreakable: true
     name: "&3&lAurora Bow"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{shooting-star}% chance for an arrow to hit", "&elike a comet: 2 hearts to players", "&ewithin 3 blocks of your target.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      shooting-star: {1: 40, 2: 30, 3: 20, 4: 10}
 
   aurorascythe:
     material: NETHERITE_HOE
@@ -316,7 +323,9 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&3&lAurora Scythe"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{polar-night}% chance to weaken your", "&etarget for 3 seconds.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      polar-night: {1: 40, 2: 30, 3: 20, 4: 10}
 
   aurorapickaxe:
     material: NETHERITE_PICKAXE
@@ -324,7 +333,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Pickaxe"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{northern-lights}% chance per block to start", "&e8 seconds of northern lights: every", "&eblock you mine gives tokens.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      northern-lights: {1: 40, 2: 30, 3: 20, 4: 10}
 
   auroratrident:
     material: NETHERITE_SWORD
@@ -332,7 +343,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&3&lAurora Trident"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&e{gravity-pull}% chance to pull your", "&etarget toward you.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      gravity-pull: {1: 40, 2: 30, 3: 20, 4: 10}
 
   # ---- Golden Aurora ---- #
   goldaurorahelmet:
@@ -343,7 +356,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Helmet"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
 
   goldaurorachestplate:
     material: NETHERITE_CHESTPLATE
@@ -353,7 +366,8 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Chestplate"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
+    enchants: {aurora-haste: 2}
 
   goldauroraleggings:
     material: NETHERITE_LEGGINGS
@@ -363,7 +377,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Leggings"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
 
   goldauroraboots:
     material: NETHERITE_BOOTS
@@ -373,7 +387,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Boots"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eHaste II", "", "&7Wear all 4 pieces to activate.", "&7A rare Winter Crate exclusive."]
 
   goldaurorasword:
     material: NETHERITE_SWORD
@@ -381,7 +395,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Sword"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{starfall}% chance for a shooting star to", "&estrike your target for 3 bonus hearts.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      starfall: 5
 
   goldauroraaxe:
     material: NETHERITE_AXE
@@ -389,14 +405,18 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Axe"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{eclipse}% chance to blind your", "&etarget for 2 seconds.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      eclipse: 5
 
   goldaurorabow:
     material: BOW
     item-model: "classicprison:goldaurorabow"
     unbreakable: true
     name: "&6&lGolden Aurora Bow"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{shooting-star}% chance for an arrow to hit", "&elike a comet: 2 hearts to players", "&ewithin 3 blocks of your target.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      shooting-star: 5
 
   goldaurorascythe:
     material: NETHERITE_HOE
@@ -406,7 +426,9 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&6&lGolden Aurora Scythe"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{polar-night}% chance to weaken your", "&etarget for 3 seconds.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      polar-night: 5
 
   goldaurorapickaxe:
     material: NETHERITE_PICKAXE
@@ -414,7 +436,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Pickaxe"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{northern-lights}% chance per block to start", "&e8 seconds of northern lights: every", "&eblock you mine gives tokens.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      northern-lights: 5
 
   goldauroratrident:
     material: NETHERITE_SWORD
@@ -422,7 +446,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Aurora Trident"
-    lore: ["", "&7A rare Winter Crate exclusive."]
+    lore: ["", "&e{gravity-pull}% chance to pull your", "&etarget toward you.", "", "&7A rare Winter Crate exclusive."]
+    enchants:
+      gravity-pull: 5
 
   # ---- Thornheart ---- #
   thornhearthelmet:

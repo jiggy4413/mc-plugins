@@ -424,11 +424,29 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
 
     private void applyHaste() {
         for (Player p : Bukkit.getOnlinePlayers()) {
-            int lvl = heldLevel(p, Category.PICKAXE, "haste");
+            int lvl = heldLevel(p, Category.PICKAXE, "haste") + setHaste(p);
             if (lvl > 0) {
                 p.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 80, lvl - 1, true, false, false), true);
             }
         }
+    }
+
+    /** Aurora set bonus: the Haste level from a full set (on top of a pickaxe's own Haste). */
+    private int setHaste(Player p) {
+        Def d = def(Category.ARMOR, "aurora-haste");
+        if (d == null) {
+            return 0;
+        }
+        int best = 0;
+        for (org.bukkit.inventory.EquipmentSlot slot : new org.bukkit.inventory.EquipmentSlot[] {
+                org.bukkit.inventory.EquipmentSlot.HEAD, org.bukkit.inventory.EquipmentSlot.CHEST,
+                org.bukkit.inventory.EquipmentSlot.LEGS, org.bukkit.inventory.EquipmentSlot.FEET}) {
+            ItemStack it = p.getInventory().getItem(slot);
+            if (category(it) == Category.ARMOR && ArmorSets.active(p, it)) {
+                best = Math.max(best, (int) Math.round(d.effect(level(it, d))));
+            }
+        }
+        return best;
     }
 
     /** Fortune: more of every block mined in a mine, straight into the inventory. */

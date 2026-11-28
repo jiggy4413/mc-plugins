@@ -526,6 +526,7 @@ public final class EnchantEffects implements Listener {
         moneyFinder(p);
         luckyCharm(p);
         blizzard(p);
+        northernLights(p);
         int xp = enchants.heldLevel(p, Enchants.Category.PICKAXE, "xp-boost");
         if (xp > 0 && roll(strength(Enchants.Category.PICKAXE, "xp-boost", xp))) {
             p.giveExp(1); // goes through Mending like any other XP
@@ -645,6 +646,62 @@ public final class EnchantEffects implements Listener {
             it.setAmount(Math.min(it.getMaxStackSize(), it.getAmount() * mult));
             drop.setItemStack(it);
         }
+    }
+
+    /** Who has the Northern Lights going, and until when. */
+    private final Map<UUID, Long> lightsUntil = new HashMap<UUID, Long>();
+
+    /**
+     * Northern Lights (Aurora Pickaxe): a small chance per block to light up the sky over the player for a few
+     * seconds; while it lasts, every block they mine in a mine gives tokens (tokens-min to tokens-max).
+     */
+    private void northernLights(final Player p) {
+        Long until = lightsUntil.get(p.getUniqueId());
+        long now = System.currentTimeMillis();
+        ConfigurationSection s = settings("northern-lights");
+        if (until != null && until > now) {
+            long min = Math.max(0, s.getLong("tokens-min", 1));
+            long max = Math.max(min, s.getLong("tokens-max", 3));
+            long t = min + ThreadLocalRandom.current().nextLong(max - min + 1);
+            if (t > 0) {
+                tokens.add(p, t);
+                enchants.actionBar(p, "&a&lNorthern Lights &e+" + Tokens.format(t) + " tokens");
+            }
+            return;   // one at a time
+        }
+        int lvl = enchants.heldLevel(p, Enchants.Category.PICKAXE, "northern-lights");
+        if (lvl <= 0 || !roll(strength(Enchants.Category.PICKAXE, "northern-lights", lvl))) {
+            return;
+        }
+        final long secs = Math.max(1, s.getLong("seconds", 8));
+        lightsUntil.put(p.getUniqueId(), now + secs * 1000L);
+        enchants.actionBar(p, "&a&lNorthern Lights! &fEvery block gives tokens for " + secs + "s");
+        p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1f, 1.4f);
+        final org.bukkit.Particle.DustOptions[] colours = {
+                new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(70, 240, 160), 1.6f),
+                new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(60, 214, 230), 1.6f),
+                new org.bukkit.Particle.DustOptions(org.bukkit.Color.fromRGB(166, 106, 255), 1.6f)};
+        new org.bukkit.scheduler.BukkitRunnable() {
+            int ticks = 0;
+            @Override
+            public void run() {
+                if (!p.isOnline() || ticks >= secs * 20) {
+                    cancel();
+                    return;
+                }
+                // three wavy ribbons of colour above the player
+                org.bukkit.Location base = p.getLocation().add(0, 3.2, 0);
+                for (int band = 0; band < 3; band++) {
+                    for (int k = -6; k <= 6; k++) {
+                        double x = k * 0.4;
+                        double y = band * 0.35 + 0.3 * Math.sin(k * 0.6 + ticks * 0.15 + band);
+                        p.getWorld().spawnParticle(org.bukkit.Particle.DUST, base.clone().add(x, y, band * 0.3 - 0.3),
+                                1, 0, 0, 0, 0, colours[band]);
+                    }
+                }
+                ticks += 5;
+            }
+        }.runTaskTimer(enchants.plugin(), 0L, 5L);
     }
 
     /** Lucky Charm (crate pickaxes): a small chance per block to find bonus tokens or bonus money. */
