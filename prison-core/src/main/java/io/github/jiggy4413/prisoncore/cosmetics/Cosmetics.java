@@ -66,7 +66,10 @@ public final class Cosmetics implements Listener, CommandExecutor {
     private final Map<UUID, String> shownId = new HashMap<UUID, String>();
     private BukkitTask task;
     /** Client-side back blings (PacketEvents), by wearer. Null map entries never stored. */
-    private final Map<UUID, PacketBackBling> packets = new HashMap<UUID, PacketBackBling>();
+    // read from the network thread by FastTurn, so it has to be thread-safe
+    private final Map<UUID, PacketBackBling> packets = new java.util.concurrent.ConcurrentHashMap<UUID, PacketBackBling>();
+    /** FastTurn listener (kept as Object so this class still loads without PacketEvents). */
+    private Object fastTurn;
     private Boolean packetMode;
     /** Our own copy of each wearer's body rotation, worked out like the game does on players' screens. */
     private final Map<UUID, float[]> body = new HashMap<UUID, float[]>();   // {bodyYaw, lastX, lastZ}
@@ -124,7 +127,39 @@ public final class Cosmetics implements Listener, CommandExecutor {
             task.cancel();
             task = null;
         }
+        // only touch the FastTurn class when one exists (it needs PacketEvents to load)
+        if (fastTurn != null && fastTurn != Boolean.FALSE) {
+            try {
+                ((FastTurn) fastTurn).unregister();
+            } catch (Throwable ignored) {
+                // PacketEvents already gone
+            }
+            fastTurn = null;
+        }
         removeAll();
+    }
+
+    /**
+     * Called by FastTurn on the network thread as soon as a wearer's turn arrives: if the turn swings the
+     * body (the head can only lead the body by 50 degrees), turn their back bling on their own screen right
+     * away. The normal tick keeps everyone (the wearer too) in sync afterwards.
+     */
+    void fastTurn(Player p, float head) {
+        PacketBackBling b = packets.get(p.getUniqueId());
+        if (b == null) {
+            return;
+        }
+        float body = Float.isNaN(b.selfYaw) ? b.lastYaw : b.selfYaw;
+        if (Float.isNaN(body)) {
+            return;
+        }
+        float lead = wrap(head - body);
+        if (Math.abs(lead) <= 50f) {
+            return;
+        }
+        body = wrap(body + lead - Math.signum(lead) * 50f);
+        b.selfYaw = body;
+        b.rotate(p, body);
     }
 
     // ------------------------------------------------------------------ unlocks (saved on the player)
@@ -228,6 +263,16 @@ public final class Cosmetics implements Listener, CommandExecutor {
 
     private void tick() {
         boolean pm = packetMode();
+        if (pm && fastTurn == null) {
+            try {
+                FastTurn ft = new FastTurn(this);
+                ft.register();
+                fastTurn = ft;
+            } catch (Throwable t) {
+                plugin.getLogger().warning("Back blings: couldn't listen for turns (" + t + ")");
+                fastTurn = Boolean.FALSE;   // don't try again every tick
+            }
+        }
         for (Player p : Bukkit.getOnlinePlayers()) {
             String id = worn(p);
             ConfigurationSection c = id == null ? null : backBlings.get(id);
@@ -301,6 +346,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
             return;
         }
         float yaw = bodyYaw(p);
+        b.selfYaw = yaw;
         if (Float.isNaN(b.lastYaw) || Math.abs(wrap(yaw - b.lastYaw)) > 0.3f) {
             b.lastYaw = yaw;
             for (Player v : viewers(p)) {

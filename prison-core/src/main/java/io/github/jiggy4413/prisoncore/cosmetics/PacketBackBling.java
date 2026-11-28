@@ -48,7 +48,9 @@ final class PacketBackBling {
     private final float size;
     private final float up;
     private final float back;
-    float lastYaw = Float.NaN;
+    volatile float lastYaw = Float.NaN;
+    /** The rotation last sent to the wearer themselves (FastTurn updates it from the network thread). */
+    volatile float selfYaw = Float.NaN;
 
     PacketBackBling(int entityId, String cosmeticId, ItemStack item, float size, float up, float back) {
         this.entityId = entityId;
