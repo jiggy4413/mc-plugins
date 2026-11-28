@@ -270,7 +270,11 @@ public final class EnchantEffects implements Listener {
         }
 
         int pierce = enchants.heldLevel(p, Enchants.Category.SWORD, "armor-pierce");
-        if (pierce > 0 && roll(strength(Enchants.Category.SWORD, "armor-pierce", pierce))) {
+        long pierceCd = Math.max(0, settings("armor-pierce").getLong("cooldown-seconds", 10)) * 1000L;
+        Long lastPierce = pierceAt.get(p.getUniqueId());
+        boolean pierceReady = lastPierce == null || System.currentTimeMillis() - lastPierce >= pierceCd;
+        if (pierce > 0 && pierceReady && roll(strength(Enchants.Category.SWORD, "armor-pierce", pierce))) {
+            pierceAt.put(p.getUniqueId(), System.currentTimeMillis());
             // this hit ignores armor points and protection enchants
             if (event.isApplicable(EntityDamageEvent.DamageModifier.ARMOR)) {
                 event.setDamage(EntityDamageEvent.DamageModifier.ARMOR, 0);
@@ -589,6 +593,9 @@ public final class EnchantEffects implements Listener {
         }
         enchants.actionBar(p, "&aMoney Finder: +$" + new java.text.DecimalFormat("#,##0").format(amount));
     }
+
+    /** When each player last pierced armor (Armor Pierce has a cooldown). */
+    private final Map<UUID, Long> pierceAt = new HashMap<UUID, Long>();
 
     /** Who has a Blizzard going, and until when. */
     private final Map<UUID, Long> blizzardUntil = new HashMap<UUID, Long>();
