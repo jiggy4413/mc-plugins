@@ -48,12 +48,12 @@ class Golder:
         return ramp(self.lo + (self.hi - self.lo) * t)
 
 
-def gold_image(img, outline=None, vines_dark=False):
+def gold_image(img, outline=None, vines_dark=False, lo=0.2, hi=0.84):
     img = img.convert('RGBA')
     px = img.load()
     cols = [px[x, y] for y in range(img.size[1]) for x in range(img.size[0])
             if px[x, y][3] and (outline is None or px[x, y][:3] != tuple(outline))]
-    g = Golder(cols, vines_dark=vines_dark)
+    g = Golder(cols, lo=lo, hi=hi, vines_dark=vines_dark)
     out = img.copy(); po = out.load()
     for y in range(img.size[1]):
         for x in range(img.size[0]):
@@ -64,8 +64,8 @@ def gold_image(img, outline=None, vines_dark=False):
     return out
 
 
-def gold_quads(Q, vines_dark=False):
-    g = Golder([c for _, c, _ in Q], vines_dark=vines_dark)
+def gold_quads(Q, vines_dark=False, lo=0.2, hi=0.84):
+    g = Golder([c for _, c, _ in Q], lo=lo, hi=hi, vines_dark=vines_dark)
     return [(p, g(c) + (255,), f) for p, c, f in Q]
 
 

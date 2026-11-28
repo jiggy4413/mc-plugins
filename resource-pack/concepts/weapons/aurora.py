@@ -177,11 +177,15 @@ def is_glow(c):
     return (g > r + 60 and g >= b - 40) or (b > g + 60 and r > g + 20)
 
 
+# Gold Aurora uses the light end of the gold palette (bright, pale gold), like the server owner asked
+LIGHT = dict(lo=0.45, hi=0.97)
+
+
 def gold(sprite_or_img, outline=OUT):
-    """Gold Aurora: navy and silver go gold (goldify), the aurora glow keeps its colours."""
+    """Gold Aurora: navy and silver go light gold (goldify), the aurora glow keeps its colours."""
     import goldify
     img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
-    g = goldify.gold_image(img, outline)
+    g = goldify.gold_image(img, outline, **LIGHT)
     gp, op = g.load(), img.load()
     for y in range(img.size[1]):
         for x in range(img.size[0]):

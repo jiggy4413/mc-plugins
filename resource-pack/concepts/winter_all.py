@@ -15,7 +15,7 @@ R = AA.R
 
 
 def gold_layer(img):
-    g = goldify.gold_image(img)
+    g = goldify.gold_image(img, **AW.LIGHT)
     gp, op = g.load(), img.load()
     for y in range(img.size[1]):
         for x in range(img.size[0]):
@@ -25,7 +25,7 @@ def gold_layer(img):
 
 
 def gold_quads(Q):
-    gq = goldify.gold_quads(Q)
+    gq = goldify.gold_quads(Q, **AW.LIGHT)
     return [(p, c if AW.is_glow(c) else gc, f) for (p, c, f), (_, gc, _) in zip(Q, gq)]
 
 
