@@ -69,7 +69,7 @@ the "Latest build" release. See README.md for commands and setup.
   glow colours. New Winter items sit in the winter part of items.yml (not at the bottom). Art:
   `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
   `concepts/winter-collection.png`. Frost Sword: Freeze only (3 s). Frost Scythe Armor Pierce 2/2.75/3.5/4.25/5%. Frost Trident: Frost Launch
-  (1-5% chance, launches the target, landing = 3 hearts). Still to decide: pickaxes, Aurora weapons, Aurora set bonus.
+  (1-5% chance, launches the target, landing = 3 hearts). Frost Pickaxe: Blizzard (0.1-0.3% per block, 5 s of double drops). Still to decide: Aurora weapons, Aurora set bonus.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

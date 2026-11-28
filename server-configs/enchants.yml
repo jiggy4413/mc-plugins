@@ -57,6 +57,10 @@ messages:
 
 # Extra settings for some prison enchants.
 enchant-settings:
+  blizzard:
+    # how long a blizzard lasts, and how much every mined block drops during it
+    seconds: 5
+    drop-multiplier: 2
   frost-launch:
     # how hard the target is thrown upward
     launch-power: 1.35
@@ -287,6 +291,20 @@ enchants:
         - 0.6        # level 5
       icon: PINK_DYE
       description: ["Chance to find bonus tokens", "or money while mining."]
+      in-menu: false
+
+    blizzard:
+      name: Blizzard
+      only-for: [PICKAXE]
+      # % chance per block to start a 5-second blizzard: double drops from every block you mine
+      strength:
+        - 0.1        # level 1
+        - 0.15       # level 2
+        - 0.2        # level 3
+        - 0.25       # level 4
+        - 0.3        # level 5
+      icon: SNOW_BLOCK
+      description: ["Chance to start a 5-second blizzard:", "double drops from every block you mine."]
       in-menu: false
 
   sword:

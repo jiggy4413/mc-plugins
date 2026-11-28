@@ -521,6 +521,7 @@ public final class EnchantEffects implements Listener {
         keyFinder(p);
         moneyFinder(p);
         luckyCharm(p);
+        blizzard(p);
         int xp = enchants.heldLevel(p, Enchants.Category.PICKAXE, "xp-boost");
         if (xp > 0 && roll(strength(Enchants.Category.PICKAXE, "xp-boost", xp))) {
             p.giveExp(1); // goes through Mending like any other XP
@@ -587,6 +588,56 @@ public final class EnchantEffects implements Listener {
             return;
         }
         enchants.actionBar(p, "&aMoney Finder: +$" + new java.text.DecimalFormat("#,##0").format(amount));
+    }
+
+    /** Who has a Blizzard going, and until when. */
+    private final Map<UUID, Long> blizzardUntil = new HashMap<UUID, Long>();
+
+    /**
+     * Blizzard (Frost Pickaxe): a small chance per block to start a short snowstorm around the player; while it
+     * lasts, every block they mine drops double (multiplier in enchants.yml).
+     */
+    private void blizzard(final Player p) {
+        Long until = blizzardUntil.get(p.getUniqueId());
+        long now = System.currentTimeMillis();
+        if (until != null && until > now) {
+            return;   // one blizzard at a time
+        }
+        int lvl = enchants.heldLevel(p, Enchants.Category.PICKAXE, "blizzard");
+        if (lvl <= 0 || !roll(strength(Enchants.Category.PICKAXE, "blizzard", lvl))) {
+            return;
+        }
+        final long secs = Math.max(1, settings("blizzard").getLong("seconds", 5));
+        blizzardUntil.put(p.getUniqueId(), now + secs * 1000L);
+        enchants.actionBar(p, "&b&lBlizzard! &fDouble drops for " + secs + "s");
+        p.playSound(p.getLocation(), Sound.ITEM_ELYTRA_FLYING, 0.5f, 1.6f);
+        new org.bukkit.scheduler.BukkitRunnable() {
+            int ticks = 0;
+            @Override
+            public void run() {
+                if (!p.isOnline() || ticks >= secs * 20) {
+                    cancel();
+                    return;
+                }
+                p.getWorld().spawnParticle(org.bukkit.Particle.SNOWFLAKE, p.getLocation().add(0, 2.2, 0), 14, 2.2, 0.6, 2.2, 0.01);
+                ticks += 5;
+            }
+        }.runTaskTimer(enchants.plugin(), 0L, 5L);
+    }
+
+    /** Blizzard's double drops: runs after auto-smelt (NORMAL) and before auto-pickup (HIGHEST). */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlizzardDrops(org.bukkit.event.block.BlockDropItemEvent event) {
+        Long until = blizzardUntil.get(event.getPlayer().getUniqueId());
+        if (until == null || until < System.currentTimeMillis()) {
+            return;
+        }
+        int mult = Math.max(1, settings("blizzard").getInt("drop-multiplier", 2));
+        for (org.bukkit.entity.Item drop : event.getItems()) {
+            ItemStack it = drop.getItemStack();
+            it.setAmount(Math.min(it.getMaxStackSize(), it.getAmount() * mult));
+            drop.setItemStack(it);
+        }
     }
 
     /** Lucky Charm (crate pickaxes): a small chance per block to find bonus tokens or bonus money. */

@@ -91,7 +91,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&b&lFrost Pickaxe"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&eBlizzard: {blizzard}% chance per block to start", "&ea 5-second blizzard: double drops", "&efrom every block you mine.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      blizzard: {1: 40, 2: 30, 3: 20, 4: 10}
 
   frosttrident:
     material: NETHERITE_SWORD
@@ -146,7 +148,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Frost Pickaxe"
-    lore: ["", "&7A Winter Crate exclusive."]
+    lore: ["", "&eBlizzard: {blizzard}% chance per block to start", "&ea 5-second blizzard: double drops", "&efrom every block you mine.", "", "&7A Winter Crate exclusive."]
+    enchants:
+      blizzard: 5
 
   goldfrosttrident:
     material: NETHERITE_SWORD
