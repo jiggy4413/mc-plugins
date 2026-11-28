@@ -135,6 +135,8 @@ enchant-settings:
     seconds: 3
   armor-pierce:
     message: "&b&lARMOR PIERCED!"
+    # a player can pierce armor at most once every this many seconds
+    cooldown-seconds: 10
   ender-shot:
     # Only arrows shot while sneaking teleport you, so normal shots stay normal.
     only-while-sneaking: true
