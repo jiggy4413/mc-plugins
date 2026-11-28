@@ -24,6 +24,16 @@ back-blings:
     item-model: "classicprison:goldsnowflake_backbling"
     lore: ["&7A giant golden snowflake worn on your back.", "", "&7A rare Winter Crate exclusive."]
     size: 1.2
+  auroramoon:
+    name: "&3&lAurora Moon"
+    item-model: "classicprison:auroramoon_backbling"
+    lore: ["&7A crescent moon trailing the northern lights.", "", "&7A Winter Crate exclusive."]
+    size: 1.3
+  goldauroramoon:
+    name: "&6&lGolden Aurora Moon"
+    item-model: "classicprison:goldauroramoon_backbling"
+    lore: ["&7A golden moon trailing the northern lights.", "", "&7A rare Winter Crate exclusive."]
+    size: 1.3
 
   # ---- Valentines (Thornheart + Cupid, regular and gold) ---- #
   heartofthorns:

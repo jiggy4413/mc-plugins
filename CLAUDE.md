@@ -14,9 +14,9 @@ the "Latest build" release. See README.md for commands and setup.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is
-  `winterhelmet`, `winterchestplate`, `winterleggings`, `winterboots` (same for goldwinter/thornheart/goldthornheart/cupid/goldcupid/agamemnon/tidecaller; items.yml `set:` ties them into a set whose
+  `winterhelmet`, `winterchestplate`, `winterleggings`, `winterboots` (same for goldwinter/aurora/goldaurora/thornheart/goldthornheart/cupid/goldcupid/agamemnon/tidecaller; items.yml `set:` ties them into a set whose
   armor enchants only work as a full set), weapons are
-  `frostsword`, `frostaxe`, `frostbow`, `frostscythe`.
+  `frostsword`, `frostaxe`, `frostbow`, `frostscythe`, `frostpickaxe`, `frosttrident` (+ `goldfrost*`).
 - `prison-core/src/main/resources/warps-menu.yml` is the server's own warps config, copied exactly
   (CRLF line endings). Keep it as is in future builds unless asked for a change.
 - The `title:` and `lines:` in `prison-core/src/main/resources/scoreboard.yml` are the server's own
@@ -62,3 +62,11 @@ the "Latest build" release. See README.md for commands and setup.
   New ones: drop a PNG in `resource-pack/backblings/` (file name = id) and add a cosmetics.yml entry; see the
   README there. Wings are drawn on 64x64 (tips need room), the rest on 48x48; cosmetics.yml `size` is the width
   of the whole picture, so the wings use 2.1.
+- Winter Crate (expanded Nov 2026): Winter Nova + frost weapons (now also a Frost Pickaxe and Frost Trident),
+  and a second set, **Aurora** (night sky: midnight navy, moon silver, northern-lights bands), with sword, axe,
+  bow, scythe, pickaxe, trident (melee, netherite sword; "trident" here is only the look) and the Aurora Moon
+  back bling, all with gold versions. Gold Aurora is LIGHT gold (goldify lo/hi 0.45/0.97) and keeps the aurora
+  glow colours. New Winter items sit in the winter part of items.yml (not at the bottom). Art:
+  `concepts/weapons/aurora.py`, `concepts/weapons/frost.py`, `concepts/new-sets/aurora.py`, sheet
+  `concepts/winter-collection.png`. Enchants and set bonus still to decide (ideas: Avalanche, Northern Lights,
+  Haste I/II).

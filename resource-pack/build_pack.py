@@ -48,10 +48,36 @@ os.chdir(cwd)
 import goldify  # noqa: E402
 import thornheart as VT  # noqa: E402  Thornheart tools + back blings
 import cupid as VC  # noqa: E402       Cupid tools + back blings
+import aurora as AW  # noqa: E402      Aurora tools + back bling
+import frost as FR  # noqa: E402       Frost Pickaxe + Frost Trident
+_spec = importlib.util.spec_from_file_location('aurora_armor', os.path.join(CONCEPTS, 'new-sets', 'aurora.py'))
+AA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(AA)   # Aurora armor (layers + 3D helmet)
+os.chdir(cwd)
 
-SETS = ['winter', 'goldwinter', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid', 'agamemnon', 'tidecaller']
+SETS = ['winter', 'goldwinter', 'aurora', 'goldaurora', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid', 'agamemnon', 'tidecaller']
 # gold versions of the Valentines sets: (source set, vines stay darker than the plate)
-VGOLD = {'goldthornheart': ('thornheart', True), 'goldcupid': ('cupid', False)}
+VGOLD = {'goldthornheart': ('thornheart', True), 'goldcupid': ('cupid', False), 'goldaurora': ('aurora', False)}
+# extra gold options per set: Gold Aurora is light gold and keeps its aurora glow colours
+VGOLD_OPTS = {'goldaurora': {'lo': 0.45, 'hi': 0.97, 'keep': 'glow'}}
+
+
+def keep_test(name):
+    return AW.is_glow if VGOLD_OPTS.get(name, {}).get('keep') == 'glow' else None
+
+
+def vgold_image(name, img, outline=None):
+    """the gold version of one of the VGOLD sets' images"""
+    src, vd = VGOLD[name]
+    o = VGOLD_OPTS.get(name, {})
+    g = goldify.gold_image(img, outline, vines_dark=vd, lo=o.get('lo', 0.2), hi=o.get('hi', 0.84))
+    keep = keep_test(name)
+    if keep:
+        gp, op = g.load(), img.load()
+        for y in range(img.size[1]):
+            for x in range(img.size[0]):
+                if op[x, y][3] and keep(op[x, y]):
+                    gp[x, y] = op[x, y]
+    return g
 PIECES = ['helmet', 'chestplate', 'leggings', 'boots']
 
 def p(*parts):
@@ -147,8 +173,9 @@ L2_BOXES = [(16, 16, 8, 12, 4), (0, 16, 4, 12, 4)]                    # waist, l
 fill_bottoms(LAYERS['winter'][0], L1_BOXES); fill_bottoms(LAYERS['winter'][1], L2_BOXES)
 LAYERS['goldwinter'] = (gold_image(LAYERS['winter'][0]), gold_image(LAYERS['winter'][1]))
 LAYERS['cupid'] = CU.cupid_layers()
+LAYERS['aurora'] = AA.aurora_layers()
 for g, (src, vd) in VGOLD.items():
-    LAYERS[g] = (goldify.gold_image(LAYERS[src][0], vines_dark=vd), goldify.gold_image(LAYERS[src][1], vines_dark=vd))
+    LAYERS[g] = (vgold_image(g, LAYERS[src][0]), vgold_image(g, LAYERS[src][1]))
 for s, (l1, l2) in LAYERS.items():
     fill_bottoms(l1, L1_BOXES)
     fill_bottoms(l2, L2_BOXES)
@@ -169,12 +196,12 @@ def capture(fn, *args):
     boxes = []
     def rec(x0, y0, z0, w, h, d, f):
         boxes.append((x0, y0, z0, w, h, d, f)); return []
-    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid)
-    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = rec
+    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid)
+    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = AA.solid = rec
     try:
         fn(*args)
     finally:
-        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid = saved
+        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid = saved
     return boxes
 
 HELMETS = {
@@ -184,6 +211,8 @@ HELMETS = {
     'goldthornheart': (None, lambda: G['thornheart_helmet3d'](0)),
     'cupid': (None, lambda: CU.cupid_helmet3d(0)),                    # winged circlet + halo, face visible
     'goldcupid': (None, lambda: CU.cupid_helmet3d(0)),
+    'aurora': (None, lambda: AA.aurora_helmet3d(0)),                  # crown of aurora crystals, face visible
+    'goldaurora': (None, lambda: AA.aurora_helmet3d(0)),
     'agamemnon': (R.H, lambda: R.helmet3d(0, 0, 0)),
     'tidecaller': (LAYERS['tidecaller'][0], lambda: G['tidecaller_helmet3d'](0)),
 }
@@ -251,8 +280,14 @@ def helmet_model(name, shell_tex, builder):
                         c = fn(face, u, v, fw, fh)
                         if c and (len(c) < 4 or c[3] > 0):
                             cols.append(c)
-        gd = goldify.Golder(cols, vines_dark=VGOLD[name][1])
-        boxes = [(x0, y0, z0, w, h, d, (lambda f: (lambda *a: ((gd(f(*a)) + (255,)) if f(*a) else None)))(fn))
+        o = VGOLD_OPTS.get(name, {})
+        gd = goldify.Golder(cols, lo=o.get('lo', 0.2), hi=o.get('hi', 0.84), vines_dark=VGOLD[name][1])
+        keep = keep_test(name)
+        def recol(c, gd=gd, keep=keep):
+            if keep and keep(c):
+                return tuple(c[:3]) + (255,)
+            return gd(c) + (255,)
+        boxes = [(x0, y0, z0, w, h, d, (lambda f: (lambda *a: (recol(f(*a)) if f(*a) else None)))(fn))
                  for (x0, y0, z0, w, h, d, fn) in boxes]
     for (x0, y0, z0, w, h, d, fn) in boxes:
         W_, H_, D_ = max(1, int(w*2)), max(1, int(h*2)), max(1, int(d*2))
@@ -416,6 +451,35 @@ def cupid_icons():
         return pearl(x, y)
     return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
 
+def aurora_icons():
+    NV, NVL, NVD, SI, SIL, SID = AA.NV, AA.NVL, AA.NVD, AA.SI, AA.SIL, AA.SID
+    bands = (AA.GR, AA.TE, AA.VI)
+    navy = lambda x, y: AA.navy(x, y, 9)[:3]
+    def wave(x, y, y0):
+        for i, col in enumerate(bands):
+            if abs(y - (y0 + i * 2 + 1.5 * math.sin(x / 5.0 + i))) <= 0.7:
+                return col
+        return None
+    def chest(x, y):
+        if y < 10 and (x < 11 or x > 20):                          # silver shoulder guards, aurora rim
+            return bands[(x // 3) % 3] if y >= 8 else (SIL if (x + y) % 5 == 0 else SI)
+        if y <= 7: return SI
+        if 26 <= y <= 27: return SI
+        w = wave(x, y, 11)
+        if w: return w
+        if (x * 7 + y * 13) % 41 == 0: return AA.ST
+        return navy(x, y)
+    def legs(x, y):
+        if y < 7: return SI
+        if 17 <= y <= 21: return bands[min(2, (y - 17) // 2)]
+        if (x * 5 + y * 11) % 37 == 0: return AA.ST
+        return navy(x, y)
+    def boots(x, y):
+        if y >= 28: return SI
+        if y in (12, 13): return bands[(x // 3) % 3]
+        return navy(x, y)
+    return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
+
 ICONS = {
     'winter': {k: Image.open(os.path.join(OLD, 'textures', 'item', 'nova', f'winter_nova_{k}.png')).convert('RGBA')
                for k in ('chestplate', 'leggings', 'boots')},
@@ -428,8 +492,9 @@ ICONS = {
 
 ICONS['goldwinter'] = {k: gold_image(v) for k, v in ICONS['winter'].items()}
 ICONS['cupid'] = cupid_icons()
+ICONS['aurora'] = aurora_icons()
 for g, (src, vd) in VGOLD.items():
-    ICONS[g] = {k: goldify.gold_image(v, OUTLINE[:3], vines_dark=vd) for k, v in ICONS[src].items()}
+    ICONS[g] = {k: vgold_image(g, v, OUTLINE[:3]) for k, v in ICONS[src].items()}
 for s in SETS:
     for piece in PIECES:
         model_id = f'{NS}:item/{s}_{piece}'
@@ -637,6 +702,35 @@ for bid, mod, fn in VBLINGS:
     for gold_ in (False, True):
         full = ('gold' + bid) if gold_ else bid
         flat_backbling(full, vsprite(mod, fn, gold_, gold_ and mod is VT))
+
+# ---------------------------------------------------------------- Winter Crate additions (item-model, 32x32)
+# Frost Pickaxe + Frost Trident (and gold), the six Aurora weapons (and gold), the Aurora Moon back bling.
+def winter_tool(name, img, kind):
+    if kind == 'bow':
+        frames = []
+        for k, im in enumerate(img):
+            mid = f'{NS}:item/winter/{name}' if k == 0 else f'{NS}:item/winter/{name}_pulling_{k-1}'
+            im.save(p('assets', NS, 'textures', 'item', 'winter', mid.split('/')[-1] + '.png'))
+            write_json({'parent': 'minecraft:item/bow', 'textures': {'layer0': mid}},
+                       'assets', NS, 'models', 'item', 'winter', mid.split('/')[-1] + '.json')
+            frames.append(mid)
+        write_json({'model': bow(*frames)}, 'assets', NS, 'items', name + '.json')
+        return
+    img.save(p('assets', NS, 'textures', 'item', 'winter', name + '.png'))
+    write_json({'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{NS}:item/winter/{name}'}, 'display': HANDHELD},
+               'assets', NS, 'models', 'item', 'winter', name + '.json')
+    write_json({'model': m(f'{NS}:item/winter/{name}')}, 'assets', NS, 'items', name + '.json')
+
+for t, fn in (('pickaxe', FR.pickaxe), ('trident', FR.trident)):
+    winter_tool('frost' + t, fn().image(), t)
+    winter_tool('goldfrost' + t, FR.gold(fn().image()), t)
+for t in ('sword', 'axe', 'scythe', 'pickaxe', 'trident'):
+    winter_tool('aurora' + t, getattr(AW, t)().image(), t)
+    winter_tool('goldaurora' + t, AW.gold(getattr(AW, t)()), t)
+winter_tool('aurorabow', [AW.bow(k).image() for k in range(4)], 'bow')
+winter_tool('goldaurorabow', [AW.gold(AW.bow(k)) for k in range(4)], 'bow')
+flat_backbling('auroramoon', AW.backbling().image())
+flat_backbling('goldauroramoon', AW.gold(AW.backbling()))
 
 # ---------------------------------------------------------------- drop-in back blings
 # Any PNG in resource-pack/backblings/ becomes a flat back bling named after the file

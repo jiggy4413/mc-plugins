@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "classicprison:goldaurora"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "classicprison:goldaurora"
+      }
+    ]
+  }
+}
