@@ -36,6 +36,26 @@ back-blings:
     item-model: "classicprison:goldauroramoon_backbling"
     lore: ["&7A golden moon trailing the northern lights.", "", "&7A rare Winter Crate exclusive."]
     size: 1.3
+  frostwings:
+    name: "&b&lFrost Wings"
+    item-model: "classicprison:frostwings_backbling"
+    lore: ["&7Wings of ice crystal with frosted tips.", "", "&7A Winter Crate exclusive."]
+    size: 2.1
+  goldfrostwings:
+    name: "&6&lGolden Frost Wings"
+    item-model: "classicprison:goldfrostwings_backbling"
+    lore: ["&7Golden wings of ice crystal.", "", "&7A rare Winter Crate exclusive."]
+    size: 2.1
+  aurorawings:
+    name: "&3&lAurora Wings"
+    item-model: "classicprison:aurorawings_backbling"
+    lore: ["&7Midnight wings with the northern lights", "&7flowing across them.", "", "&7A Winter Crate exclusive."]
+    size: 2.1
+  goldaurorawings:
+    name: "&6&lGolden Aurora Wings"
+    item-model: "classicprison:goldaurorawings_backbling"
+    lore: ["&7Golden wings with the northern lights", "&7flowing across them.", "", "&7A rare Winter Crate exclusive."]
+    size: 2.1
 
   # ---- VALENTINES ---- #
   heartofthorns:

@@ -74,7 +74,9 @@ the "Latest build" release. See README.md for commands and setup.
   players within 3 blocks of the target), Polar Night scythe (3-7%, 3 s Weakness I), Gravity Pull trident (1-5%, pulls
   the target in), Northern Lights pickaxe (0.1-0.3% per block, 8 s where every mined block gives 1-3 tokens).
   Winter crate (SpecialCrate.crate, IN_ORDER_MULTIPAGE, all 10): Winter Nova + 6 frost tools + snowflake, gold of
-  those, then Aurora armor + 6 tools + Aurora Moon, then gold Aurora.
+  those, then Aurora armor + 6 tools + Aurora Moon, then gold Aurora. Reordered by the owner like the Valentines crate:
+  tools (frost, aurora, gold frost, gold aurora), then armor, then back blings (Snowflake, Aurora Moon, Frost Wings,
+  Aurora Wings, then the gold ones). Frost Wings + Aurora Wings (and gold): `backbling_wings()` in frost.py / aurora.py.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

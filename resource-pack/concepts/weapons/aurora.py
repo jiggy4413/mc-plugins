@@ -192,3 +192,41 @@ def gold(sprite_or_img, outline=OUT):
             if op[x, y][3] and is_glow(op[x, y]):
                 gp[x, y] = op[x, y]
     return g
+
+
+def backbling_wings():
+    """Aurora Wings (64x64, centre 32): raised midnight-navy wings with the northern lights flowing across them
+    (green -> teal -> violet from the root to the tips), a moon-silver leading edge, stars, and a crescent-moon clasp."""
+    s = base(64)
+    C, Y = 32, 28
+    for side in (-1, 1):
+        f = parts.wing_shape(C, side, root_y=Y, span=22, rise=13, drop=17, scallops=6)
+        s.where(lambda x, y: f(x, y) is not None, 'navy')
+        def band(x, y, lo, hi):
+            r = f(x, y)
+            if r is None:
+                return False
+            u, dpt, _ = r
+            mid = 0.48 + 0.12 * math.sin(u * 9)            # a wavy ribbon through the middle of the wing
+            return lo <= dpt - mid <= hi
+        for m, (lo, hi) in (('green', (-.21, -.07)), ('teal', (-.07, .07)), ('violet', (.07, .21))):
+            s.where(lambda x, y, lo=lo, hi=hi: band(x, y, lo, hi), m)
+        s.where(lambda x, y: f(x, y) is not None and f(x, y)[2], 'silver')       # silver feather tips
+        top = [(C + side * (3 + 22 * u / 10), Y - 13 * (u / 10) ** .75) for u in range(0, 11)]
+        s.path(top, 0.9, 'silver')
+        for k in range(1, 6):                                                    # feather separations
+            u = k / 6
+            x0, y0 = C + side * (3 + 22 * u), Y - 13 * u ** .75
+            for t in range(3, 10):
+                x, y = int(x0 - side * t * .35), int(y0 + t * 1.1)
+                if s.mat[y][x] == 'navy':
+                    s.color(x, y, NAVY[2])
+        for x, y in ((C + side * 12, Y + 4), (C + side * 19, Y - 3), (C + side * 8, Y + 11), (C + side * 22, Y + 6)):
+            if s.mat[y][x] == 'navy':
+                star(s, x, y)
+    # crescent-moon clasp with a star
+    s.disc((C, Y - 1), 3.8, 'navy')
+    s.where(lambda x, y: math.hypot(x + .5 - C, y + .5 - (Y - 1)) <= 3.3
+            and math.hypot(x + .5 - (C + 1.6), y + .5 - (Y - 2.4)) >= 2.6, 'silver')
+    s.color(C + 1, Y - 1, STAR)
+    return s

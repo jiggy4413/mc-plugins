@@ -89,3 +89,36 @@ def gold(img):
             k = c[:3] if c[:3] in m else min(keys, key=lambda k: sum((k[i] - c[i]) ** 2 for i in range(3)))
             px[x, y] = m[k] + (c[3],)
     return out
+
+
+def backbling_wings():
+    """Frost Wings (64x64, centre 32): two raised wings of ice crystal. Pale ice feathers that deepen to blue
+    towards the jagged crystal tips, steel bones, white frost along the top edge and a snowflake clasp."""
+    s = Sprite(OUT, 64)
+    s.ramp('ice', *ICE); s.ramp('steel', *STEEL); s.ramp('dark', *DARK)
+    s.ramp('pale', (240, 250, 255), (206, 238, 255), (150, 206, 240))
+    C, Y = 32, 28
+    for side in (-1, 1):
+        f = parts.wing_shape(C, side, root_y=Y, span=22, rise=13, drop=17, scallops=6)
+        s.where(lambda x, y: f(x, y) is not None, 'pale')
+        s.where(lambda x, y: f(x, y) is not None and f(x, y)[1] > .45, 'ice')
+        s.where(lambda x, y: f(x, y) is not None and f(x, y)[2], 'dark')        # crystal tips
+        for k in range(1, 6):                                                    # crystal feather separations
+            u = k / 6
+            x0, y0 = C + side * (3 + 22 * u), Y - 13 * u ** .75
+            for t in range(2, 12):
+                x, y = int(x0 - side * t * .35), int(y0 + t * 1.1)
+                if s.mat[y][x] in ('pale', 'ice'):
+                    s.color(x, y, ICE[2] if s.mat[y][x] == 'ice' else ICE[1])
+        top = [(C + side * (3 + 22 * u / 10), Y - 13 * (u / 10) ** .75) for u in range(0, 11)]
+        s.path(top, 0.8, 'steel')
+        for x, y in top[2::2]:                                                   # frost sparkles on the top edge
+            s.color(int(x), int(y) - 1, WHITE)
+            s.color(int(x), int(y) - 2, CYAN)
+    # snowflake clasp
+    cx, cy = C, Y - 1
+    s.disc((cx, cy), 4.2, 'dark')
+    for dx, dy in ((0, -3), (0, 3), (-3, 0), (3, 0), (-2, -2), (2, 2), (-2, 2), (2, -2), (0, -2), (0, 2), (-2, 0), (2, 0)):
+        s.color(cx + dx, cy + dy, WHITE)
+    s.color(cx, cy, CYAN)
+    return s

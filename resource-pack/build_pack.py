@@ -731,6 +731,10 @@ winter_tool('aurorabow', [AW.bow(k).image() for k in range(4)], 'bow')
 winter_tool('goldaurorabow', [AW.gold(AW.bow(k)) for k in range(4)], 'bow')
 flat_backbling('auroramoon', AW.backbling().image())
 flat_backbling('goldauroramoon', AW.gold(AW.backbling()))
+flat_backbling('frostwings', FR.backbling_wings().image())            # wings: 64x64 like the Valentines wings
+flat_backbling('goldfrostwings', FR.gold(FR.backbling_wings().image()))
+flat_backbling('aurorawings', AW.backbling_wings().image())
+flat_backbling('goldaurorawings', AW.gold(AW.backbling_wings()))
 
 # ---------------------------------------------------------------- drop-in back blings
 # Any PNG in resource-pack/backblings/ becomes a flat back bling named after the file
