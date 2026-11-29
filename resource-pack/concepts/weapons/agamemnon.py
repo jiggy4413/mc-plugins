@@ -88,18 +88,45 @@ def bow(pull=0):
 
 
 def scythe():
-    """Navy crescent with a gold edge; a black horsehair tuft (like the helmet crest) at the joint."""
+    """Double scythe: a navy crescent at each end of a dark haft, gold edges, gold bands and a gold boss."""
     s = base()
-    s.line((3, 29), (22, 10), 1.2, 'wood')
-    for t in (0.2, 0.45, 0.7):
-        x, y = 3 + 19 * t, 29 - 19 * t
+    pts = parts.double_scythe(s, 'wood', 'steel')
+    edge = [(23.5, 4.2), (20.5, 3.8), (16.5, 4.3), (14, 5.2)]
+    s.path(edge, 0.45, 'gold')
+    s.path([(32 - x, 32 - y) for x, y in edge], 0.45, 'gold')
+    for t in (0.3, 0.7):
+        x, y = 5 + 22 * t, 27 - 22 * t
         s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
-    parts.crescent(s, [(22.5, 9.5), (21, 5.5), (17, 3.2), (11, 3), (5.5, 4.5), (2, 8)],
-                   [2.6, 2.8, 2.6, 2.1, 1.4, 0.6], 'steel')
-    s.path([(19.5, 7.3), (16, 5.8), (11, 5.6), (6, 6.6), (3, 8.3)], 0.65, 'gold')
-    s.disc((22, 10), 2.0, 'gold')
-    for i in range(4):                                            # horsehair tuft
-        s.line((23.5, 11.5 + i * .4), (26 + i * .8, 14 + i * 1.2), 0.7, 'hair')
+    s.disc((16, 16), 1.9, 'gold')
+    s.put(16, 16, 'hair')
+    return s
+
+
+def spear():
+    """Double dory: a dark shaft with a gold-edged navy leaf head at each end and a black horsehair tassel."""
+    s = base()
+    parts.double_spear(s, 'wood', 'steel', edge='gold', length=8.5, width=2.7)
+    for p in ((22, 10), (10, 22)):                                # gold collars under each head
+        s.line((p[0] - .8, p[1] + .8), (p[0] + .8, p[1] - .8), 1.5, 'gold')
+    s.line((14.5, 17.5), (17.5, 14.5), 1.25, 'hair')              # black leather grip
+    return s
+
+
+def pickaxe():
+    """Warlord pick: a navy head sweeping into two gold points, a gold crest-holder ridge on top, dark haft."""
+    s = base()
+    s.line((3.5, 29), (18.5, 14), 1.3, 'wood')
+    for t in (0.3, 0.6):
+        x, y = 3.5 + 15 * t, 29 - 15 * t
+        s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
+    H = (19, 13)
+    parts.pick_head(s, H, 'steel', half=13.5, thick=2.6, bow=0.04, tip_mat='gold', tip_len=4.0)
+    for o in range(-6, 7, 3):                                     # gold rivets along the head
+        p = parts.local(H, [(1.5 - 0.04 * o * o + 0.3, o)])[0]
+        s.put(int(p[0]), int(p[1]), 'gold')
+    s.disc((19, 13), 2.0, 'gold')
+    for i in range(3):                                            # little black crest on the head
+        s.line((19.5 + i * .3, 11.5), (22 + i, 8 + i * .4), 0.6, 'hair')
     return s
 
 
@@ -123,3 +150,58 @@ def backbling():
         if k % 2 == 0:
             s.put(int(c[0] + 17 * math.cos(a)), int(c[1] + 17 * math.sin(a)), 'gold')
     return s
+
+
+def backbling_spears():
+    """Crossed Spears (48x48): two crossed dory spears behind a gold laurel wreath with a navy plume."""
+    s = base(48)
+    for a, b in (((6, 42), (40, 8)), ((42, 42), (8, 8))):
+        s.line(a, b, 1.1, 'wood')
+        d = ((b[0] - a[0]) / math.hypot(b[0] - a[0], b[1] - a[1]), (b[1] - a[1]) / math.hypot(b[0] - a[0], b[1] - a[1]))
+        parts.leaf(s, (b[0] - d[0] * 3, b[1] - d[1] * 3), d, 'steel', 9, 2.6, edge='gold')
+        s.line((a[0] + d[0] * 2, a[1] + d[1] * 2), (a[0] + d[0] * 4, a[1] + d[1] * 4), 1.5, 'gold')   # butt cap
+    # laurel wreath: two arcs of leaves around the crossing
+    c = (24, 25)
+    for side in (-1, 1):
+        for k in range(9):
+            ang = math.radians(100 + k * 17) if side < 0 else math.radians(80 - k * 17)
+            x, y = c[0] + 9.5 * math.cos(ang), c[1] + 9.5 * math.sin(ang)
+            s.disc((x, y), 1.5, 'gold')
+    s.disc(c, 4.2, 'steel')
+    s.disc(c, 2.0, 'gold')
+    return s
+
+
+def is_trim(c):
+    """the gold trim colours (warm, saturated) - they turn black on Gold Agamemnon"""
+    r, g, b = c[:3]
+    return r > 140 and r > b + 70 and g > b + 30
+
+
+def _dark(c):
+    k = (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255
+    v = int(18 + 40 * k)
+    return (v, v - 2, v + 6)
+
+
+def gold(sprite_or_img, outline=OUT):
+    """Gold Agamemnon: the colours swap - the navy steel turns gold and the gold trim turns black."""
+    import goldify
+    img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
+    g = goldify.gold_image(img, outline, lo=0.3, hi=0.95)
+    gp, op = g.load(), img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            c = op[x, y]
+            if c[3] and is_trim(c):
+                gp[x, y] = _dark(c) + (c[3],)
+    return g
+
+
+def gold_quads(Q):
+    """the same swap for 3D helmet boxes"""
+    import goldify
+    crest = {(18, 22, 34), (66, 78, 104), (36, 44, 62)}            # the horsehair crest stays black
+    g = goldify.Golder([c for _, c, _ in Q if not is_trim(c) and tuple(c[:3]) not in crest], lo=0.3, hi=0.95)
+    return [(p, (tuple(c[:3]) if tuple(c[:3]) in crest else (_dark(c) if is_trim(c) else g(c))) + (255,), f)
+            for p, c, f in Q]

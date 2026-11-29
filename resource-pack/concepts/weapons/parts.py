@@ -132,3 +132,34 @@ def trident_head(s, base_pt, mat, tips=None, length=9.0, spread=3.4):
         s.line(P(L - 1.8, o), P(L + 0.8, o), 0.75, tip_mat)
         side = -1 if o < 0 else 1
         s.line(P(L - 2.2, o), P(L - 3.4, o + side * 1.2), 0.45, tip_mat)   # barb
+
+
+def leaf(s, base_pt, d, mat, length=8.0, width=2.4, edge=None):
+    """leaf-shaped spear head from base_pt pointing along unit vector d (widest a third of the way up)."""
+    nx, ny = -d[1], d[0]
+    for k in range(101):
+        t = k / 100
+        w = width * math.sin(math.pi * min(1, t / 0.4)) if t < 0.4 else width * (1 - t) / 0.6
+        x, y = base_pt[0] + d[0] * length * t, base_pt[1] + d[1] * length * t
+        s.line((x, y), (x + .01, y + .01), max(.45, w), mat)
+        if edge and w > 1.0 and 0.1 < t < 0.95:
+            s.put(int(x + nx * (w - .4)), int(y + ny * (w - .4)), edge)
+
+
+def double_spear(s, shaft_mat, head_mat, edge=None, length=7.5, width=2.3):
+    """a spear with a head at both ends: shaft corner to corner, heads at the top right and bottom left."""
+    a, b = (8, 24), (24, 8)
+    s.line(a, b, 0.95, shaft_mat)
+    leaf(s, (23, 9), (0.707, -0.707), head_mat, length, width, edge)
+    leaf(s, (9, 23), (-0.707, 0.707), head_mat, length, width, edge)
+    return a, b
+
+
+def double_scythe(s, haft_mat, blade_mat):
+    """a haft with a crescent blade at each end, turned opposite ways (point symmetric around the centre)."""
+    s.line((5, 27), (27, 5), 1.15, haft_mat)
+    pts = [(26.5, 5.5), (24.5, 2.8), (20.5, 2.2), (16.5, 2.8), (13, 4.6)]
+    rs = [1.6, 1.9, 1.7, 1.1, 0.45]
+    crescent(s, pts, rs, blade_mat)
+    crescent(s, [(32 - x, 32 - y) for x, y in pts], rs, blade_mat)
+    return pts
