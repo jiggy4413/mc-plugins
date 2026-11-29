@@ -86,6 +86,38 @@ enchant-settings:
     seconds: 8
     tokens-min: 1
     tokens-max: 3
+  conquest:
+    # hits on the same target stack up to max-stacks; the streak resets after reset-seconds without a hit
+    max-stacks: 3
+    reset-seconds: 3
+  cleave:
+    # the shockwave hurts every other player this close to the target, for this % of the hit (level I-V)
+    radius: 10
+    damage-percent: [20, 25, 30, 35, 40]
+  shieldbreaker:
+    seconds: 5
+  warlords-mark:
+    seconds: 5
+    # extra damage the marked player takes from everyone (level I-V of the scythe that marked them)
+    bonus-damage-percent: [10, 12.5, 15, 17.5, 20]
+  volley:
+    spread-degrees: 8
+  war-march:
+    seconds: 6
+    # Speed and Haste level
+    level: 2
+  lions-roar:
+    radius: 4
+    seconds: 2
+  titan-strike:
+    multiplier: 2
+  nemean-hide:
+    reduce-percent: 50
+  hydra-arrows:
+    seconds: 3
+  hesperides:
+    # % of the apples found that are enchanted golden apples
+    enchanted-chance: 10
   frost-launch:
     # how hard the target is thrown upward
     launch-power: 1.35
@@ -365,6 +397,34 @@ enchants:
         - 0.3        # level 5
       icon: PRISMARINE_CRYSTALS
       description: ["Chance to start 8 seconds of northern", "lights: every block you mine gives tokens."]
+      in-menu: false
+
+    war-march:
+      name: War March
+      only-for: [PICKAXE]
+      # % chance per block for 6 seconds of Speed II + Haste II
+      strength:
+        - 0.2        # level 1
+        - 0.3        # level 2
+        - 0.4        # level 3
+        - 0.5        # level 4
+        - 0.6        # level 5
+      icon: GOAT_HORN
+      description: ["Chance for a burst of", "Speed and Haste."]
+      in-menu: false
+
+    hesperides:
+      name: Hesperides
+      only-for: [PICKAXE]
+      # % chance per block to find a golden apple (sometimes enchanted)
+      strength:
+        - 0.1        # level 1
+        - 0.15       # level 2
+        - 0.2        # level 3
+        - 0.25       # level 4
+        - 0.3        # level 5
+      icon: GOLDEN_APPLE
+      description: ["Chance to find a golden apple", "while mining."]
       in-menu: false
 
   sword:
@@ -801,6 +861,146 @@ enchants:
         - 5          # level 5
       icon: ENDER_EYE
       description: ["Chance to pull your target", "toward you."]
+      in-menu: false
+
+    conquest:
+      name: Conquest
+      only-for: [SWORD]
+      # % bonus damage per hit in a row on the same target (up to 3 stacks)
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: GOLDEN_SWORD
+      description: ["Each hit in a row on the same", "target deals more damage."]
+      in-menu: false
+
+    cleave:
+      name: Cleave
+      only-for: [AXE]
+      # % chance a hit sends out a shockwave (damage % per level in enchant-settings)
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: COARSE_DIRT
+      description: ["Chance for a shockwave that hurts", "every player within 10 blocks."]
+      in-menu: false
+
+    shieldbreaker:
+      name: Shieldbreaker
+      only-for: [SWORD]
+      # % chance a hit knocks the target's shield out of use for 5 seconds
+      strength:
+        - 8          # level 1
+        - 11         # level 2
+        - 14         # level 3
+        - 17         # level 4
+        - 20         # level 5
+      icon: SHIELD
+      description: ["Chance to break your target's", "shield for 5 seconds."]
+      in-menu: false
+
+    warlords-mark:
+      name: Warlord's Mark
+      only-for: [HOE]
+      # % chance a hit marks the target (glowing, takes more damage from everyone)
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: GOAT_HORN
+      description: ["Chance to mark your target:", "they take more damage from everyone."]
+      in-menu: false
+
+    volley:
+      name: Volley
+      only-for: [BOW]
+      # % chance to fire 2 extra arrows
+      strength:
+        - 5          # level 1
+        - 7.5        # level 2
+        - 10         # level 3
+        - 12.5       # level 4
+        - 15         # level 5
+      icon: SPECTRAL_ARROW
+      description: ["Chance to fire 2 extra arrows."]
+      in-menu: false
+
+    lions-roar:
+      name: Lion's Roar
+      only-for: [SWORD]
+      # % chance a hit makes you roar: enemies within 4 blocks get Slowness I + Weakness I
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: BELL
+      description: ["Chance to roar: nearby enemies", "are slowed and weakened."]
+      in-menu: false
+
+    titan-strike:
+      name: Titan Strike
+      only-for: [AXE]
+      # % chance a hit deals double damage
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: ANVIL
+      description: ["Chance for a hit to deal", "double damage."]
+      in-menu: false
+
+    unstoppable:
+      name: Unstoppable
+      only-for: [SWORD]
+      # % less knockback while holding it (always on)
+      strength:
+        - 20         # level 1
+        - 30         # level 2
+        - 40         # level 3
+        - 50         # level 4
+        - 60         # level 5
+      icon: OBSIDIAN
+      description: ["Take less knockback while", "holding it."]
+      in-menu: false
+
+    nemean-hide:
+      name: Nemean Hide
+      only-for: [HOE]
+      # % chance to take only half the damage when hit while holding it
+      strength:
+        - 3          # level 1
+        - 4          # level 2
+        - 5          # level 3
+        - 6          # level 4
+        - 7          # level 5
+      icon: LEATHER
+      description: ["Chance to take only half", "the damage when you're hit."]
+      in-menu: false
+
+    hydra-arrows:
+      name: Hydra Arrows
+      only-for: [BOW]
+      # % chance an arrow poisons the target (Poison I, 3 seconds)
+      strength:
+        - 10         # level 1
+        - 15         # level 2
+        - 20         # level 3
+        - 25         # level 4
+        - 30         # level 5
+      icon: TIPPED_ARROW
+      description: ["Chance for your arrows to", "poison the target."]
       in-menu: false
 
   armor:

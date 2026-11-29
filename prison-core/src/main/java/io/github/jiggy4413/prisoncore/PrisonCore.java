@@ -92,6 +92,7 @@ public final class PrisonCore extends JavaPlugin {
                 "io.github.jiggy4413.prisoncore.store.Store",
                 "io.github.jiggy4413.prisoncore.enchants.EnchantEffects",
                 "io.github.jiggy4413.prisoncore.enchants.WeaponEnchants",
+                "io.github.jiggy4413.prisoncore.enchants.MythEnchants",
                 "io.github.jiggy4413.prisoncore.soulbound.Soulbound",
                 "io.github.jiggy4413.prisoncore.enchants.SpecialItems",
                 "io.github.jiggy4413.prisoncore.store.Store$Menu");
@@ -143,6 +144,7 @@ public final class PrisonCore extends JavaPlugin {
         enchantEffects = new io.github.jiggy4413.prisoncore.enchants.EnchantEffects(enchants, mines, tokens);
         getServer().getPluginManager().registerEvents(enchantEffects, this);
         getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.enchants.WeaponEnchants(enchants), this);
+        getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.enchants.MythEnchants(enchants, mines), this);
         enchantEffects.start();
         cosmetics = new io.github.jiggy4413.prisoncore.cosmetics.Cosmetics(this);
         cosmetics.load();

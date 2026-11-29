@@ -425,7 +425,8 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
     private void applyHaste() {
         for (Player p : Bukkit.getOnlinePlayers()) {
             int lvl = heldLevel(p, Category.PICKAXE, "haste") + setHaste(p);
-            if (lvl > 0) {
+            PotionEffect cur = p.getPotionEffect(PotionEffectType.HASTE);
+            if (lvl > 0 && (cur == null || cur.isAmbient() || cur.getAmplifier() <= lvl - 1)) {   // never cut a stronger Haste short (War March)
                 p.addPotionEffect(new PotionEffect(PotionEffectType.HASTE, 80, lvl - 1, true, false, false), true);
             }
         }

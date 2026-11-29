@@ -87,8 +87,15 @@ the "Latest build" release. See README.md for commands and setup.
   Hercules = all gold, no red (`goldify ... keep_gems=False`). Per set: 4 armor + sword, axe (double), spear
   (double, NETHERITE_SWORD), scythe (double, NETHERITE_HOE, 8 dmg / 1.2 speed), bow, pickaxe + 2 back blings
   (hopliteshield, crossedspears / nemeanlion, herculesclub, + gold*). Set bonuses on the chestplate: Agamemnon
-  Strength I/II (`myth-strength`), Hercules Resistance I/II (`myth-resistance`). Weapon/pickaxe enchants NOT
-  decided yet. Hercules scythe keeps the round crescents (`double_scythe_crescent`); every other scythe uses the
+  Strength I/II (`myth-strength`), Hercules Resistance I/II (`myth-resistance`). Weapon enchants (PrisonCore
+  2.14.0, `MythEnchants.java`): Agamemnon Conquest sword (+3-7% per hit in a row, 3 stacks), Cleave axe (3-7% shockwave,
+  20-40% of the hit to every player within 10 blocks), Shieldbreaker spear (8-20%, shield off 5 s), Warlord's Mark
+  scythe (3-7%, glow + 10-20% more damage from everyone for 5 s), Volley bow (5-15%, 2 extra arrows), War March pickaxe
+  (0.2-0.6%/block, 6 s Speed II + Haste II). Hercules Lion's Roar sword (3-7%, Slowness+Weakness to enemies within 4),
+  Titan Strike axe (3-7% double damage), Unstoppable spear (20-60% less knockback, always on), Nemean Hide scythe
+  (3-7% half damage when hit), Hydra Arrows bow (10-30%, Poison I 3 s), Hesperides pickaxe (0.1-0.3%/block golden
+  apple, 10% enchanted). Rejected by the owner: Phalanx, Siege, Plunder, Spoils of Troy. Crate: MythologicalCrate.crate
+  (all 10; tools Agamemnon, Hercules, gold Agamemnon, gold Hercules; armor same order; back blings, then gold). Hercules scythe keeps the round crescents (`double_scythe_crescent`); every other scythe uses the
   sharp drooping blade (`parts.sharp_blade`). Art: `concepts/weapons/agamemnon.py`, `hercules.py`,
   `concepts/new-sets/hercules.py`, sheet `concepts/mythological-collection.png` (`myth_all.py`).
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future

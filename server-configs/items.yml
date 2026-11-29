@@ -956,7 +956,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Sword"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e+{conquest}% damage for each hit in a row", "&eon the same target (up to 3).", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      conquest: {1: 40, 2: 30, 3: 20, 4: 10}
 
   agamemnonaxe:
     material: NETHERITE_AXE
@@ -964,7 +966,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Axe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{cleave}% chance for a shockwave that hurts", "&eevery player within 10 blocks.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      cleave: {1: 40, 2: 30, 3: 20, 4: 10}
 
   agamemnonspear:
     material: NETHERITE_SWORD
@@ -972,7 +976,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Spear"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{shieldbreaker}% chance to break your", "&etarget's shield for 5 seconds.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      shieldbreaker: {1: 40, 2: 30, 3: 20, 4: 10}
 
   agamemnonscythe:
     material: NETHERITE_HOE
@@ -982,14 +988,18 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&6&lAgamemnon Scythe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{warlords-mark}% chance to mark your target:", "&ethey glow and take more damage", "&efrom everyone for 5 seconds.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      warlords-mark: {1: 40, 2: 30, 3: 20, 4: 10}
 
   agamemnonbow:
     material: BOW
     item-model: "classicprison:agamemnonbow"
     unbreakable: true
     name: "&6&lAgamemnon Bow"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{volley}% chance to fire 2 extra arrows.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      volley: {1: 40, 2: 30, 3: 20, 4: 10}
 
   agamemnonpickaxe:
     material: NETHERITE_PICKAXE
@@ -997,7 +1007,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Pickaxe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{war-march}% chance per block for 6 seconds", "&eof Speed II and Haste II.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      war-march: {1: 40, 2: 30, 3: 20, 4: 10}
 
   # ---- Golden Agamemnon ---- #
   goldagamemnonhelmet:
@@ -1047,7 +1059,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Agamemnon Sword"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e+{conquest}% damage for each hit in a row", "&eon the same target (up to 3).", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      conquest: 5
 
   goldagamemnonaxe:
     material: NETHERITE_AXE
@@ -1055,7 +1069,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Agamemnon Axe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{cleave}% chance for a shockwave that hurts", "&eevery player within 10 blocks.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      cleave: 5
 
   goldagamemnonspear:
     material: NETHERITE_SWORD
@@ -1063,7 +1079,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Agamemnon Spear"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{shieldbreaker}% chance to break your", "&etarget's shield for 5 seconds.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      shieldbreaker: 5
 
   goldagamemnonscythe:
     material: NETHERITE_HOE
@@ -1073,14 +1091,18 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&6&lGolden Agamemnon Scythe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{warlords-mark}% chance to mark your target:", "&ethey glow and take more damage", "&efrom everyone for 5 seconds.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      warlords-mark: 5
 
   goldagamemnonbow:
     material: BOW
     item-model: "classicprison:goldagamemnonbow"
     unbreakable: true
     name: "&6&lGolden Agamemnon Bow"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{volley}% chance to fire 2 extra arrows.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      volley: 5
 
   goldagamemnonpickaxe:
     material: NETHERITE_PICKAXE
@@ -1088,7 +1110,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Agamemnon Pickaxe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{war-march}% chance per block for 6 seconds", "&eof Speed II and Haste II.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      war-march: 5
 
   # ---- Hercules ---- #
   herculeshelmet:
@@ -1138,7 +1162,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&c&lHercules Sword"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{lions-roar}% chance to roar: enemies within", "&e4 blocks are slowed and weakened.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      lions-roar: {1: 40, 2: 30, 3: 20, 4: 10}
 
   herculesaxe:
     material: NETHERITE_AXE
@@ -1146,7 +1172,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&c&lHercules Axe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{titan-strike}% chance for a hit to deal", "&edouble damage.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      titan-strike: {1: 40, 2: 30, 3: 20, 4: 10}
 
   herculesspear:
     material: NETHERITE_SWORD
@@ -1154,7 +1182,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&c&lHercules Spear"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{unstoppable}% less knockback while", "&eyou hold it.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      unstoppable: {1: 40, 2: 30, 3: 20, 4: 10}
 
   herculesscythe:
     material: NETHERITE_HOE
@@ -1164,14 +1194,18 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&c&lHercules Scythe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{nemean-hide}% chance to take only half", "&ethe damage when you're hit.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      nemean-hide: {1: 40, 2: 30, 3: 20, 4: 10}
 
   herculesbow:
     material: BOW
     item-model: "classicprison:herculesbow"
     unbreakable: true
     name: "&c&lHercules Bow"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{hydra-arrows}% chance for your arrows to", "&epoison the target for 3 seconds.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      hydra-arrows: {1: 40, 2: 30, 3: 20, 4: 10}
 
   herculespickaxe:
     material: NETHERITE_PICKAXE
@@ -1179,7 +1213,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&c&lHercules Pickaxe"
-    lore: ["", "&7A Mythological Crate exclusive."]
+    lore: ["", "&e{hesperides}% chance per block to find", "&ea golden apple.", "", "&7A Mythological Crate exclusive."]
+    enchants:
+      hesperides: {1: 40, 2: 30, 3: 20, 4: 10}
 
   # ---- Golden Hercules ---- #
   goldherculeshelmet:
@@ -1229,7 +1265,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Hercules Sword"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{lions-roar}% chance to roar: enemies within", "&e4 blocks are slowed and weakened.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      lions-roar: 5
 
   goldherculesaxe:
     material: NETHERITE_AXE
@@ -1237,7 +1275,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Hercules Axe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{titan-strike}% chance for a hit to deal", "&edouble damage.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      titan-strike: 5
 
   goldherculesspear:
     material: NETHERITE_SWORD
@@ -1245,7 +1285,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Hercules Spear"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{unstoppable}% less knockback while", "&eyou hold it.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      unstoppable: 5
 
   goldherculesscythe:
     material: NETHERITE_HOE
@@ -1255,14 +1297,18 @@ items:
     attack-damage: 8
     attack-speed: 1.2
     name: "&6&lGolden Hercules Scythe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{nemean-hide}% chance to take only half", "&ethe damage when you're hit.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      nemean-hide: 5
 
   goldherculesbow:
     material: BOW
     item-model: "classicprison:goldherculesbow"
     unbreakable: true
     name: "&6&lGolden Hercules Bow"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{hydra-arrows}% chance for your arrows to", "&epoison the target for 3 seconds.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      hydra-arrows: 5
 
   goldherculespickaxe:
     material: NETHERITE_PICKAXE
@@ -1270,7 +1316,9 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lGolden Hercules Pickaxe"
-    lore: ["", "&7A rare Mythological Crate exclusive."]
+    lore: ["", "&e{hesperides}% chance per block to find", "&ea golden apple.", "", "&7A rare Mythological Crate exclusive."]
+    enchants:
+      hesperides: 5
 
 
 
