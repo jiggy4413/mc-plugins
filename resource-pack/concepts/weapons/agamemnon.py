@@ -232,3 +232,43 @@ def gold_quads(Q):
     """the same for 3D helmet boxes"""
     sw = _Swap([c for _, c, _ in Q])
     return [(p, sw(c) + (255,), f) for p, c, f in Q]
+
+
+def pickaxe_crest():
+    """Crested pick: a curved navy head with gold tips and a black horsehair crest standing up along its top,
+    like the helmet's; gold bands on the haft."""
+    s = base()
+    s.line((3.5, 29), (16.5, 16), 1.3, 'wood')
+    for t in (0.3, 0.6):
+        x, y = 3.5 + 13 * t, 29 - 13 * t
+        s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
+    H = (16.5, 15.5)
+    for o in range(-7, 8):                                        # the crest: bristles standing up off the head
+        a = 1.5 - 0.05 * o * o
+        h = 4.6 - abs(o) * 0.35
+        p, q = parts.local(H, [(a + 2.0, o), (a + 2.0 + h, o)])
+        s.line(p, q, 0.55, 'hair')
+    parts.pick_head(s, H, 'steel', half=12, thick=2.3, bow=0.05, tip_mat='gold', tip_len=3.0)
+    s.path([parts.local(H, [(1.5 - 0.05 * o * o + 1.7, o)])[0] for o in range(-8, 9)], 0.6, 'gold')   # crest holder
+    s.disc(H, 1.6, 'gold')
+    return s
+
+
+def pickaxe_aspis():
+    """Shield pick: a round navy hoplite shield with a gold rim and lambda in the middle of the head, and a long
+    navy spike with a gold tip out of each side."""
+    s = base()
+    s.line((3.5, 29), (16.5, 16), 1.3, 'wood')
+    for t in (0.3, 0.6):
+        x, y = 3.5 + 13 * t, 29 - 13 * t
+        s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
+    H = (19, 13)
+    for sign in (1, -1):
+        pts = [parts.local(H, [(1.0 - 0.04 * o * o, sign * o)])[0] for o in range(3, 15)]
+        for k, (p, q) in enumerate(zip(pts, pts[1:])):
+            s.line(p, q, 1.9 * (1 - k / 11) + .45, 'gold' if k > 8 else 'steel')
+    s.disc(H, 5.0, 'gold')
+    s.disc(H, 3.9, 'steel')
+    s.line((19, 10.2), (17.2, 15.4), 0.55, 'gold')                # lambda
+    s.line((19, 10.2), (20.8, 15.4), 0.55, 'gold')
+    return s

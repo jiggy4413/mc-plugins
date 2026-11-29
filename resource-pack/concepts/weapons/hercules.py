@@ -188,3 +188,48 @@ def gold(sprite_or_img):
     import goldify
     img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
     return goldify.gold_image(img, OUT, keep_gems=False)
+
+
+def pickaxe_club():
+    """Club pick: the haft IS the knotted club, thickening up to the head; a heavy bronze pick head with a
+    mane-fur collar where it sits on the club."""
+    s = base()
+    a, b = (3.5, 29), (18, 14.5)
+    n = 30
+    for k in range(n + 1):
+        t = k / n
+        x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        s.line((x, y), (x + .01, y + .01), 1.0 + 2.4 * t ** 1.4, 'wood')
+    for x, y in ((8, 25), (11, 21), (14, 19), (13, 17)):          # knots
+        s.put(x, y, 'mane')
+    s.line((3.6, 28.2), (6, 26), 1.2, 'crimson')                  # grip wrap
+    H = (19, 13)
+    parts.pick_head(s, H, 'bronze', half=13.5, thick=2.6, bow=0.05)
+    for o in (-12, 12):
+        p = parts.local(H, [(1.5 - 0.05 * o * o, o)])[0]
+        s.color(int(p[0]), int(p[1]), IVORY)
+    for k in range(10):                                           # shaggy mane collar round the joint
+        ang = 2 * 3.14159 * k / 10
+        s.disc((18.6 + 3.2 * math.cos(ang), 13.8 + 3.2 * math.sin(ang)), 1.3, 'mane')
+    s.disc((18.6, 13.8), 2.2, 'fur')
+    return s
+
+
+def pickaxe_fangs():
+    """Fang pick: two huge curved ivory lion fangs set into a bronze head, a mane tuft on top, crimson bindings."""
+    s = base()
+    s.line((3.5, 29), (18.5, 14), 1.35, 'wood')
+    for t in (0.3, 0.6):
+        x, y = 3.5 + 15 * t, 29 - 15 * t
+        s.line((x - .6, y + .6), (x + .6, y - .6), 1.5, 'crimson')
+    s.ramp('ivory', IVORY, (226, 212, 178), (170, 150, 112))
+    H = (19, 13)
+    for sign in (1, -1):
+        pts = [parts.local(H, [(1.2 - 0.05 * o * o, sign * o)])[0] for o in range(2, 15)]
+        for k, (p, q) in enumerate(zip(pts, pts[1:])):
+            s.line(p, q, 2.2 * (1 - k / 12) + .45, 'ivory' if k > 2 else 'bronze')
+    s.disc(H, 3.0, 'bronze')
+    for i in range(4):                                            # mane tuft on top of the head
+        s.line((18.5 + i * .4, 11), (20 + i, 7.8 + i * .2), 0.65, 'mane')
+    s.put(19, 13, 'crimson')
+    return s
