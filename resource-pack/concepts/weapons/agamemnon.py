@@ -206,8 +206,9 @@ class _Swap:
     def __call__(self, c):
         l = self.g.lum(c)
         if is_accent(c):
-            return self.g.ramp(0.05 + 0.3 * (l - self.a0) / max(1, self.a1 - self.a0))
-        return self.g.ramp(0.55 + 0.42 * (l - self.p0) / max(1, self.p1 - self.p0))
+            return self.g.ramp(0.0 + 0.22 * (l - self.a0) / max(1, self.a1 - self.a0))
+        # plates in the same mid-to-bright gold as Gold Hercules / Gold Valentines (top 0.84)
+        return self.g.ramp(0.32 + 0.44 * (l - self.p0) / max(1, self.p1 - self.p0))
 
 
 def gold(sprite_or_img, outline=OUT):
