@@ -938,3 +938,25 @@ enchants:
       icon: GOLDEN_PICKAXE
       description: ["Haste while the full set is worn."]
       in-menu: false
+
+    myth-strength:
+      name: Strength
+      only-for: [CHESTPLATE]
+      # Strength level while the full set is worn (Agamemnon I, Gold Agamemnon II)
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+      icon: BLAZE_POWDER
+      description: ["Strength while the full set is worn."]
+      in-menu: false
+
+    myth-resistance:
+      name: Resistance
+      only-for: [CHESTPLATE]
+      # Resistance level while the full set is worn (Hercules I, Gold Hercules II)
+      strength:
+        - 1          # level 1
+        - 2          # level 2
+      icon: SHIELD
+      description: ["Resistance while the full set is worn."]
+      in-menu: false

@@ -119,6 +119,48 @@ back-blings:
     lore: ["&7A golden winged heart with a halo.", "", "&7A rare limited Valentines Crate exclusive."]
     size: 2.1
 
+  # ---- MYTHOLOGICAL ---- #
+  hopliteshield:
+    name: "&6&lHoplite Shield"
+    item-model: "classicprison:hopliteshield_backbling"
+    lore: ["&7Agamemnon's round shield with a gold lambda.", "", "&7A Mythological Crate exclusive."]
+    size: 1.2
+  goldhopliteshield:
+    name: "&6&lGolden Hoplite Shield"
+    item-model: "classicprison:goldhopliteshield_backbling"
+    lore: ["&7A golden hoplite shield.", "", "&7A rare Mythological Crate exclusive."]
+    size: 1.2
+  crossedspears:
+    name: "&6&lCrossed Spears"
+    item-model: "classicprison:crossedspears_backbling"
+    lore: ["&7Two crossed spears behind a laurel wreath.", "", "&7A Mythological Crate exclusive."]
+    size: 1.2
+  goldcrossedspears:
+    name: "&6&lGolden Crossed Spears"
+    item-model: "classicprison:goldcrossedspears_backbling"
+    lore: ["&7Two golden spears and a laurel wreath.", "", "&7A rare Mythological Crate exclusive."]
+    size: 1.2
+  nemeanlion:
+    name: "&c&lNemean Lion"
+    item-model: "classicprison:nemeanlion_backbling"
+    lore: ["&7The head of the Nemean lion.", "", "&7A Mythological Crate exclusive."]
+    size: 1.2
+  goldnemeanlion:
+    name: "&6&lGolden Nemean Lion"
+    item-model: "classicprison:goldnemeanlion_backbling"
+    lore: ["&7A golden Nemean lion.", "", "&7A rare Mythological Crate exclusive."]
+    size: 1.2
+  herculesclub:
+    name: "&c&lClub of Hercules"
+    item-model: "classicprison:herculesclub_backbling"
+    lore: ["&7Hercules' knotted olive-wood club.", "", "&7A Mythological Crate exclusive."]
+    size: 1.2
+  goldherculesclub:
+    name: "&6&lGolden Club of Hercules"
+    item-model: "classicprison:goldherculesclub_backbling"
+    lore: ["&7A golden club of Hercules.", "", "&7A rare Mythological Crate exclusive."]
+    size: 1.2
+
 
 # Where back blings sit, in blocks: how far behind the body and how high (from the feet) the centre is.
 back-offset: 0.32

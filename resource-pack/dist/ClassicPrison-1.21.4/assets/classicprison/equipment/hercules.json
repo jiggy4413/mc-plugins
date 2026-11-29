@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "classicprison:hercules"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "classicprison:hercules"
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ the "Latest build" release. See README.md for commands and setup.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is
-  `winterhelmet`, `winterchestplate`, `winterleggings`, `winterboots` (same for goldwinter/aurora/goldaurora/thornheart/goldthornheart/cupid/goldcupid/agamemnon/tidecaller; items.yml `set:` ties them into a set whose
+  `winterhelmet`, `winterchestplate`, `winterleggings`, `winterboots` (same for goldwinter/aurora/goldaurora/thornheart/goldthornheart/cupid/goldcupid/agamemnon/goldagamemnon/hercules/goldhercules/tidecaller; items.yml `set:` ties them into a set whose
   armor enchants only work as a full set), weapons are
   `frostsword`, `frostaxe`, `frostbow`, `frostscythe`, `frostpickaxe`, `frosttrident` (+ `goldfrost*`).
 - `prison-core/src/main/resources/warps-menu.yml` is the server's own warps config, copied exactly
@@ -81,6 +81,16 @@ the "Latest build" release. See README.md for commands and setup.
   those, then Aurora armor + 6 tools + Aurora Moon, then gold Aurora. Reordered by the owner like the Valentines crate:
   tools (frost, aurora, gold frost, gold aurora), then armor, then back blings (Snowflake, Aurora Moon, Frost Wings,
   Aurora Wings, then the gold ones). Frost Wings + Aurora Wings (and gold): `backbling_wings()` in frost.py / aurora.py.
+- Mythological Crate (Nov 2026, PrisonCore 2.13.0): **Agamemnon** (navy steel + gold trim, crested helmet) and
+  **Hercules** (bronze cuirass, Nemean lion hood, crimson pteruges), each with a gold version. Gold Agamemnon =
+  mid gold plates with DARK gold accents (`agamemnon.gold()` / `_Swap`, same brightness as Gold Hercules); Gold
+  Hercules = all gold, no red (`goldify ... keep_gems=False`). Per set: 4 armor + sword, axe (double), spear
+  (double, NETHERITE_SWORD), scythe (double, NETHERITE_HOE, 8 dmg / 1.2 speed), bow, pickaxe + 2 back blings
+  (hopliteshield, crossedspears / nemeanlion, herculesclub, + gold*). Set bonuses on the chestplate: Agamemnon
+  Strength I/II (`myth-strength`), Hercules Resistance I/II (`myth-resistance`). Weapon/pickaxe enchants NOT
+  decided yet. Hercules scythe keeps the round crescents (`double_scythe_crescent`); every other scythe uses the
+  sharp drooping blade (`parts.sharp_blade`). Art: `concepts/weapons/agamemnon.py`, `hercules.py`,
+  `concepts/new-sets/hercules.py`, sheet `concepts/mythological-collection.png` (`myth_all.py`).
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

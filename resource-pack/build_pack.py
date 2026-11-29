@@ -53,8 +53,14 @@ import frost as FR  # noqa: E402       Frost Pickaxe + Frost Trident
 _spec = importlib.util.spec_from_file_location('aurora_armor', os.path.join(CONCEPTS, 'new-sets', 'aurora.py'))
 AA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(AA)   # Aurora armor (layers + 3D helmet)
 os.chdir(cwd)
+import agamemnon as MA  # noqa: E402   Agamemnon tools + back blings (+ Gold Agamemnon colours)
+import hercules as MH  # noqa: E402    Hercules tools + back blings
+_spec = importlib.util.spec_from_file_location('hercules_armor', os.path.join(CONCEPTS, 'new-sets', 'hercules.py'))
+HA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(HA)   # Hercules armor (layers + 3D helmet)
+os.chdir(cwd)
 
-SETS = ['winter', 'goldwinter', 'aurora', 'goldaurora', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid', 'agamemnon', 'tidecaller']
+SETS = ['winter', 'goldwinter', 'aurora', 'goldaurora', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid',
+        'agamemnon', 'goldagamemnon', 'hercules', 'goldhercules', 'tidecaller']
 # gold versions of the Valentines sets: (source set, vines stay darker than the plate)
 VGOLD = {'goldthornheart': ('thornheart', True), 'goldcupid': ('cupid', False), 'goldaurora': ('aurora', False)}
 # extra gold options per set: Gold Aurora is light gold and keeps its aurora glow colours
@@ -174,6 +180,10 @@ fill_bottoms(LAYERS['winter'][0], L1_BOXES); fill_bottoms(LAYERS['winter'][1], L
 LAYERS['goldwinter'] = (gold_image(LAYERS['winter'][0]), gold_image(LAYERS['winter'][1]))
 LAYERS['cupid'] = CU.cupid_layers()
 LAYERS['aurora'] = AA.aurora_layers()
+# Mythological Crate: Gold Agamemnon = light gold armor with dark gold accents (MA.gold); Hercules; Gold Hercules all gold
+LAYERS['goldagamemnon'] = (MA.gold(LAYERS['agamemnon'][0], None), MA.gold(LAYERS['agamemnon'][1], None))
+LAYERS['hercules'] = HA.hercules_layers()
+LAYERS['goldhercules'] = tuple(goldify.gold_image(l, keep_gems=False) for l in LAYERS['hercules'])
 for g, (src, vd) in VGOLD.items():
     LAYERS[g] = (vgold_image(g, LAYERS[src][0]), vgold_image(g, LAYERS[src][1]))
 for s, (l1, l2) in LAYERS.items():
@@ -196,12 +206,12 @@ def capture(fn, *args):
     boxes = []
     def rec(x0, y0, z0, w, h, d, f):
         boxes.append((x0, y0, z0, w, h, d, f)); return []
-    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid)
-    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = AA.solid = rec
+    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid)
+    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = AA.solid = HA.solid = rec
     try:
         fn(*args)
     finally:
-        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid = saved
+        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid = saved
     return boxes
 
 HELMETS = {
@@ -214,8 +224,39 @@ HELMETS = {
     'aurora': (None, lambda: AA.aurora_helmet3d(0)),                  # crown of aurora crystals, face visible
     'goldaurora': (None, lambda: AA.aurora_helmet3d(0)),
     'agamemnon': (R.H, lambda: R.helmet3d(0, 0, 0)),
+    'goldagamemnon': (R.H, lambda: R.helmet3d(0, 0, 0)),             # recoloured below (RECOLOR)
+    'hercules': (None, lambda: HA.hercules_helmet3d(0)),              # the lion's head hood, face visible
+    'goldhercules': (None, lambda: HA.hercules_helmet3d(0)),
     'tidecaller': (LAYERS['tidecaller'][0], lambda: G['tidecaller_helmet3d'](0)),
 }
+def _box_colors(builder):
+    cols = []
+    for (x0, y0, z0, w, h, d, fn) in capture(builder):
+        W_, H_, D_ = max(1, int(w*2)), max(1, int(h*2)), max(1, int(d*2))
+        for face, (fw, fh) in {'front': (W_, H_), 'top': (W_, D_), 'left': (D_, H_), 'back': (W_, H_)}.items():
+            for v in range(fh):
+                for u in range(fw):
+                    c = fn(face, u, v, fw, fh)
+                    if c and (len(c) < 4 or c[3] > 0):
+                        cols.append(tuple(c[:3]))
+    return cols
+
+def _shell_colors(img):
+    return [img.getpixel((x, y))[:3] for y in range(0, 32) for x in range(0, 64) if img.getpixel((x, y))[3]]
+
+# Helmets whose colours are swapped by a function (shell texture and 3D boxes alike): c -> (r, g, b)
+_ag = MA._Swap(_shell_colors(R.H) + _box_colors(lambda: R.helmet3d(0, 0, 0)))
+_hg = goldify.Golder(_box_colors(lambda: HA.hercules_helmet3d(0)), keep_gems=False)
+RECOLOR = {'goldagamemnon': lambda c: _ag(c), 'goldhercules': lambda c: _hg(c)}
+
+def recolor_image(img, f):
+    out = img.copy(); px = out.load()
+    for y in range(out.size[1]):
+        for x in range(out.size[0]):
+            if px[x, y][3]:
+                px[x, y] = tuple(f(px[x, y])) + (px[x, y][3],)
+    return out
+
 FACE = {'front': 'north', 'back': 'south', 'right': 'west', 'left': 'east', 'top': 'up', 'bottom': 'down'}
 
 class Atlas:
@@ -264,9 +305,14 @@ def helmet_model(name, shell_tex, builder):
             if face == 'bottom':
                 continue
             img = shell_tex.crop((fu*S, fv*S, (fu+fw)*S, (fv+fh)*S))
+            if name in RECOLOR:
+                img = recolor_image(img, RECOLOR[name])
             sh[FACE[face]] = atlas.add(img)
         elements.append(('shell', [0, 0, 0], [16, 16, 16], sh))
     boxes = capture(builder)
+    if name in RECOLOR:
+        boxes = [(x0, y0, z0, w, h, d, (lambda f, rc=RECOLOR[name]: (lambda *a: (tuple(rc(f(*a))) + (255,) if f(*a) else None)))(fn))
+                 for (x0, y0, z0, w, h, d, fn) in boxes]
     if name == 'goldwinter':
         boxes = [(x0, y0, z0, w, h, d, (lambda f: (lambda *a: (gold(f(*a)) if f(*a) else None)))(fn))
                  for (x0, y0, z0, w, h, d, fn) in boxes]
@@ -480,6 +526,35 @@ def aurora_icons():
         return navy(x, y)
     return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
 
+def hercules_icons():
+    fur = lambda x, y: HA.fur(x, y, 5)[:3]
+    bronze = lambda x, y: HA.bronze(x, y, 7)[:3]
+    def chest(x, y):
+        if y < 10 and (x < 11 or x > 20):                          # bronze pauldrons with a fur rim
+            return fur(x, y) if y >= 8 else bronze(x, y)
+        if y <= 3: return HA.MA                                    # mane across the shoulders
+        if 25 <= y <= 27: return HA.CR                             # crimson belt
+        for side in (-1, 1):                                       # the lion's paws crossing to a knot
+            x0 = 15.5 + side * 7
+            t = (y - 4) / 8
+            if 0 <= t <= 1 and abs(x - (x0 + (15.5 - x0) * t)) <= 1.3:
+                return HA.FUL if abs(x - (x0 + (15.5 - x0) * t)) < .5 else HA.FU
+        if abs(x - 15.5) < 1.5 and 11 <= y <= 13: return HA.MA
+        if abs(x - 15.5) < .6 and y > 14: return HA.BRD
+        if y in (17, 21) and abs(x - 15.5) < 6: return HA.BRD
+        return bronze(x, y)
+    def legs(x, y):
+        if y < 4: return HA.CR
+        if y <= 18:
+            strip = (x // 2) % 2
+            return (HA.CR if strip else HA.LE) if x % 2 else (HA.CRD if strip else HA.LED)
+        return HA.LE
+    def boots(x, y):
+        if y >= 26: return HA.LE if (x + y) % 3 else HA.LED
+        if y == 12: return HA.BRL
+        return bronze(x, y)
+    return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
+
 ICONS = {
     'winter': {k: Image.open(os.path.join(OLD, 'textures', 'item', 'nova', f'winter_nova_{k}.png')).convert('RGBA')
                for k in ('chestplate', 'leggings', 'boots')},
@@ -493,6 +568,9 @@ ICONS = {
 ICONS['goldwinter'] = {k: gold_image(v) for k, v in ICONS['winter'].items()}
 ICONS['cupid'] = cupid_icons()
 ICONS['aurora'] = aurora_icons()
+ICONS['goldagamemnon'] = {k: MA.gold(v, OUTLINE[:3]) for k, v in ICONS['agamemnon'].items()}
+ICONS['hercules'] = hercules_icons()
+ICONS['goldhercules'] = {k: goldify.gold_image(v, OUTLINE[:3], keep_gems=False) for k, v in ICONS['hercules'].items()}
 for g, (src, vd) in VGOLD.items():
     ICONS[g] = {k: vgold_image(g, v, OUTLINE[:3]) for k, v in ICONS[src].items()}
 for s in SETS:
@@ -732,6 +810,35 @@ for t in ('sword', 'axe', 'scythe', 'pickaxe', 'trident'):
     winter_tool('goldaurora' + t, AW.gold(getattr(AW, t)()), t)
 winter_tool('aurorabow', [AW.bow(k).image() for k in range(4)], 'bow')
 winter_tool('goldaurorabow', [AW.gold(AW.bow(k)) for k in range(4)], 'bow')
+
+# ---------------------------------------------------------------- Mythological Crate (Agamemnon + Hercules)
+# tools: sword, axe (double), spear (double, melee: netherite sword), scythe (double: netherite hoe), bow, pickaxe
+def myth_tool(name, img, kind):
+    if kind == 'bow':
+        frames = []
+        for k, im in enumerate(img):
+            mid = f'{NS}:item/myth/{name}' if k == 0 else f'{NS}:item/myth/{name}_pulling_{k-1}'
+            im.save(p('assets', NS, 'textures', 'item', 'myth', mid.split('/')[-1] + '.png'))
+            write_json({'parent': 'minecraft:item/bow', 'textures': {'layer0': mid}},
+                       'assets', NS, 'models', 'item', 'myth', mid.split('/')[-1] + '.json')
+            frames.append(mid)
+        write_json({'model': bow(*frames)}, 'assets', NS, 'items', name + '.json')
+        return
+    img.save(p('assets', NS, 'textures', 'item', 'myth', name + '.png'))
+    write_json({'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{NS}:item/myth/{name}'}, 'display': HANDHELD},
+               'assets', NS, 'models', 'item', 'myth', name + '.json')
+    write_json({'model': m(f'{NS}:item/myth/{name}')}, 'assets', NS, 'items', name + '.json')
+
+for prefix, mod in (('agamemnon', MA), ('hercules', MH)):
+    for t in ('sword', 'axe', 'spear', 'scythe', 'pickaxe'):
+        myth_tool(prefix + t, getattr(mod, t)().image(), t)
+        myth_tool('gold' + prefix + t, mod.gold(getattr(mod, t)()), t)
+    myth_tool(prefix + 'bow', [mod.bow(k).image() for k in range(4)], 'bow')
+    myth_tool('gold' + prefix + 'bow', [mod.gold(mod.bow(k)) for k in range(4)], 'bow')
+for bid, mod, fn in (('hopliteshield', MA, 'backbling'), ('crossedspears', MA, 'backbling_spears'),
+                     ('nemeanlion', MH, 'backbling_lion'), ('herculesclub', MH, 'backbling_club')):
+    flat_backbling(bid, getattr(mod, fn)().image())
+    flat_backbling('gold' + bid, mod.gold(getattr(mod, fn)()))
 flat_backbling('auroramoon', AW.backbling().image())
 flat_backbling('goldauroramoon', AW.gold(AW.backbling()))
 flat_backbling('frostwings', FR.backbling_wings().image())            # wings: 64x64 like the Valentines wings

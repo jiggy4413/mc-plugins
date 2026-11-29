@@ -77,6 +77,15 @@ public final class EnchantEffects implements Listener {
                     if (speed > 0) {
                         p.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 80, speed - 1, true, false, false), true);
                     }
+                    // Mythological Crate set bonuses: Agamemnon Strength, Hercules Resistance (full set only)
+                    int str = worn(p, "myth-strength");
+                    if (str > 0) {
+                        p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 80, str - 1, true, false, false), true);
+                    }
+                    int res = worn(p, "myth-resistance");
+                    if (res > 0) {
+                        p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, 80, res - 1, true, false, false), true);
+                    }
                 }
             }
         }, 40L, 40L);

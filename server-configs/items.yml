@@ -917,7 +917,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Helmet"
-    lore: ["", "&7A Spring Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
 
   agamemnonchestplate:
     material: NETHERITE_CHESTPLATE
@@ -927,7 +927,8 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Chestplate"
-    lore: ["", "&7A Spring Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+    enchants: {myth-strength: 1}
 
   agamemnonleggings:
     material: NETHERITE_LEGGINGS
@@ -937,7 +938,7 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Leggings"
-    lore: ["", "&7A Spring Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
 
   agamemnonboots:
     material: NETHERITE_BOOTS
@@ -947,7 +948,329 @@ items:
     show-attributes: true
     unbreakable: true
     name: "&6&lAgamemnon Boots"
-    lore: ["", "&7A Spring Crate exclusive."]
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+
+  agamemnonsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:agamemnonsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Sword"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  agamemnonaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:agamemnonaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Axe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  agamemnonspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:agamemnonspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Spear"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  agamemnonscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:agamemnonscythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&6&lAgamemnon Scythe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  agamemnonbow:
+    material: BOW
+    item-model: "classicprison:agamemnonbow"
+    unbreakable: true
+    name: "&6&lAgamemnon Bow"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  agamemnonpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:agamemnonpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lAgamemnon Pickaxe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  # ---- Golden Agamemnon ---- #
+  goldagamemnonhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldagamemnon_helmet"
+    equipment: "model"
+    set: goldagamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldagamemnon_chestplate"
+    equipment: "classicprison:goldagamemnon"
+    set: goldagamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+    enchants: {myth-strength: 2}
+
+  goldagamemnonleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldagamemnon_leggings"
+    equipment: "classicprison:goldagamemnon"
+    set: goldagamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldagamemnon_boots"
+    equipment: "classicprison:goldagamemnon"
+    set: goldagamemnon
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eStrength II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonsword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldagamemnonsword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Sword"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:goldagamemnonaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Axe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldagamemnonspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Spear"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:goldagamemnonscythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&6&lGolden Agamemnon Scythe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonbow:
+    material: BOW
+    item-model: "classicprison:goldagamemnonbow"
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Bow"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldagamemnonpickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldagamemnonpickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Agamemnon Pickaxe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  # ---- Hercules ---- #
+  herculeshelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:hercules_helmet"
+    equipment: "model"
+    set: hercules
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+
+  herculeschestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:hercules_chestplate"
+    equipment: "classicprison:hercules"
+    set: hercules
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+    enchants: {myth-resistance: 1}
+
+  herculesleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:hercules_leggings"
+    equipment: "classicprison:hercules"
+    set: hercules
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+
+  herculesboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:hercules_boots"
+    equipment: "classicprison:hercules"
+    set: hercules
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance I", "", "&7Wear all 4 pieces to activate.", "&7A Mythological Crate exclusive."]
+
+  herculessword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:herculessword"
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Sword"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  herculesaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:herculesaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Axe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  herculesspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:herculesspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Spear"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  herculesscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:herculesscythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&c&lHercules Scythe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  herculesbow:
+    material: BOW
+    item-model: "classicprison:herculesbow"
+    unbreakable: true
+    name: "&c&lHercules Bow"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  herculespickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:herculespickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&c&lHercules Pickaxe"
+    lore: ["", "&7A Mythological Crate exclusive."]
+
+  # ---- Golden Hercules ---- #
+  goldherculeshelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:goldhercules_helmet"
+    equipment: "model"
+    set: goldhercules
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Helmet"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldherculeschestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:goldhercules_chestplate"
+    equipment: "classicprison:goldhercules"
+    set: goldhercules
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Chestplate"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+    enchants: {myth-resistance: 2}
+
+  goldherculesleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:goldhercules_leggings"
+    equipment: "classicprison:goldhercules"
+    set: goldhercules
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Leggings"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldherculesboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:goldhercules_boots"
+    equipment: "classicprison:goldhercules"
+    set: goldhercules
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Boots"
+    lore: ["", "&6&lFULL SET BONUS", "&eResistance II", "", "&7Wear all 4 pieces to activate.", "&7A rare Mythological Crate exclusive."]
+
+  goldherculessword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldherculessword"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Sword"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldherculesaxe:
+    material: NETHERITE_AXE
+    item-model: "classicprison:goldherculesaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Axe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldherculesspear:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:goldherculesspear"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Spear"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldherculesscythe:
+    material: NETHERITE_HOE
+    item-model: "classicprison:goldherculesscythe"
+    show-attributes: true
+    unbreakable: true
+    attack-damage: 8
+    attack-speed: 1.2
+    name: "&6&lGolden Hercules Scythe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldherculesbow:
+    material: BOW
+    item-model: "classicprison:goldherculesbow"
+    unbreakable: true
+    name: "&6&lGolden Hercules Bow"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
+
+  goldherculespickaxe:
+    material: NETHERITE_PICKAXE
+    item-model: "classicprison:goldherculespickaxe"
+    show-attributes: true
+    unbreakable: true
+    name: "&6&lGolden Hercules Pickaxe"
+    lore: ["", "&7A rare Mythological Crate exclusive."]
 
 
 
