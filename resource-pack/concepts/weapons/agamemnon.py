@@ -177,36 +177,14 @@ def backbling_spears():
     return s
 
 
-def is_trim(c):
-    """the gold trim colours (warm, saturated) - they turn black on Gold Agamemnon"""
-    r, g, b = c[:3]
-    return r > 140 and r > b + 70 and g > b + 30
-
-
-def _dark(c):
-    k = (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]) / 255
-    v = int(18 + 40 * k)
-    return (v, v - 2, v + 6)
-
-
 def gold(sprite_or_img, outline=OUT):
-    """Gold Agamemnon: the colours swap - the navy steel turns gold and the gold trim turns black."""
+    """Gold Agamemnon: all gold - the steel goes to the deeper golds, the trim to the bright end, crest included."""
     import goldify
     img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
-    g = goldify.gold_image(img, outline, lo=0.3, hi=0.95)
-    gp, op = g.load(), img.load()
-    for y in range(img.size[1]):
-        for x in range(img.size[0]):
-            c = op[x, y]
-            if c[3] and is_trim(c):
-                gp[x, y] = _dark(c) + (c[3],)
-    return g
+    return goldify.gold_image(img, outline, lo=0.15, hi=0.95, keep_gems=False)
 
 
 def gold_quads(Q):
-    """the same swap for 3D helmet boxes"""
+    """the same for 3D helmet boxes"""
     import goldify
-    crest = {(18, 22, 34), (66, 78, 104), (36, 44, 62)}            # the horsehair crest stays black
-    g = goldify.Golder([c for _, c, _ in Q if not is_trim(c) and tuple(c[:3]) not in crest], lo=0.3, hi=0.95)
-    return [(p, (tuple(c[:3]) if tuple(c[:3]) in crest else (_dark(c) if is_trim(c) else g(c))) + (255,), f)
-            for p, c, f in Q]
+    return goldify.gold_quads(Q, lo=0.15, hi=0.95, keep_gems=False)
