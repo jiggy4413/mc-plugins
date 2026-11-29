@@ -177,14 +177,57 @@ def backbling_spears():
     return s
 
 
+CREST = {(18, 22, 34), (66, 78, 104), (36, 44, 62)}     # the 3D helmet's horsehair crest colours
+
+
+def is_trim(c):
+    """the gold trim colours (warm, saturated) and the wood"""
+    r, g, b = c[:3]
+    return r > 140 and r > b + 70 and g > b + 30
+
+
+def is_accent(c):
+    """what turns DARK gold on Gold Agamemnon: the gold trim, the wood, the black horsehair"""
+    c = tuple(c[:3])
+    return is_trim(c) or c in CREST or c in HAIR
+
+
+class _Swap:
+    """Gold Agamemnon colours: the armor/steel goes LIGHT gold, the accents (trim, crest, hair, wood) DARK gold.
+    Each group keeps its own shading."""
+    def __init__(self, colors):
+        import goldify
+        self.g = goldify
+        lum = goldify.lum
+        a = [lum(c) for c in colors if is_accent(c)] or [0, 255]
+        p = [lum(c) for c in colors if not is_accent(c)] or [0, 255]
+        self.a0, self.a1, self.p0, self.p1 = min(a), max(a), min(p), max(p)
+
+    def __call__(self, c):
+        l = self.g.lum(c)
+        if is_accent(c):
+            return self.g.ramp(0.05 + 0.3 * (l - self.a0) / max(1, self.a1 - self.a0))
+        return self.g.ramp(0.55 + 0.42 * (l - self.p0) / max(1, self.p1 - self.p0))
+
+
 def gold(sprite_or_img, outline=OUT):
-    """Gold Agamemnon: all gold - the steel goes to the deeper golds, the trim to the bright end, crest included."""
+    """Gold Agamemnon: light gold armor with dark gold accents."""
     import goldify
-    img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
-    return goldify.gold_image(img, outline, lo=0.15, hi=0.95, keep_gems=False)
+    img = (sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img).convert('RGBA')
+    px = img.load()
+    cols = [px[x, y] for y in range(img.size[1]) for x in range(img.size[0])
+            if px[x, y][3] and (outline is None or px[x, y][:3] != tuple(outline))]
+    sw = _Swap(cols)
+    out = img.copy(); po = out.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            c = px[x, y]
+            if c[3]:
+                po[x, y] = (goldify.OUTLINE_GOLD if outline is not None and c[:3] == tuple(outline) else sw(c)) + (c[3],)
+    return out
 
 
 def gold_quads(Q):
     """the same for 3D helmet boxes"""
-    import goldify
-    return goldify.gold_quads(Q, lo=0.15, hi=0.95, keep_gems=False)
+    sw = _Swap([c for _, c, _ in Q])
+    return [(p, sw(c) + (255,), f) for p, c, f in Q]
