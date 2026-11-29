@@ -198,3 +198,13 @@ def sharp_blade(s, mat, edge_mat=None, anchor=(22, 10), k=1.0, flip=False):
     if edge_mat:                                       # bright cutting edge along the inside curve
         s.path(edge[:-1], 0.5 * max(k, .8), edge_mat)
     return spine, edge
+
+
+def double_scythe_crescent(s, haft_mat, blade_mat):
+    """the earlier double scythe (round crescent blades), kept for Hercules: the server owner liked it better."""
+    s.line((5, 27), (27, 5), 1.15, haft_mat)
+    pts = [(26.5, 5.5), (24.5, 2.8), (20.5, 2.2), (16.5, 2.8), (13, 4.6)]
+    rs = [1.6, 1.9, 1.7, 1.1, 0.45]
+    crescent(s, pts, rs, blade_mat)
+    crescent(s, [(32 - x, 32 - y) for x, y in pts], rs, blade_mat)
+    return pts
