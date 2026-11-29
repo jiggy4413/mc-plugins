@@ -106,7 +106,8 @@ def spear():
 
 
 def pickaxe():
-    """Warlord's pick-axe: one side a long gold-tipped spike, the other a navy crescent axe blade, joined by a
+    """Warlord's pick-axe: one side (top left) a long gold-tipped spike, the other (bottom right) a navy crescent
+    axe blade, joined by a
     gold crested-helmet boss with a black horsehair crest on top."""
     s = base()
     s.line((3.5, 29), (18.5, 14), 1.3, 'wood')
@@ -115,19 +116,19 @@ def pickaxe():
         s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
     H = (19, 13)
     # the spike: from the head out to the left, curving down a little, gold tip
-    pts = [parts.local(H, [(1.5 - 0.035 * o * o, -o)])[0] for o in range(0, 15)]
+    pts = [parts.local(H, [(1.5 - 0.035 * o * o, o)])[0] for o in range(0, 15)]
     for k, (p, q) in enumerate(zip(pts, pts[1:])):
         s.line(p, q, 2.3 * (1 - k / 14) + .45, 'gold' if k > 10 else 'steel')
     # the axe side: a crescent blade on the right
     def blade(x, y):
         X, Y = x + .5, y + .5
-        c1 = parts.local(H, [(0.5, 6.5)])[0]
-        c2 = parts.local(H, [(0.5, 3.2)])[0]
+        c1 = parts.local(H, [(0.5, -6.5)])[0]
+        c2 = parts.local(H, [(0.5, -3.2)])[0]
         return math.hypot(X - c1[0], Y - c1[1]) <= 5.6 and math.hypot(X - c2[0], Y - c2[1]) >= 4.4
     s.where(blade, 'steel')
-    s.where(lambda x, y: blade(x, y) and math.hypot(x + .5 - parts.local(H, [(0.5, 6.5)])[0][0],
-                                                     y + .5 - parts.local(H, [(0.5, 6.5)])[0][1]) >= 4.6, 'gold')
-    s.poly(parts.local(H, [(-1.5, 0), (1.5, 0), (1.5, 4), (-1.5, 4)]), 'steel')
+    s.where(lambda x, y: blade(x, y) and math.hypot(x + .5 - parts.local(H, [(0.5, -6.5)])[0][0],
+                                                     y + .5 - parts.local(H, [(0.5, -6.5)])[0][1]) >= 4.6, 'gold')
+    s.poly(parts.local(H, [(-1.5, 0), (1.5, 0), (1.5, -4), (-1.5, -4)]), 'steel')
     s.disc(H, 2.3, 'gold')                                        # helmet boss
     s.put(19, 13, 'hair'); s.put(18, 13, 'hair')                  # eye slit
     for i in range(4):                                            # crest on top
