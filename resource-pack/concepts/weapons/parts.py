@@ -163,27 +163,38 @@ def double_scythe(s, haft_mat, blade_mat):
     return top, bottom
 
 
-# A sharp scythe blade (replaces the old droopy crescent): a near-straight spine that rises off the top of the
-# haft and runs out to a needle point, with a concave cutting edge underneath. Points are for a haft ending at
-# (22, 10); blade_pts() moves/scales them to any anchor.
-_SPINE = [(23.8, 10.6), (24.2, 5.8), (22.6, 2.6), (18.8, 1.2), (12.8, 1.1), (7.2, 1.8), (1.6, 3.6)]
-_EDGE = [(1.6, 3.6), (6.0, 4.5), (10.5, 5.6), (14.6, 6.9), (17.8, 8.4), (19.8, 10.2), (20.6, 12.0)]
+# Scythe blade: the original drooping crescent (same centre line as before), but drawn as a polygon that
+# tapers to a needle point with a crisp inner edge, instead of round brush strokes that ended in a blunt blob.
+# Points are for a haft ending at (22, 10); blade_pts() moves/scales them to any anchor.
+_MID = [(22.5, 9.5), (21.3, 5.6), (17.4, 3.1), (11.4, 2.9), (6.0, 4.3), (2.6, 7.4), (1.2, 10.6)]
+_HALF = [2.7, 2.9, 2.6, 2.0, 1.3, 0.6, 0.0]
 
 
 def blade_pts(anchor=(22, 10), k=1.0, flip=False):
-    """the blade outline (spine then edge) moved so its root sits at anchor and scaled by k; flip turns it
-    180 degrees (for the second blade of a double scythe)."""
+    """the blade outline as (outer spine, inner cutting edge), moved so its root sits at anchor and scaled by k;
+    flip turns it 180 degrees (for the second blade of a double scythe)."""
     def tf(p):
         x, y = (p[0] - 22) * k, (p[1] - 10) * k
         if flip:
             x, y = -x, -y
         return (anchor[0] + x, anchor[1] + y)
-    return [tf(p) for p in _SPINE], [tf(p) for p in _EDGE]
+    outer, inner = [], []
+    n = len(_MID)
+    for i, (p, r) in enumerate(zip(_MID, _HALF)):
+        a = _MID[max(0, i - 1)]; b = _MID[min(n - 1, i + 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L                      # points to the outside (up/left) of the curve
+        outer.append(tf((p[0] + nx * r, p[1] + ny * r)))
+        inner.append(tf((p[0] - nx * r * 0.85, p[1] - ny * r * 0.85)))
+    return outer, inner[::-1]
 
 
 def sharp_blade(s, mat, edge_mat=None, anchor=(22, 10), k=1.0, flip=False):
     spine, edge = blade_pts(anchor, k, flip)
     s.poly(spine + edge[1:], mat)
+    s.line(spine[0], edge[-1], 1.2 * k, mat)          # solid root where it meets the haft
+    edge = edge[1:]                                    # from just behind the tip back to the root
     if edge_mat:                                       # bright cutting edge along the inside curve
         s.path(edge[:-1], 0.5 * max(k, .8), edge_mat)
     return spine, edge
