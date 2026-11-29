@@ -1,0 +1,110 @@
+# PrisonCore chat guard: bad word filter, link / server IP blocker, /mutechat, /clearchat, light anti-spam.
+# Chat formatting and colors stay with EssentialsX Chat (permission essentials.chat.color),
+# muting single players stays with Essentials (/mute <player> [time]).
+# After editing: /prisoncore reload
+#
+# Permissions:
+#   prisoncore.chat.mutechat       /mutechat [on|off]                 (op)
+#   prisoncore.chat.clearchat      /clearchat                         (op)
+#   prisoncore.chat.notify         see who tried to post a link       (op)
+#   prisoncore.chat.bypass.mute    can chat while chat is muted       (op)
+#   prisoncore.chat.bypass.clear   your chat isn't wiped by /clearchat (op)
+#   prisoncore.chat.bypass.filter  bad words aren't starred           (nobody by default)
+#   prisoncore.chat.bypass.links   can post links                     (op)
+#   prisoncore.chat.bypass.spam    no chat delay / repeat check       (op)
+
+enabled: true
+
+filter:
+  enabled: true
+  # replace = star the bad words out (f*** -> ****) and send the rest, block = don't send the message at all
+  mode: replace
+  replacement: "*"
+  # Whole words only, so "class", "grass" and "assassin" are fine. Also caught: repeated letters (fuuuck),
+  # look-alikes (sh1t, @ss, $hit), dots/dashes inside (f.u.c.k) and letters typed with spaces (f u c k),
+  # plus endings like -s, -ed, -er, -ing.
+  words:
+    - fuck
+    - fck
+    - fuk
+    - fuq
+    - motherfucker
+    - shit
+    - bullshit
+    - bitch
+    - cunt
+    - dick
+    - dickhead
+    - cock
+    - pussy
+    - ass
+    - asshole
+    - arse
+    - bastard
+    - whore
+    - slut
+    - wanker
+    - twat
+    - prick
+    - douche
+    - porn
+    - rape
+    - nigger
+    - nigga
+    - faggot
+    - fag
+    - retard
+    - kys
+    - kms
+  # words that would be caught but are fine (exact word, lower case)
+  allowed-words:
+    - dickens
+    - cockpit
+    - cocktail
+    - shitake
+
+links:
+  enabled: true
+  # Anything that looks like a server IP or a website is blocked, even typed as "play . server . net" or
+  # "server(dot)net", unless it contains one of these:
+  allowed:
+    - classicprisonstore.tebex.io
+
+anti-spam:
+  # seconds between chat messages (0 = off)
+  delay-seconds: 1.5
+  # block sending the same message twice in a row
+  block-repeats: true
+
+# these commands get the same word and link checks (private messages etc.)
+filter-commands:
+  - msg
+  - tell
+  - w
+  - whisper
+  - m
+  - t
+  - pm
+  - r
+  - reply
+  - mail
+  - me
+  - nick
+
+# also block those commands while chat is muted
+mute-blocks-commands: false
+
+# how many empty lines /clearchat sends
+clear-lines: 150
+
+messages:
+  chat-muted: "&cChat is muted right now."
+  muted-broadcast: "&c&lChat has been muted by {player}."
+  unmuted-broadcast: "&a&lChat has been unmuted by {player}."
+  cleared-broadcast: "&7Chat was cleared by &f{player}&7."
+  too-fast: "&cSlow down! Wait a moment before chatting again."
+  repeat: "&cDon't repeat the same message."
+  link-blocked: "&cAdvertising and links aren't allowed in chat."
+  staff-link: "&8[&cChat&8] &7{player} tried to post &f{link}"
+  word-replaced: "&cPlease keep the chat clean."
+  word-blocked: "&cPlease keep the chat clean."

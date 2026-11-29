@@ -98,6 +98,10 @@ the "Latest build" release. See README.md for commands and setup.
   (all 10; tools Agamemnon, Hercules, gold Agamemnon, gold Hercules; armor same order; back blings, then gold). Hercules scythe keeps the round crescents (`double_scythe_crescent`); every other scythe uses the
   sharp drooping blade (`parts.sharp_blade`). Art: `concepts/weapons/agamemnon.py`, `hercules.py`,
   `concepts/new-sets/hercules.py`, sheet `concepts/mythological-collection.png` (`myth_all.py`).
+- Chat guard (PrisonCore 2.15.0, `chat/ChatGuard.java`, `chat.yml`): replaces ChatControl, which the owner found
+  too big. Bad word filter (whole words, repeats/leet/dots/spaced letters caught; replace with **** or block),
+  link + server IP blocker with an allow list, /mutechat, /clearchat, light anti-spam, same checks on /msg etc.
+  Colors/format stay with EssentialsX Chat; single-player mutes stay with Essentials /mute.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

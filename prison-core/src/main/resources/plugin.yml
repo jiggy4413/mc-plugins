@@ -73,6 +73,15 @@ commands:
     usage: /auto
     aliases: [automenu]
     permission: prisoncore.auto
+  mutechat:
+    description: Mutes or unmutes the whole chat (staff can still talk).
+    usage: /mutechat [on|off]
+    permission: prisoncore.chat.mutechat
+  clearchat:
+    description: Clears the chat for everyone.
+    usage: /clearchat
+    aliases: [cc, chatclear]
+    permission: prisoncore.chat.clearchat
   prisonranks:
     description: Opens the ranks menu.
     usage: /prisonranks [prestiges]
@@ -121,3 +130,27 @@ permissions:
   prisoncore.cosmetics:
     description: Open the /cosmetics menu and wear unlocked cosmetics.
     default: true
+  prisoncore.chat.mutechat:
+    description: Use /mutechat.
+    default: op
+  prisoncore.chat.clearchat:
+    description: Use /clearchat.
+    default: op
+  prisoncore.chat.notify:
+    description: See who tried to post a link or server IP.
+    default: op
+  prisoncore.chat.bypass.mute:
+    description: Chat while the chat is muted.
+    default: op
+  prisoncore.chat.bypass.clear:
+    description: Your chat isn't wiped by /clearchat.
+    default: op
+  prisoncore.chat.bypass.filter:
+    description: Bad words aren't starred out.
+    default: false
+  prisoncore.chat.bypass.links:
+    description: Post links and server IPs.
+    default: op
+  prisoncore.chat.bypass.spam:
+    description: No chat delay or repeat check.
+    default: op

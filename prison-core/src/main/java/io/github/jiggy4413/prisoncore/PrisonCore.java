@@ -65,6 +65,7 @@ public final class PrisonCore extends JavaPlugin {
     private io.github.jiggy4413.prisoncore.enchants.DamageTooltip damageTooltip;
     private io.github.jiggy4413.prisoncore.cosmetics.Cosmetics cosmetics;
     private io.github.jiggy4413.prisoncore.soulbound.Soulbound soulbound;
+    private io.github.jiggy4413.prisoncore.chat.ChatGuard chatGuard;
     private io.github.jiggy4413.prisoncore.enchants.ItemsMenu itemsMenu;
     /** The PlaceholderAPI expansion, kept as Object so this class never needs PlaceholderAPI. */
     private Object placeholders;
@@ -94,6 +95,7 @@ public final class PrisonCore extends JavaPlugin {
                 "io.github.jiggy4413.prisoncore.enchants.WeaponEnchants",
                 "io.github.jiggy4413.prisoncore.enchants.MythEnchants",
                 "io.github.jiggy4413.prisoncore.soulbound.Soulbound",
+                "io.github.jiggy4413.prisoncore.chat.ChatGuard",
                 "io.github.jiggy4413.prisoncore.enchants.SpecialItems",
                 "io.github.jiggy4413.prisoncore.store.Store$Menu");
         hotSwap = new HotSwap(this, getFile());
@@ -157,6 +159,15 @@ public final class PrisonCore extends JavaPlugin {
             getLogger().warning(soulboundProblem);
         }
         getServer().getPluginManager().registerEvents(soulbound, this);
+        chatGuard = new io.github.jiggy4413.prisoncore.chat.ChatGuard(this);
+        String chatProblem = chatGuard.load();
+        if (chatProblem != null) {
+            getLogger().warning(chatProblem);
+        }
+        getServer().getPluginManager().registerEvents(chatGuard, this);
+        getCommand("mutechat").setExecutor(chatGuard);
+        getCommand("mutechat").setTabCompleter(chatGuard);
+        getCommand("clearchat").setExecutor(chatGuard);
         damageTooltip = new io.github.jiggy4413.prisoncore.enchants.DamageTooltip(this);
         getServer().getPluginManager().registerEvents(damageTooltip, this);
         // after every plugin is up, so OldCombatMechanics' config is readable
@@ -516,6 +527,10 @@ public final class PrisonCore extends JavaPlugin {
                 if (soulProblem != null) {
                     sender.sendMessage(ChatColor.RED + soulProblem);
                 }
+                String chatProblem = chatGuard.load();
+                if (chatProblem != null) {
+                    sender.sendMessage(ChatColor.RED + chatProblem);
+                }
                 damageTooltip.load(enchants.flag("damage-tooltip", true));
                 damageTooltip.updateAllOnline();
                 String itemsProblem = specialItems.load();
@@ -537,7 +552,7 @@ public final class PrisonCore extends JavaPlugin {
                     sender.sendMessage(Text.color("&cranks-menu.yml has a mistake, so nothing changed:"));
                     sender.sendMessage(ChatColor.GRAY + problem);
                 } else {
-                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml). No new jar found."));
+                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml, chat.yml). No new jar found."));
                 }
             } catch (Exception e) {
                 sender.sendMessage(Text.color("&cReload failed: " + e.getMessage() + " &7(check ranks-menu.yml for a YAML mistake)"));
