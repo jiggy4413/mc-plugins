@@ -511,6 +511,9 @@ for sub in ('models/item/frost', 'textures/item/frost'):
     src = os.path.join(OLD, *sub.split('/'))
     dst = p('assets', 'minecraft', *sub.split('/'), 'x'); dst = os.path.dirname(dst)
     shutil.copytree(src, dst, dirs_exist_ok=True)
+# the Frost Scythe (and gold) use the redrawn sharp blade (Nov 2026: the old crescent looked droopy)
+FR.scythe().image().save(p('assets', 'minecraft', 'textures', 'item', 'frost', 'frost_scythe.png'))
+FR.gold(FR.scythe().image()).save(p('assets', 'minecraft', 'textures', 'item', 'frost', 'gold_frost_scythe.png'))
 
 def m(model):
     return {'type': 'minecraft:model', 'model': model}

@@ -157,9 +157,33 @@ def double_spear(s, shaft_mat, head_mat, edge=None, length=7.5, width=2.3):
 
 def double_scythe(s, haft_mat, blade_mat):
     """a haft with a crescent blade at each end, turned opposite ways (point symmetric around the centre)."""
-    s.line((5, 27), (27, 5), 1.15, haft_mat)
-    pts = [(26.5, 5.5), (24.5, 2.8), (20.5, 2.2), (16.5, 2.8), (13, 4.6)]
-    rs = [1.6, 1.9, 1.7, 1.1, 0.45]
-    crescent(s, pts, rs, blade_mat)
-    crescent(s, [(32 - x, 32 - y) for x, y in pts], rs, blade_mat)
-    return pts
+    s.line((6, 26), (26, 6), 1.15, haft_mat)
+    top = sharp_blade(s, blade_mat, anchor=(25.5, 6.5), k=0.62)
+    bottom = sharp_blade(s, blade_mat, anchor=(6.5, 25.5), k=0.62, flip=True)
+    return top, bottom
+
+
+# A sharp scythe blade (replaces the old droopy crescent): a near-straight spine that rises off the top of the
+# haft and runs out to a needle point, with a concave cutting edge underneath. Points are for a haft ending at
+# (22, 10); blade_pts() moves/scales them to any anchor.
+_SPINE = [(23.8, 10.6), (24.2, 5.8), (22.6, 2.6), (18.8, 1.2), (12.8, 1.1), (7.2, 1.8), (1.6, 3.6)]
+_EDGE = [(1.6, 3.6), (6.0, 4.5), (10.5, 5.6), (14.6, 6.9), (17.8, 8.4), (19.8, 10.2), (20.6, 12.0)]
+
+
+def blade_pts(anchor=(22, 10), k=1.0, flip=False):
+    """the blade outline (spine then edge) moved so its root sits at anchor and scaled by k; flip turns it
+    180 degrees (for the second blade of a double scythe)."""
+    def tf(p):
+        x, y = (p[0] - 22) * k, (p[1] - 10) * k
+        if flip:
+            x, y = -x, -y
+        return (anchor[0] + x, anchor[1] + y)
+    return [tf(p) for p in _SPINE], [tf(p) for p in _EDGE]
+
+
+def sharp_blade(s, mat, edge_mat=None, anchor=(22, 10), k=1.0, flip=False):
+    spine, edge = blade_pts(anchor, k, flip)
+    s.poly(spine + edge[1:], mat)
+    if edge_mat:                                       # bright cutting edge along the inside curve
+        s.path(edge[:-1], 0.5 * max(k, .8), edge_mat)
+    return spine, edge

@@ -103,9 +103,7 @@ def scythe():
     s = base()
     s.line((3, 29), (22, 10), 1.2, 'steel')
     vine_wrap(s, (4, 27), (19, 13), 3)
-    parts.crescent(s, [(22.5, 9.5), (21, 5.5), (17, 3.2), (11, 3), (5.5, 4.5), (2, 8)],
-                   [2.6, 2.8, 2.6, 2.1, 1.4, 0.6], 'steel')
-    s.path([(19.5, 7.3), (16, 5.8), (11, 5.6), (6, 6.6), (3, 8.3)], 0.65, 'edge')
+    parts.sharp_blade(s, 'steel', 'edge')
     s.stamp(19, 8, ROSE5, RKEY)
     return s
 

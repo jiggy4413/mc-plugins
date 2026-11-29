@@ -113,11 +113,10 @@ def scythe():
     for t in (0.3, 0.6):
         x, y = 3 + 19 * t, 29 - 19 * t
         s.put(int(x), int(y), 'teal')
-    parts.crescent(s, [(22.5, 9.5), (21, 5.5), (17, 3.2), (11, 3), (5.5, 4.5), (2, 8)],
-                   [2.6, 2.8, 2.6, 2.1, 1.4, 0.6], 'silver')
-    pts = [(19.5, 7.3), (16, 5.8), (11, 5.6), (6, 6.6), (3, 8.3)]
-    for (p, q), m in zip(zip(pts, pts[1:]), ['green', 'teal', 'teal', 'violet']):
-        s.line(p, q, .65, m)
+    spine, edge = parts.sharp_blade(s, 'silver')
+    pts = edge[:-1]
+    for (p, q), m in zip(zip(pts, pts[1:]), ['green', 'green', 'teal', 'teal', 'violet']):
+        s.line(p, q, .6, m)
     star(s, 22, 10, big=True)
     return s
 

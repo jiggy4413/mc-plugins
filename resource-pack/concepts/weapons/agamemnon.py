@@ -83,12 +83,11 @@ def bow(pull=0):
 def scythe():
     """Double scythe: a navy crescent at each end of a dark haft, gold edges, gold bands and a gold boss."""
     s = base()
-    pts = parts.double_scythe(s, 'wood', 'steel')
-    edge = [(23.5, 4.2), (20.5, 3.8), (16.5, 4.3), (14, 5.2)]
-    s.path(edge, 0.45, 'gold')
-    s.path([(32 - x, 32 - y) for x, y in edge], 0.45, 'gold')
+    top, bottom = parts.double_scythe(s, 'wood', 'steel')
+    for spine, edge in (top, bottom):
+        s.path(edge[:-1], 0.45, 'gold')
     for t in (0.3, 0.7):
-        x, y = 5 + 22 * t, 27 - 22 * t
+        x, y = 6 + 20 * t, 26 - 20 * t
         s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
     s.disc((16, 16), 1.9, 'gold')
     s.put(16, 16, 'hair')

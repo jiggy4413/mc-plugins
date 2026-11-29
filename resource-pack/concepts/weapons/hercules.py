@@ -78,13 +78,12 @@ def spear():
 def scythe():
     """Double scythe: a bronze crescent at each end, an olive haft wrapped in lion fur, a lion face at the centre."""
     s = base()
-    pts = parts.double_scythe(s, 'wood', 'bronze')
-    edge = [(23.5, 3.6), (20.5, 3.0), (16.5, 3.6)]
-    for path in (edge, [(32 - x, 32 - y) for x, y in edge]):
-        for x, y in path:
+    top, bottom = parts.double_scythe(s, 'wood', 'bronze')
+    for spine, edge in (top, bottom):
+        for x, y in edge[1:-2]:
             s.color(int(x), int(y), IVORY)
     for t in (0.3, 0.7):
-        x, y = 5 + 22 * t, 27 - 22 * t
+        x, y = 6 + 20 * t, 26 - 20 * t
         s.line((x - .6, y + .6), (x + .6, y - .6), 1.5, 'fur')
     lion_face(s, (16, 16), 1.6)
     return s

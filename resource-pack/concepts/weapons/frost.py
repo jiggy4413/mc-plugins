@@ -122,3 +122,19 @@ def backbling_wings():
         s.color(cx + dx, cy + dy, WHITE)
     s.color(cx, cy, CYAN)
     return s
+
+
+def scythe():
+    """Frost Scythe, redrawn with the sharp blade: an ice blade with a white cutting edge, a steel haft with ice
+    wraps and a dark collar with a cyan gem where the blade meets the haft."""
+    s = base()
+    s.line((3, 29), (22, 10), 1.15, 'steel')
+    for t in (0.3, 0.6):
+        x, y = 3 + 19 * t, 29 - 19 * t
+        s.line((x - .6, y + .6), (x + .6, y - .6), 1.3, 'ice')
+    spine, edge = parts.sharp_blade(s, 'ice')
+    for x, y in edge[:-2]:
+        s.color(int(x), int(y), WHITE)
+    s.disc((22, 10), 1.8, 'dark')
+    s.color(22, 10, CYAN)
+    return s

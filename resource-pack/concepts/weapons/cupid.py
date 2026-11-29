@@ -109,9 +109,7 @@ def spear():
 def scythe():
     s = base()
     s.line((3, 29), (22, 10), 1.2, 'gold')
-    parts.crescent(s, [(22.5, 9.5), (21, 5.5), (17, 3.2), (11, 3), (5.5, 4.5), (2, 8)],
-                   [2.6, 2.8, 2.6, 2.1, 1.4, 0.6], 'pearl')
-    s.path([(19.5, 7.3), (16, 5.8), (11, 5.6), (6, 6.6), (3, 8.3)], 0.65, 'pink')
+    parts.sharp_blade(s, 'pearl', 'pink')
     wing(s, (23, 10), (1, 1.2), 6, rows=2)
     s.stamp(19, 7, HEART5, HKEY)
     return s
