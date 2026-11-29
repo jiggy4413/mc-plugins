@@ -28,24 +28,25 @@ def lion_face(s, c, r=2.6):
 
 
 def sword():
-    """Kopis: a heavy bronze blade that curves forward and widens towards the tip, crimson grip, lion pommel."""
+    """Lion's Fang: a broad bronze blade with wavy edges that comes out of a lion's open jaws (the guard is the
+    lion's head and mane), and a knotted olive-wood grip like the club."""
     s = base()
-    a, b = (11, 21), (28, 4)
+    a, b = (13, 19), (28.5, 3.5)
     for k in range(101):
         t = k / 100
-        x = a[0] + (b[0] - a[0]) * t + 2.2 * math.sin(math.pi * t) * 0.707
-        y = a[1] + (b[1] - a[1]) * t + 2.2 * math.sin(math.pi * t) * 0.707
-        w = 1.3 + 1.9 * t if t < 0.82 else 2.85 * (1 - t) / 0.18
+        x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        wave = 0.45 * math.sin(t * math.pi * 5)
+        w = (2.5 + wave) if t < 0.75 else 2.5 * (1 - t) / 0.25
         s.line((x, y), (x + .01, y + .01), max(.5, w), 'bronze')
-    for k in range(8, 90, 2):                                     # pale cutting edge on the inside curve
-        t = k / 100
-        x = a[0] + (b[0] - a[0]) * t + 2.2 * math.sin(math.pi * t) * 0.707
-        y = a[1] + (b[1] - a[1]) * t + 2.2 * math.sin(math.pi * t) * 0.707
-        w = 1.3 + 1.9 * t if t < 0.82 else 2.85 * (1 - t) / 0.18
-        s.color(int(x - (w - .5) * .707), int(y - (w - .5) * .707), IVORY)
-    s.line((7.5, 16.5), (15.5, 24.5), 1.3, 'bronze')              # crossguard
-    s.line((5, 26.5), (10, 21.5), 1.2, 'crimson')                 # crimson grip
-    lion_face(s, (4, 28), 1.6)
+    s.line((15, 17), (25.5, 6.5), 0.5, 'fur')                     # bright central ridge
+    # the guard: a lion's head with a mane, blade coming out of its mouth
+    s.disc((11.5, 20.5), 4.3, 'mane')
+    s.disc((11.5, 20.5), 2.8, 'fur')
+    s.color(10, 19, OUT); s.color(12, 21, OUT)                    # eyes (seen at an angle)
+    s.color(13, 18, IVORY); s.color(14, 19, IVORY)                # fangs biting the blade
+    s.line((4.5, 27.5), (8.5, 23.5), 1.3, 'wood')                 # knotted wooden grip
+    s.put(5, 26, 'mane'); s.put(7, 25, 'mane')
+    s.disc((3.8, 28.2), 1.4, 'bronze')
     return s
 
 
@@ -101,18 +102,31 @@ def bow(pull=0):
 
 
 def pickaxe():
-    """Labours pick: a heavy bronze head with fur-wrapped points, crimson bindings, a lion face on the head."""
+    """Lion's Paw pick: on one side a lion's paw with three ivory claws hooked downward, on the other a heavy
+    bronze spike; the haft is the knotted club wood with crimson bindings."""
     s = base()
-    s.line((3.5, 29), (18.5, 14), 1.35, 'wood')
-    for t in (0.3, 0.6):
+    s.line((3.5, 29), (18.5, 14), 1.4, 'wood')
+    s.put(7, 25, 'mane'); s.put(12, 20, 'mane')                    # knots in the wood
+    for t in (0.35, 0.65):
         x, y = 3.5 + 15 * t, 29 - 15 * t
         s.line((x - .6, y + .6), (x + .6, y - .6), 1.5, 'crimson')
     H = (19, 13)
-    parts.pick_head(s, H, 'bronze', half=13.5, thick=2.8, bow=0.045)
-    for o in (-11, 11):
-        p = parts.local(H, [(1.5 - 0.045 * o * o, o)])[0]
-        s.color(int(p[0]), int(p[1]), IVORY)
-    lion_face(s, H, 2.0)
+    # bronze spike to the right
+    pts = [parts.local(H, [(1.5 - 0.04 * o * o, o)])[0] for o in range(0, 14)]
+    for k, (p, q) in enumerate(zip(pts, pts[1:])):
+        s.line(p, q, 2.4 * (1 - k / 13) + .45, 'bronze')
+    # the paw on the other side: a furry pad, three toes and ivory claws
+    s.line(H, parts.local(H, [(0.8, -5.5)])[0], 2.0, 'fur')
+    pad = parts.local(H, [(0.3, -7.0)])[0]
+    s.disc(pad, 2.4, 'fur')
+    for o in (-2.3, 0, 2.3):
+        toe = parts.local(H, [(-2.6, -7.0 + o)])[0]
+        s.disc(toe, 1.25, 'fur')
+        claw = parts.local(H, [(-4.3, -7.0 + o)])[0]
+        s.color(int(claw[0]), int(claw[1]), IVORY)
+    s.color(int(pad[0]), int(pad[1]), MANE[1])
+    s.disc(H, 2.0, 'bronze')
+    s.put(19, 13, 'crimson')
     return s
 
 
@@ -170,7 +184,7 @@ def backbling_club():
 
 
 def gold(sprite_or_img):
-    """Gold Hercules: bronze, fur and wood go gold (goldify); crimson stays red like the gems on Valentines."""
+    """Gold Hercules: everything goes gold, the crimson too (no red)."""
     import goldify
     img = sprite_or_img.image() if hasattr(sprite_or_img, 'image') else sprite_or_img
-    return goldify.gold_image(img, OUT)
+    return goldify.gold_image(img, OUT, keep_gems=False)

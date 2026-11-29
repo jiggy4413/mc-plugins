@@ -17,34 +17,27 @@ def base(n=32):
 
 
 def sword():
-    """Xiphos: a leaf-shaped blade that swells before the point, gold edges and guard."""
+    """Sword of Mycenae: a long navy blade with a gold lambda etched near the hilt, a wide gold crossguard whose
+    ends curl back like ram horns, and a black horsehair plume hanging from the pommel."""
     s = base()
-    # leaf blade along the diagonal: width grows towards 3/4 of the length then tapers to the tip
-    a, b = (12, 20), (28.5, 3.5)
-    for k in range(0, 101):
+    a, b = (12.5, 19.5), (28.5, 3.5)
+    for k in range(101):                                          # straight blade, tapering to a long point
         t = k / 100
-        x = a[0] + (b[0] - a[0]) * t
-        y = a[1] + (b[1] - a[1]) * t
-        w = 1.6 + 1.6 * math.sin(math.pi * min(1, t / 0.85)) if t < 0.85 else 3.2 * (1 - t) / 0.15
+        x, y = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        w = 2.3 if t < 0.7 else 2.3 * (1 - t) / 0.3
         s.line((x, y), (x + .01, y + .01), max(.5, w), 'steel')
-    s.where(lambda x, y: s.mat[y][x] == 'steel' and abs((x - y) - (12 - 20) - 0) > 0 and
-            (abs((x + .5) + (y + .5) - 32) >= 0) and
-            abs(((x + .5) - (y + .5)) - (-8 + 0)) > 1e9, 'gold')  # (no-op, keeps API symmetrical)
-    # gold edge on the lower-right side, gold midrib
-    for k in range(0, 101):
-        t = k / 100
-        x = a[0] + (b[0] - a[0]) * t
-        y = a[1] + (b[1] - a[1]) * t
-        w = 1.6 + 1.6 * math.sin(math.pi * min(1, t / 0.85)) if t < 0.85 else 3.2 * (1 - t) / 0.15
-        if w > .8:
-            ex, ey = x + (w - .4) * .707, y + (w - .4) * .707
-            s.put(int(ex), int(ey), 'gold')
-    s.line((13.5, 18.5), (25, 7), 0.5, 'hair')            # dark midrib
-    s.line((8, 15), (16, 23), 1.5, 'gold')                # gold crossguard
-    s.line((5, 26.5), (10, 21.5), 1.2, 'hair')            # leather grip
-    for x, y in [(6, 25), (8, 23)]:
-        s.put(x, y, 'gold')
-    s.disc((4, 28), 1.8, 'gold')                          # round gold pommel
+    s.line((14.2, 17.8), (25.5, 6.5), 0.55, 'hair')               # dark fuller
+    s.put(16, 15, 'gold'); s.put(17, 14, 'gold'); s.put(15, 14, 'gold')   # little gold lambda on the blade
+    s.put(17, 16, 'gold')
+    # crossguard: a gold bar with ends that curl back towards the grip (ram horns)
+    s.line((8.5, 14.5), (15.5, 21.5), 1.3, 'gold')
+    s.path([(8.5, 14.5), (7, 14.5), (6.2, 16), (7.2, 17.2), (8.4, 16.6)], 0.6, 'gold')
+    s.path([(15.5, 21.5), (15.5, 23), (14, 23.8), (12.8, 22.8), (13.4, 21.6)], 0.6, 'gold')
+    s.line((6, 25.5), (11, 20.5), 1.15, 'wood')                   # leather grip with gold rings
+    s.put(8, 23, 'gold'); s.put(9, 22, 'gold')
+    s.disc((5, 26.8), 1.5, 'gold')                                # pommel
+    for i in range(3):                                            # horsehair plume swinging from the pommel
+        s.line((4.5, 27.5), (3 + i * 1.4, 30.5 - i * .3), 0.55, 'hair')
     return s
 
 
@@ -113,20 +106,32 @@ def spear():
 
 
 def pickaxe():
-    """Warlord pick: a navy head sweeping into two gold points, a gold crest-holder ridge on top, dark haft."""
+    """Warlord's pick-axe: one side a long gold-tipped spike, the other a navy crescent axe blade, joined by a
+    gold crested-helmet boss with a black horsehair crest on top."""
     s = base()
     s.line((3.5, 29), (18.5, 14), 1.3, 'wood')
     for t in (0.3, 0.6):
         x, y = 3.5 + 15 * t, 29 - 15 * t
         s.line((x - .5, y + .5), (x + .5, y - .5), 1.5, 'gold')
     H = (19, 13)
-    parts.pick_head(s, H, 'steel', half=13.5, thick=2.6, bow=0.04, tip_mat='gold', tip_len=4.0)
-    for o in range(-6, 7, 3):                                     # gold rivets along the head
-        p = parts.local(H, [(1.5 - 0.04 * o * o + 0.3, o)])[0]
-        s.put(int(p[0]), int(p[1]), 'gold')
-    s.disc((19, 13), 2.0, 'gold')
-    for i in range(3):                                            # little black crest on the head
-        s.line((19.5 + i * .3, 11.5), (22 + i, 8 + i * .4), 0.6, 'hair')
+    # the spike: from the head out to the left, curving down a little, gold tip
+    pts = [parts.local(H, [(1.5 - 0.035 * o * o, -o)])[0] for o in range(0, 15)]
+    for k, (p, q) in enumerate(zip(pts, pts[1:])):
+        s.line(p, q, 2.3 * (1 - k / 14) + .45, 'gold' if k > 10 else 'steel')
+    # the axe side: a crescent blade on the right
+    def blade(x, y):
+        X, Y = x + .5, y + .5
+        c1 = parts.local(H, [(0.5, 6.5)])[0]
+        c2 = parts.local(H, [(0.5, 3.2)])[0]
+        return math.hypot(X - c1[0], Y - c1[1]) <= 5.6 and math.hypot(X - c2[0], Y - c2[1]) >= 4.4
+    s.where(blade, 'steel')
+    s.where(lambda x, y: blade(x, y) and math.hypot(x + .5 - parts.local(H, [(0.5, 6.5)])[0][0],
+                                                     y + .5 - parts.local(H, [(0.5, 6.5)])[0][1]) >= 4.6, 'gold')
+    s.poly(parts.local(H, [(-1.5, 0), (1.5, 0), (1.5, 4), (-1.5, 4)]), 'steel')
+    s.disc(H, 2.3, 'gold')                                        # helmet boss
+    s.put(19, 13, 'hair'); s.put(18, 13, 'hair')                  # eye slit
+    for i in range(4):                                            # crest on top
+        s.line((18.5 + i * .5, 11), (21 + i * .9, 7.5 + i * .3), 0.6, 'hair')
     return s
 
 

@@ -20,7 +20,7 @@ h1, h2 = HA.hercules_layers()
 
 
 def gold_hercules_img(img):
-    return goldify.gold_image(img)        # crimson stays red (goldify keeps gem reds)
+    return goldify.gold_image(img, keep_gems=False)     # all gold, the crimson too
 
 
 def armor(name):
@@ -35,7 +35,7 @@ def armor(name):
         R.L1, R.L2 = h1, h2
         return R.player(with_helmet3d=False) + HA.hercules_helmet3d(0)
     R.L1, R.L2 = gold_hercules_img(h1), gold_hercules_img(h2)
-    return R.player(with_helmet3d=False) + goldify.gold_quads(HA.hercules_helmet3d(0))
+    return R.player(with_helmet3d=False) + goldify.gold_quads(HA.hercules_helmet3d(0), keep_gems=False)
 
 
 ag = [A.sword(), A.axe(), A.spear(), A.scythe(), A.bow(), A.pickaxe()]
