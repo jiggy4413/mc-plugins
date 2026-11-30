@@ -269,31 +269,24 @@ RG = FUR[3]; RGL = FUR[4]; RGD = FUR[1]; BEL = BELLY[3]; PK = PINK[2]; PKD = PIN
 
 
 def fur_px(u, v, W, H, ramp, mid, seed, edges=True):
-    """Hand-style fur: every column is a run of locks of different lengths that lie downwards. A lock starts
-    with a lighter tip and ends in a darker root, and the locks in neighbouring columns don't line up, so it
-    reads as soft fur instead of a grid. Lighter at the top of each face, darker at the bottom, edges a shade
-    darker so the pieces read as solid shapes."""
+    """Stylised wavy fur: soft flowing strokes made from a wave pattern, so the coat reads as smooth waves of fur
+    (like a modern textured skin) instead of single pixels scattered around. A light stroke runs along the
+    crest of each wave with a darker one just under it. Lighter at the top of each face, darker at the bottom,
+    edges a shade darker so the pieces read as solid shapes."""
     i = mid
     if v < H * 0.15:
         i += 1
     elif v > H * 0.85:
         i -= 1
-    rc = random.Random(u * 7349 + seed * 31)
-    pos, k, length = 0, 0, 3
-    while True:                                                  # walk down this column's locks
-        length = 3 + rc.randint(0, 3)
-        if pos + length > v:
-            k = v - pos
-            break
-        pos += length
-    lock = random.Random(u * 131 + pos * 17 + seed).random()
-    if k == 0 and lock > 0.3:
-        i += 1                                                   # lighter tip
-    elif k == length - 1 and lock < 0.6:
-        i -= 1                                                   # darker root
+    ph = (seed % 7) * 0.9
+    w = math.sin((v + 1.6 * math.sin(u * 0.75 + ph)) * 0.62 + ph)   # wavy bands running across the face
+    if w > 0.72:
+        i += 1                                                   # crest of the wave: lighter stroke
+    elif w < -0.55 and w > -0.95:
+        i -= 1                                                   # the shadow just under it
     if edges and (u == 0 or u == W - 1):
         i -= 1
-    return ramp_px(ramp, i, u, v, seed, 1)
+    return ramp_px(ramp, i, u, v, seed, 0)
 
 
 def r_body(face, u, v, W, H):
@@ -479,12 +472,16 @@ def h_body(face, u, v, W, H):
 
 
 def h_arm(face, u, v, W, H):
+    """the hazmat suit covers the whole arm (unlike normal armor), down to black rubber gloves"""
     if face == 'top': return suit_px(u, v, W, W, 140, 3)
-    if face == 'bottom': return None
-    if v >= 10: return None
+    if face == 'bottom': return noise(RUB[1], u, v, 144, 1)
+    if v >= H - 6:                                               # rubber gloves with a cuff
+        if v == H - 6: return noise(RUB[3], u, v, 145, 1)
+        return noise(RUB[2] if u == 2 else (RUB[0] if u in (0, W - 1) else RUB[1]), u, v, 146, 1)
     if v in (6, 7): return tape_px(u, v, 6, 7, 141)
     if v == 8: return noise(YEL[1], u, v, 142, 1)
-    return suit_px(u, v, W, 10, 143)
+    if v in (H - 9, H - 8): return tape_px(u, v, H - 9, H - 8, 147)            # wrist band
+    return suit_px(u, v, W, H - 6, 143)
 
 
 def h_boot(face, u, v, W, H):
