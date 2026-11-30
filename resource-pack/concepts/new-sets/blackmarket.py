@@ -258,22 +258,18 @@ CLAW = (238, 230, 212); EYE = (210, 24, 34); GRIME = (76, 80, 52)
 
 
 def fur(u, v, seed, base=None, top=False):
-    """rat fur drawn as overlapping locks: each column has its own lock length and offset; a lock is a light tip
-    fading through the base colour to a dark root, so the coat reads as strands lying downwards, not as noise"""
+    """simple modern-skin fur: a flat base colour with soft shading, the odd lighter and darker pixel, and
+    very little noise (like a textured Minecraft skin, not photo fur)"""
     base = base or RG
-    rc = random.Random(u * 131 + seed)
-    length = 3 + rc.randint(0, 2)                              # lock length in pixels
-    off = rc.randint(0, length - 1)
-    k = (v + off) % length                                     # 0 = tip, length-1 = root
-    t = k / max(1, length - 1)
-    if t < 0.25:
-        c = tuple(min(255, int(b + (RGL[i] - RG[i]) * 0.9)) for i, b in enumerate(base))
-    elif t > 0.8:
-        c = tuple(max(0, int(b - (RG[i] - RGD[i]) * 0.9)) for i, b in enumerate(base))
+    r = random.Random(u * 7919 + v * 104729 + seed).random()
+    if r < 0.08:
+        c = tuple(min(255, x + 22) for x in base)           # a few lighter hairs
+    elif r < 0.15:
+        c = tuple(max(0, x - 22) for x in base)             # a few darker ones
     else:
         c = base
     if top:
-        c = tuple(min(255, x + 12) for x in c)
+        c = tuple(min(255, x + 10) for x in c)
     return noise(c, u, v, seed, 2)
 
 
@@ -344,12 +340,10 @@ def rat_helmet3d(dy=0):
         return c
     def face(f, u, v, fw, fh):
         if f == 'front':
-            # dark eye sockets with a red eye and a white glint
-            for ex in (2, fw - 3):
-                if abs(u - ex) <= 1 and 3 <= v <= 5:
-                    if u == ex and v == 4: return EYE + (255,)
-                    if u == ex - 1 and v == 3: return (255, 255, 255, 255)
-                    return RGX + (255,)
+            # Minecraft-style eyes: each one 2x2 pixels (4x4 texels), white on the outside, red on the inside
+            if 6 <= v <= 9:
+                if 2 <= u <= 3 or fw - 4 <= u <= fw - 3: return (240, 240, 240, 255)
+                if 4 <= u <= 5 or fw - 6 <= u <= fw - 5: return EYE + (255,)
             if v >= fh - 4 and abs(u - (fw - 1) / 2) < fw * 0.3: return fur(u, v, 330, base=BEL)  # pale cheeks/chin
         return furc(f, u, v, fw, fh, 1)
     Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.6, 9.4, face)                     # the whole head, face covered
@@ -376,9 +370,117 @@ def rat_helmet3d(dy=0):
     return Q
 
 
+# =================================================================== Hazmat Scavenger
+YL = (230, 190, 40); YLL = (252, 222, 96); YLD = (176, 136, 20)
+TAPE = (196, 200, 206); TAPED = (130, 134, 142)
+RUB = (34, 34, 36); RUBL = (70, 70, 74)
+STAIN = (120, 112, 56); GLASS = (40, 96, 104); GLASSL = (150, 220, 220)
+
+
+def suit(u, v, seed):
+    """yellow rubberised suit: flat yellow, soft folds, the odd grime stain"""
+    r = random.Random(u * 7919 + v * 104729 + seed).random()
+    c = YLL if r < 0.06 else (YLD if r < 0.16 else YL)
+    if random.Random((u // 3) * 31 + (v // 3) * 17 + seed).random() < 0.07:
+        c = STAIN                                                # sewer grime splotches
+    return noise(c, u, v, seed, 2)
+
+
+def tape(u, v, seed, edge_top, edge_bot):
+    if v == edge_top or v == edge_bot:
+        return noise(TAPED, u, v, seed, 2)
+    return noise(TAPE if u % 4 else TAPED, u, v, seed, 2)    # reflective strip
+
+
+def h_body(face, u, v, W, H):
+    if face == 'top': return suit(u, v, 120)
+    if face == 'bottom': return noise(YLD, u, v, 121)
+    if 8 <= v <= 9: return tape(u, v, 122, 8, 9)               # reflective band round the chest
+    if H - 3 <= v: return noise(RUB if v < H - 1 else RUBL, u, v, 123, 2)   # rubber belt
+    if face == 'front':
+        if abs(u - (W / 2 - .5)) < 1 and 2 <= v < H - 3:         # zip flap down the middle
+            return noise(YLD if u < W / 2 else YLL, u, v, 124, 2)
+        if 10 <= u <= 13 and 3 <= v <= 5: return (240, 240, 236, 255)      # ID patch
+        if u in (2, 3) and 11 <= v <= 14: return noise(RUB, u, v, 125, 2)  # chest pouch
+    if face == 'back':
+        # a small black biohazard-style mark on the back: a ring with three blobs
+        cx, cy = W / 2 - .5, 14
+        d = math.hypot(u - cx, v - cy)
+        if 1.5 < d < 2.6 or any(math.hypot(u - (cx + 3 * math.cos(a)), v - (cy + 3 * math.sin(a))) < 1.3
+                                 for a in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)):
+            return RUB + (255,)
+        if 1 <= u <= W - 2 and 2 <= v <= 6: return noise(TAPED if v in (2, 6) else (60, 62, 66), u, v, 126, 2)   # air tank strap plate
+    return suit(u, v, 127)
+
+
+def h_arm(face, u, v, W, H):
+    if face == 'top': return suit(u, v, 130)
+    if face == 'bottom': return None
+    if v >= 10: return None
+    if v in (7, 8): return tape(u, v, 131, 7, 8)
+    return suit(u, v, 132)
+
+
+def h_boot(face, u, v, W, H):
+    if face == 'top': return None
+    if face == 'bottom': return noise(RUB, u, v, 140)
+    if v < H - 11: return None
+    if v >= H - 2: return noise(RUBL if v == H - 2 else RUB, u, v, 141, 2)
+    if v >= H - 7: return noise(RUB, u, v, 142, 2)              # black rubber boots
+    if v in (H - 9, H - 8): return tape(u, v, 143, H - 9, H - 8)
+    return suit(u, v, 144)
+
+
+def h_legs(face, u, v, W, H):
+    if face == 'top': return None
+    if face == 'bottom': return noise(YLD, u, v, 150)
+    if v in (10, 11): return tape(u, v, 151, 10, 11)           # reflective band round the knees
+    if face == 'front' and 3 <= v <= 6 and u >= 1: return noise(YLD if v == 3 else YL, u, v, 152, 2)  # thigh pocket
+    return suit(u, v, 153)
+
+
+def h_leg_body(face, u, v, W, H):
+    if face in ('top', 'bottom'): return None if face == 'top' else noise(YLD, u, v, 154)
+    if v < H - 6: return None
+    return suit(u, v, 155)
+
+
+def hazmat_layers():
+    return layers(h_body, h_arm, h_boot, h_legs, h_leg_body)
+
+
+def hazmat_helmet3d(dy=0):
+    """a yellow hazmat hood over the whole head, a black gas mask over the face with two round glass lenses and
+    a filter canister on the front"""
+    Q = []
+    hood = lambda f, u, v, fw, fh: suit(u, v, 160 + fw)
+    Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.8, 9.4, lambda f, u, v, fw, fh: None if f == 'front' else hood(f, u, v, fw, fh))
+    def mask(f, u, v, fw, fh):
+        if f != 'front':
+            return RUB + (255,)
+        for ex in (fw * 0.27, fw * 0.73):                        # round lenses with a glint
+            d = math.hypot(u + .5 - ex, v + .5 - fh * 0.38)
+            if d < fw * 0.17:
+                return (GLASSL if (d < fw * 0.07 and u + .5 < ex) else GLASS) + (255,)
+            if d < fw * 0.22:
+                return RUBL + (255,)                             # lens rim
+        return (RUBL if v == 0 else RUB) + (255,)
+    Q += solid(-4.9, 24.6 + dy, -5.0, 9.8, 7.4, 0.6, mask)                      # mask over the face
+    Q += solid(-4.9, 31.8 + dy, -4.9, 9.8, 1.4, 0.4, lambda f, u, v, fw, fh: suit(u, v, 170))   # hood edge above
+    def can(f, u, v, fw, fh):
+        if f == 'front':
+            return (RUBL if math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2) < fw * 0.25 else (52, 52, 56)) + (255,)
+        return ((52, 52, 56) if v % 2 else RUB) + (255,)       # ridged canister
+    Q += solid(-1.6, 24.6 + dy, -7.4, 3.2, 3.0, 2.4, can)                       # filter canister
+    for sx in (-4.95, 4.55):                                                      # straps
+        Q += solid(sx, 27.4 + dy, -4.9, 0.4, 0.8, 9.6, flat(RUB))
+    return Q
+
+
 SETS = {
     'warden': ('Warden', warden_layers, warden_helmet3d, (120, 150, 220)),
     'sewerrat': ('Sewer Rat', rat_layers, rat_helmet3d, (190, 186, 184)),
+    'hazmat': ('Hazmat', hazmat_layers, hazmat_helmet3d, (240, 206, 70)),
 }
 
 
