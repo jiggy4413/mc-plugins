@@ -126,63 +126,102 @@ def prisoner_helmet3d(dy=0):
 
 # =================================================================== Warden
 NV = (34, 44, 74); NVL = (62, 76, 116); NVD = (20, 26, 46)
-PL = (26, 28, 34); PLL = (58, 62, 72)
-GD = (232, 182, 60); GDL = (255, 226, 130)
-LB = (70, 52, 36)
+PL = (34, 36, 44); PLL = (84, 90, 104); PLD = (16, 17, 22)
+GD = (232, 182, 60); GDL = (255, 226, 130); GDD = (150, 104, 30)
+LB = (70, 52, 36); LBD = (44, 32, 22)
+RIV = (150, 156, 170)
 
 
 def navy(u, v, seed):
-    return noise(NV if (u * 3 + v) % 9 else NVL, u, v, seed, 3)
+    """navy uniform cloth: a faint twill and seams"""
+    c = NVL if (u + 2 * v) % 11 == 0 else (NVD if (u - v) % 13 == 0 else NV)
+    return noise(c, u, v, seed, 3)
 
 
-def plate(u, v, seed):
-    return noise(PLL if (u + v) % 7 == 0 else PL, u, v, seed, 3)
+def bevel(u, v, x0, y0, x1, y1, seed, rivets=True):
+    """a black riot plate in the box x0..x1, y0..y1: light top/left edge, dark bottom/right edge, rivets in the
+    corners and a soft sheen down the middle"""
+    if u == x0 or v == y0:
+        return noise(PLL, u, v, seed, 3)
+    if u == x1 or v == y1:
+        return noise(PLD, u, v, seed, 2)
+    if rivets and (u, v) in ((x0 + 1, y0 + 1), (x1 - 1, y0 + 1), (x0 + 1, y1 - 1), (x1 - 1, y1 - 1)):
+        return RIV + (255,)
+    t = 1 - abs((u - (x0 + x1) / 2) / max(1, (x1 - x0) / 2))
+    c = tuple(int(PL[k] + (PLL[k] - PL[k]) * 0.35 * t) for k in range(3))
+    return noise(c, u, v, seed, 2)
 
 
 def w_body(face, u, v, W, H):
-    if face == 'top': return plate(u, v, 40)
+    if face == 'top': return bevel(u, v, 0, 0, W - 1, H - 1, 40, False)
     if face == 'bottom': return noise(NVD, u, v, 41)
-    if H - 3 <= v:                                               # duty belt with a gold buckle and keys
-        if face == 'front' and abs(u - (W / 2 - .5)) <= 1: return GD + (255,)
-        if face == 'left' and v == H - 1 and u % 2 == 0: return GDL + (255,)
-        return noise(LB if v < H - 1 else (40, 30, 22), u, v, 42, 3)
-    if face in ('front', 'back') and 2 <= v <= H * 0.62 and 1 <= u <= W - 2:   # riot plate over the chest
-        if face == 'front' and 3 <= u <= 4 and 4 <= v <= 6: return (GDL if (u + v) % 2 else GD) + (255,)  # badge
-        return plate(u, v, 43)
-    if face == 'back' and v > H * 0.62 and abs(u - (W / 2 - .5)) < 3 and v < H - 4:
-        return noise(GD if v % 3 == 0 else NV, u, v, 44, 2)    # "WARDEN" lettering stripe
-    return navy(u, v, 45)
+    if H - 4 <= v:                                               # duty belt: pouches, gold buckle, keys
+        if face == 'front':
+            if abs(u - (W / 2 - .5)) <= 1: return (GDL if v == H - 4 else GD) + (255,)
+            if u in (1, 2, 3, W - 4, W - 3, W - 2): return noise(LBD if v == H - 1 or u in (1, W - 2) else LB, u, v, 42, 2)
+        if face == 'left' and v >= H - 2: return (GDL if u % 2 == 0 else GDD) + (255,)    # key ring
+        if face == 'right' and v >= H - 3: return noise(PLD, u, v, 43)                     # holstered baton
+        return noise(LB if v < H - 1 else LBD, u, v, 44, 3)
+    if face == 'front':
+        if v <= 1: return noise(NVD, u, v, 45)                   # collar
+        if 2 <= v <= 11:                                         # chest plate
+            if 3 <= u <= 6 and 4 <= v <= 8:                      # gold badge with a star
+                if (u, v) in ((3, 4), (6, 4)): return bevel(u, v, 1, 2, W - 2, 11, 46)
+                if u in (4, 5) and 5 <= v <= 7: return GDL + (255,)
+                return GD + (255,)
+            if 10 <= u <= 13 and 4 <= v <= 5: return (230, 230, 224, 255)    # name tag
+            return bevel(u, v, 1, 2, W - 2, 11, 47)
+        if 12 <= v <= H - 5:                                     # three segmented belly plates
+            band = (v - 12) // 3
+            return bevel(u, v, 2, 12 + band * 3, W - 3, 12 + band * 3 + 2, 48 + band, False)
+    if face == 'back':
+        if 2 <= v <= H - 5:
+            if abs(u - (W / 2 - .5)) <= 2.5 and 6 <= v <= 10:     # gold star emblem on the back plate
+                d = abs(u - (W / 2 - .5)) + abs(v - 8)
+                return (GDL if d < 1.5 else GD) + (255,) if d < 3 else bevel(u, v, 1, 2, W - 2, H - 5, 49)
+            return bevel(u, v, 1, 2, W - 2, H - 5, 50)
+    if face in ('left', 'right') and 3 <= v <= 11:
+        return bevel(u, v, 0, 3, W - 1, 11, 51, False)
+    return navy(u, v, 52)
 
 
 def w_arm(face, u, v, W, H):
-    if face == 'top': return plate(u, v, 50)
+    if face == 'top': return bevel(u, v, 0, 0, W - 1, W - 1, 60, False)
     if face == 'bottom': return None
     if v >= 10: return None
-    if v >= 8: return noise(NVD, u, v, 51)
-    return plate(u, v, 52)                                       # shoulder plate
+    if face == 'left' and 1 <= v <= 4 and 2 <= u <= 4:          # radio on the shoulder
+        return ((70, 74, 84) if v == 1 else (24, 24, 28)) + (255,)
+    if v >= 8: return navy(u, v, 61)
+    return bevel(u, v, 0, (v // 4) * 4, W - 1, (v // 4) * 4 + 3, 62 + v // 4)   # two layered pauldron plates
 
 
 def w_boot(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(BK, u, v, 60)
-    if v < H - 11: return None
-    if v >= H - 3: return noise(BK, u, v, 61, 2)                # black combat boots
-    if face == 'front' and v < H - 3: return plate(u, v, 62)    # shin guard
-    return noise(PL, u, v, 63, 3)
+    if face == 'bottom': return noise(PLD, u, v, 70)
+    if v < H - 12: return None
+    if v >= H - 2: return noise(PLD if v == H - 1 else (40, 40, 44), u, v, 71, 2)          # sole
+    if v >= H - 5:                                                                        # boot with laces
+        if face == 'front' and u in (2, 5) and v % 2 == 0: return (160, 160, 164, 255)
+        return noise((22, 22, 26), u, v, 72, 2)
+    if face == 'front': return bevel(u, v, 0, H - 12, W - 1, H - 6, 73)                  # shin guard
+    return noise((26, 26, 30), u, v, 74, 2)
 
 
 def w_legs(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(NVD, u, v, 70)
-    if face == 'front' and 8 <= v <= 14: return plate(u, v, 71)  # knee pads
-    if face in ('left', 'right') and u == (W // 2) and v > 2: return noise(GD, u, v, 72, 2)   # gold side stripe
-    return navy(u, v, 73)
+    if face == 'bottom': return noise(NVD, u, v, 80)
+    if face == 'front' and 9 <= v <= 14: return bevel(u, v, 0, 9, W - 1, 14, 81)          # knee pads
+    if face in ('left', 'right'):
+        if 3 <= v <= 7 and 1 <= u <= W - 2:                                                # cargo pocket
+            return noise(NVD if v == 3 or u in (1, W - 2) else NV, u, v, 82, 2)
+        if u == W // 2: return noise(GD, u, v, 83, 2)                                     # gold side stripe
+    return navy(u, v, 84)
 
 
 def w_leg_body(face, u, v, W, H):
-    if face in ('top', 'bottom'): return None if face == 'top' else noise(NVD, u, v, 74)
+    if face in ('top', 'bottom'): return None if face == 'top' else noise(NVD, u, v, 85)
     if v < H - 6: return None
-    return noise(LB, u, v, 75, 3)
+    return navy(u, v, 86)
 
 
 def warden_layers():
@@ -190,46 +229,71 @@ def warden_layers():
 
 
 def warden_helmet3d(dy=0):
-    """a black riot helmet, the dark visor flipped up over the brow, a gold star on the front"""
+    """a black riot helmet with the smoked visor DOWN over the whole face, a ridge over the top, a gold star"""
     Q = []
     def shell(f, u, v, fw, fh):
-        return (PLL if f == 'top' and (u + v) % 6 == 0 else PL) + (255,)
-    Q += solid(-4.6, 28.4 + dy, -4.6, 9.2, 4.4, 9.2, lambda f, u, v, fw, fh: None if f == 'bottom' else shell(f, u, v, fw, fh))
-    Q += solid(-4.6, 24.6 + dy, -0.6, 9.2, 3.8, 5.2, lambda f, u, v, fw, fh: None if f in ('bottom', 'front') else shell(f, u, v, fw, fh))  # back/neck guard
-    Q += solid(-4.8, 32.0 + dy, -5.4, 9.6, 1.6, 1.2,
-               lambda f, u, v, fw, fh: ((40, 60, 90) if f == 'front' and v == 0 else (18, 26, 40)) + (255,))   # visor, up
-    Q += solid(-0.6, 30.0 + dy, -4.9, 1.2, 1.2, 0.4, flat(GD))                   # gold star
-    Q += solid(-1.4, 30.4 + dy, -4.85, 2.8, 0.4, 0.3, flat(GD))
+        if f == 'top' and abs(u - fw / 2) < 1: return PLL + (255,)                  # centre ridge
+        return (PLL if v == 0 and f != 'top' else (PL if (u + v) % 9 else PLD)) + (255,)
+    Q += solid(-4.6, 29.4 + dy, -4.6, 9.2, 3.6, 9.2, lambda f, u, v, fw, fh: None if f == 'bottom' else shell(f, u, v, fw, fh))
+    Q += solid(-4.6, 24.4 + dy, -2.0, 9.2, 5.2, 6.6, lambda f, u, v, fw, fh: None if f in ('bottom', 'front', 'top') else shell(f, u, v, fw, fh))
+    Q += solid(-0.5, 33.0 + dy, -4.4, 1.0, 0.5, 8.8, flat(PLL))                    # top ridge
+    def visor(f, u, v, fw, fh):
+        if f != 'front':
+            return (14, 18, 28, 255)
+        if abs((u - v * 0.7) - fw * 0.35) < 0.8 or abs((u - v * 0.7) - fw * 0.55) < 0.4:   # reflections
+            return (120, 150, 190, 255)
+        return ((22, 30, 48) if v < fh * 0.5 else (14, 20, 34)) + (255,)
+    Q += solid(-4.9, 24.6 + dy, -5.3, 9.8, 5.0, 0.7, visor)                        # visor over the face
+    Q += solid(-4.9, 29.4 + dy, -5.1, 9.8, 0.6, 0.6, flat(PLD))                    # visor hinge band
+    Q += solid(-0.7, 30.6 + dy, -4.9, 1.4, 1.4, 0.4, flat(GD))                     # gold star
+    Q += solid(-1.5, 31.0 + dy, -4.85, 3.0, 0.6, 0.3, flat(GD))
     return Q
 
 
 # =================================================================== Sewer Rat
-RG = (128, 124, 124); RGL = (168, 164, 162); RGD = (84, 80, 82)
-BEL = (204, 196, 188); PK = (232, 150, 160); PKD = (190, 104, 120); CLAW = (236, 228, 210); EYE = (200, 30, 40)
+RG = (126, 122, 122); RGL = (176, 172, 168); RGD = (78, 74, 76); RGX = (54, 50, 52)
+BEL = (206, 198, 190); BELD = (168, 160, 152)
+PK = (232, 150, 160); PKL = (250, 190, 196); PKD = (184, 100, 116)
+CLAW = (238, 230, 212); EYE = (210, 24, 34); GRIME = (76, 80, 52)
 
 
-def fur(u, v, seed):
-    """shaggy rat fur: short downward streaks"""
-    r = random.Random((u // 1) * 37 + (v // 2) * 11 + seed).random()
-    c = RGL if r > 0.82 else (RGD if r < 0.22 else RG)
-    return noise(c, u, v, seed, 4)
+def fur(u, v, seed, base=None, top=False):
+    """rat fur drawn as overlapping locks: each column has its own lock length and offset; a lock is a light tip
+    fading through the base colour to a dark root, so the coat reads as strands lying downwards, not as noise"""
+    base = base or RG
+    rc = random.Random(u * 131 + seed)
+    length = 3 + rc.randint(0, 2)                              # lock length in pixels
+    off = rc.randint(0, length - 1)
+    k = (v + off) % length                                     # 0 = tip, length-1 = root
+    t = k / max(1, length - 1)
+    if t < 0.25:
+        c = tuple(min(255, int(b + (RGL[i] - RG[i]) * 0.9)) for i, b in enumerate(base))
+    elif t > 0.8:
+        c = tuple(max(0, int(b - (RG[i] - RGD[i]) * 0.9)) for i, b in enumerate(base))
+    else:
+        c = base
+    if top:
+        c = tuple(min(255, x + 12) for x in c)
+    return noise(c, u, v, seed, 2)
 
 
 def r_body(face, u, v, W, H):
-    if face == 'top': return fur(u, v, 80)
+    if face == 'top': return fur(u, v, 80, top=True)
     if face == 'bottom': return noise(RGD, u, v, 81)
     if face == 'front':
         cx = W / 2 - .5
-        if ((u - cx) / (W * 0.34)) ** 2 + ((v - H * 0.55) / (H * 0.5)) ** 2 <= 1:   # pale belly
-            return noise(BEL, u, v, 82, 4)
-    if face == 'back' and abs(u - (W / 2 - .5)) < 1 and v > 1: return noise(RGD, u, v, 83)   # spine ridge
-    return fur(u, v, 84)
+        e = ((u - cx) / (W * 0.33)) ** 2 + ((v - H * 0.58) / (H * 0.48)) ** 2
+        if e <= 1:                                               # pale, fluffy belly
+            return fur(u, v, 82, base=BELD if e > 0.7 else BEL)
+    if v >= H - 2 and (u * 7 + v) % 5 == 0: return noise(GRIME, u, v, 83, 4)    # sewer grime at the hem
+    if face == 'back' and abs(u - (W / 2 - .5)) < 1 and v > 1: return fur(u, v, 84, base=RGD)   # darker spine
+    return fur(u, v, 85)
 
 
 def r_arm(face, u, v, W, H):
-    if face == 'top': return fur(u, v, 90)
+    if face == 'top': return fur(u, v, 90, top=True)
     if face == 'bottom': return None
-    if v >= 10: return None
+    if v >= 10 or (v == 9 and u % 2 == 1): return None          # ragged fur edge at the shoulder
     return fur(u, v, 91)
 
 
@@ -237,27 +301,34 @@ def r_boot(face, u, v, W, H):
     if face == 'top': return None
     if face == 'bottom': return noise(PKD, u, v, 100)
     if v < H - 11: return None
-    if v >= H - 4:                                               # pink paws with claws at the toes
-        if face == 'front' and v >= H - 2 and u % 2 == 0: return CLAW + (255,)
-        return noise(PK, u, v, 101, 4)
+    if v >= H - 5:                                               # pink paws: four toes and ivory claws
+        if face == 'front':
+            if v >= H - 2 and u % 2 == 0: return CLAW + (255,)
+            if u % 2 == 1 and v >= H - 3: return PKD + (255,)   # gaps between the toes
+        return noise(PKL if v == H - 5 else PK, u, v, 101, 4)
+    if v == H - 6 and u % 2 == 0: return None                    # ragged fur over the paw
     return fur(u, v, 102)
 
 
 def r_legs(face, u, v, W, H):
     if face == 'top': return None
     if face == 'bottom': return noise(RGD, u, v, 110)
-    if face == 'back':                                           # the tail: a pink band winding down the back
+    if face == 'back':                                           # the tail: winding down, ringed like a real rat's
         x = W / 2 - .5 + 2.2 * math.sin(v / 3.2)
-        if abs(u - x) < 1.1 - v / (H * 3): return noise(PK if abs(u - x) < .5 else PKD, u, v, 111, 3)
-    if face == 'front' and v < 6: return noise(BEL, u, v, 112, 4)
-    return fur(u, v, 113)
+        w = 1.3 - v / (H * 2.5)
+        if abs(u - x) < w:
+            return noise(PKD if v % 3 == 0 else (PKL if abs(u - x) < .5 else PK), u, v, 111, 3)
+    if face == 'front' and v < 7:
+        return fur(u, v, 112, base=BEL)
+    if v >= H - 2 and (u + v) % 3 == 0: return noise(GRIME, u, v, 113, 4)
+    return fur(u, v, 114)
 
 
 def r_leg_body(face, u, v, W, H):
-    if face in ('top', 'bottom'): return None if face == 'top' else noise(RGD, u, v, 114)
+    if face in ('top', 'bottom'): return None if face == 'top' else noise(RGD, u, v, 115)
     if v < H - 6: return None
-    if face == 'back' and abs(u - (W / 2 - .5)) < 1.2: return noise(PK, u, v, 115, 3)   # tail root
-    return fur(u, v, 116)
+    if face == 'back' and abs(u - (W / 2 - .5)) < 1.4: return noise(PK, u, v, 116, 3)   # tail root
+    return fur(u, v, 117)
 
 
 def rat_layers():
@@ -265,38 +336,47 @@ def rat_layers():
 
 
 def rat_helmet3d(dy=0):
-    """a rat's head worn as a hood: fur cap, big round pink-lined ears, a long snout over the brow with a pink
-    nose, whiskers, two buck teeth and beady red eyes"""
+    """a full rat's head - no face showing: a furry head with beady red eyes, a long tapering snout with a pink
+    nose, buck teeth, long whiskers and big round pink-lined ears"""
     Q = []
-    def furc(f, u, v, fw, fh):
-        r = random.Random(u * 13 + v * 7 + fw * 3).random()
-        return (RGL if r > .75 else (RGD if r < .25 else RG)) + (255,)
-    Q += solid(-4.7, 30.6 + dy, -4.7, 9.4, 2.0, 9.4, furc)                     # cap
-    Q += solid(-4.9, 25.0 + dy, -2.6, 1.2, 6.2, 7.4, furc)                     # sides
-    Q += solid(3.7, 25.0 + dy, -2.6, 1.2, 6.2, 7.4, furc)
-    Q += solid(-4.7, 25.0 + dy, 3.7, 9.4, 6.2, 1.2, furc)                      # back
-    def headc(f, u, v, fw, fh):                                                   # the brow, with red eyes
-        if f == 'front' and v == 1 and (u in (1, fw - 2)):
-            return EYE + (255,)
-        return furc(f, u, v, fw, fh)
-    Q += solid(-3.4, 30.2 + dy, -6.0, 6.8, 2.6, 1.6, headc)
-    Q += solid(-2.0, 30.4 + dy, -8.4, 4.0, 1.8, 2.6, furc)                     # snout
-    Q += solid(-0.8, 31.2 + dy, -9.0, 1.6, 1.0, 0.7, flat(PK))                 # nose
-    Q += solid(-0.9, 29.2 + dy, -8.0, 0.8, 1.2, 0.3, flat(CLAW))               # buck teeth
-    Q += solid(0.1, 29.2 + dy, -8.0, 0.8, 1.2, 0.3, flat(CLAW))
-    for side in (-1, 1):                                                          # whiskers
-        for k, yy in enumerate((31.0, 31.6)):
-            x0 = 2.0 if side > 0 else -2.0 - 2.4
-            Q += solid(x0, yy + dy, -8.6 + k * .3, 2.4, 0.15, 0.15, flat((40, 38, 40)))
-    for side in (-1, 1):                                                          # big round ears
-        x = 2.4 if side > 0 else -5.6
-        Q += solid(x, 32.4 + dy, -2.4, 3.2, 3.2, 0.8,
-                   lambda f, u, v, fw, fh: (PK if f == 'front' and 0 < u < fw - 1 and v > 0 else RG) + (255,))
+    def furc(f, u, v, fw, fh, k=0):
+        c = fur(u, v, 300 + k + fw * 3, top=(f == 'top'))
+        return c
+    def face(f, u, v, fw, fh):
+        if f == 'front':
+            # dark eye sockets with a red eye and a white glint
+            for ex in (2, fw - 3):
+                if abs(u - ex) <= 1 and 3 <= v <= 5:
+                    if u == ex and v == 4: return EYE + (255,)
+                    if u == ex - 1 and v == 3: return (255, 255, 255, 255)
+                    return RGX + (255,)
+            if v >= fh - 4 and abs(u - (fw - 1) / 2) < fw * 0.3: return fur(u, v, 330, base=BEL)  # pale cheeks/chin
+        return furc(f, u, v, fw, fh, 1)
+    Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.6, 9.4, face)                     # the whole head, face covered
+    Q += solid(-2.6, 25.2 + dy, -7.6, 5.2, 3.4, 2.9, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 2))   # snout
+    Q += solid(-1.7, 25.6 + dy, -9.4, 3.4, 2.4, 1.8, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 3))   # snout tip
+    Q += solid(-0.9, 26.9 + dy, -9.9, 1.8, 1.2, 0.6,
+               lambda f, u, v, fw, fh: (PKL if v == 0 else PK) + (255,))        # pink nose
+    Q += solid(-0.9, 24.6 + dy, -9.0, 0.8, 1.2, 0.3, flat(CLAW))               # buck teeth
+    Q += solid(0.1, 24.6 + dy, -9.0, 0.8, 1.2, 0.3, flat(CLAW))
+    for side in (-1, 1):                                                          # long whiskers, three a side
+        for k, yy in enumerate((26.4, 27.0, 27.6)):
+            x0 = 1.6 if side > 0 else -1.6 - 4.0
+            Q += solid(x0, yy + dy, -8.8 + k * .25, 4.0, 0.12, 0.12, flat((230, 226, 220) if k == 1 else (40, 38, 40)))
+    for side in (-1, 1):                                                          # big round ears, pink inside
+        x = 2.0 if side > 0 else -6.2
+        def ear(f, u, v, fw, fh):
+            if f == 'front':
+                d = math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2)
+                if d < fw * 0.32: return (PKD if d < fw * 0.12 else PK) + (255,)
+            return fur(u, v, 340 + fw, base=RG)
+        Q += solid(x, 32.0 + dy, -1.8, 4.2, 4.0, 0.9, ear)
+    for k in range(5):                                                            # a scruffy tuft on top
+        Q += solid(-1.2 + k * 0.5, 33.0 + dy, -2.0 + k * 0.6, 0.5, 0.6 + (k % 2) * 0.4, 0.5, flat(RGD if k % 2 else RGL))
     return Q
 
 
 SETS = {
-    'prisoner': ('Prisoner', prisoner_layers, prisoner_helmet3d, (252, 150, 64)),
     'warden': ('Warden', warden_layers, warden_helmet3d, (120, 150, 220)),
     'sewerrat': ('Sewer Rat', rat_layers, rat_helmet3d, (190, 186, 184)),
 }
