@@ -106,7 +106,14 @@ the "Latest build" release. See README.md for commands and setup.
   `prisoncore blackmarket <p>` from the console. 7 items a day from a weighted pool (same picks all day, even after
   a restart; `reroll` picks again), daily reset 00:00 America/Chicago, price per item in tokens OR money (Vault),
   per-player limit per day. Pool entries: items.yml id, soulbound-scroll, a material, or console commands + display.
-  Planned for later: look-only custom armor sets (no enchants) sold there.
+  Pool groups (`groups: {scrolls: 2}`): at most 2 of the 3 Soulbound Scroll deals on one day. No crate items in
+  the pool (owner's rule). Also Kit Fighter / Kit Legends (`kit <name> {player}`). Black Market sets (look only,
+  no set bonus, PrisonCore 2.17.0 build): **Warden** (riot gear, visor down), **Sewer Rat** (wavy shaded fur, full
+  rat head with 2x2 Minecraft-style eyes, one tail split across both legs' inner edges), **Hazmat** (full sleeves
+  + gloves, panoramic respirator); every piece Protection V, helmet Respiration III + Aqua Affinity, boots Feather
+  Falling IV + Depth Strider III. Weapons (netherite swords): Warden Baton, Rat Claw, Radioactive Sword with
+  Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III (Knockback II on the baton only). Art:
+  `concepts/new-sets/blackmarket.py`, `concepts/weapons/blackmarket_weapons.py`. Prisoner set was dropped.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

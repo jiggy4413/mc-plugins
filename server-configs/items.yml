@@ -1322,6 +1322,156 @@ items:
 
 
 
+  # ---- Black Market ---- #
+  wardenhelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:warden_helmet"
+    equipment: "model"
+    show-attributes: true
+    unbreakable: true
+    name: "&9&lWarden Helmet"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, respiration: 3, aqua-affinity: 1}
+
+  wardenchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:warden_chestplate"
+    equipment: "classicprison:warden"
+    show-attributes: true
+    unbreakable: true
+    name: "&9&lWarden Chestplate"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  wardenleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:warden_leggings"
+    equipment: "classicprison:warden"
+    show-attributes: true
+    unbreakable: true
+    name: "&9&lWarden Leggings"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  wardenboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:warden_boots"
+    equipment: "classicprison:warden"
+    show-attributes: true
+    unbreakable: true
+    name: "&9&lWarden Boots"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, feather-falling: 4, depth-strider: 3}
+
+  sewerrathelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:sewerrat_helmet"
+    equipment: "model"
+    show-attributes: true
+    unbreakable: true
+    name: "&7&lSewer Rat Helmet"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, respiration: 3, aqua-affinity: 1}
+
+  sewerratchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:sewerrat_chestplate"
+    equipment: "classicprison:sewerrat"
+    show-attributes: true
+    unbreakable: true
+    name: "&7&lSewer Rat Chestplate"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  sewerratleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:sewerrat_leggings"
+    equipment: "classicprison:sewerrat"
+    show-attributes: true
+    unbreakable: true
+    name: "&7&lSewer Rat Leggings"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  sewerratboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:sewerrat_boots"
+    equipment: "classicprison:sewerrat"
+    show-attributes: true
+    unbreakable: true
+    name: "&7&lSewer Rat Boots"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, feather-falling: 4, depth-strider: 3}
+
+  hazmathelmet:
+    material: NETHERITE_HELMET
+    item-model: "classicprison:hazmat_helmet"
+    equipment: "model"
+    show-attributes: true
+    unbreakable: true
+    name: "&e&lHazmat Helmet"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, respiration: 3, aqua-affinity: 1}
+
+  hazmatchestplate:
+    material: NETHERITE_CHESTPLATE
+    item-model: "classicprison:hazmat_chestplate"
+    equipment: "classicprison:hazmat"
+    show-attributes: true
+    unbreakable: true
+    name: "&e&lHazmat Chestplate"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  hazmatleggings:
+    material: NETHERITE_LEGGINGS
+    item-model: "classicprison:hazmat_leggings"
+    equipment: "classicprison:hazmat"
+    show-attributes: true
+    unbreakable: true
+    name: "&e&lHazmat Leggings"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5}
+
+  hazmatboots:
+    material: NETHERITE_BOOTS
+    item-model: "classicprison:hazmat_boots"
+    equipment: "classicprison:hazmat"
+    show-attributes: true
+    unbreakable: true
+    name: "&e&lHazmat Boots"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {protection: 5, feather-falling: 4, depth-strider: 3}
+
+  wardenbaton:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:wardenbaton"
+    show-attributes: true
+    unbreakable: true
+    name: "&9&lWarden Baton"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {sharpness: 5, fire-aspect: 2, looting: 3, sweeping-edge: 3, knockback: 2}
+
+  ratclaw:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:ratclaw"
+    show-attributes: true
+    unbreakable: true
+    name: "&7&lRat Claw"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {sharpness: 5, fire-aspect: 2, looting: 3, sweeping-edge: 3}
+
+  radioactivesword:
+    material: NETHERITE_SWORD
+    item-model: "classicprison:radioactivesword"
+    show-attributes: true
+    unbreakable: true
+    name: "&a&lRadioactive Sword"
+    lore: ["", "&8Sold by the Black Market dealer."]
+    enchants: {sharpness: 5, fire-aspect: 2, looting: 3, sweeping-edge: 3}
+
+
+
   # ---- Tidecaller --- #
   tidecallerhelmet:
     material: NETHERITE_HELMET

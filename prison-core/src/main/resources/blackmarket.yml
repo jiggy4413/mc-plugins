@@ -131,13 +131,99 @@ pool:
     limit: 3
     weight: 20
 
-  # The 3 Black Market armor sets go here once they're in items.yml (one entry per piece), e.g.
-  # prisonerhelmet:
-  #   item: prisonerhelmet
-  #   price: 40000
-  #   currency: tokens
-  #   limit: 1
-  #   weight: 6
+  # ---- Black Market armor (Protection V, look only) ----
+  wardenhelmet:
+    item: wardenhelmet
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+  wardenchestplate:
+    item: wardenchestplate
+    price: 60000
+    currency: tokens
+    limit: 1
+    weight: 6
+  wardenleggings:
+    item: wardenleggings
+    price: 50000
+    currency: tokens
+    limit: 1
+    weight: 6
+  wardenboots:
+    item: wardenboots
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+  sewerrathelmet:
+    item: sewerrathelmet
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+  sewerratchestplate:
+    item: sewerratchestplate
+    price: 60000
+    currency: tokens
+    limit: 1
+    weight: 6
+  sewerratleggings:
+    item: sewerratleggings
+    price: 50000
+    currency: tokens
+    limit: 1
+    weight: 6
+  sewerratboots:
+    item: sewerratboots
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+  hazmathelmet:
+    item: hazmathelmet
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+  hazmatchestplate:
+    item: hazmatchestplate
+    price: 60000
+    currency: tokens
+    limit: 1
+    weight: 6
+  hazmatleggings:
+    item: hazmatleggings
+    price: 50000
+    currency: tokens
+    limit: 1
+    weight: 6
+  hazmatboots:
+    item: hazmatboots
+    price: 40000
+    currency: tokens
+    limit: 1
+    weight: 6
+
+  # ---- Black Market weapons (Sharpness V) ----
+  wardenbaton:
+    item: wardenbaton
+    price: 75000
+    currency: tokens
+    limit: 1
+    weight: 5
+  ratclaw:
+    item: ratclaw
+    price: 75000
+    currency: tokens
+    limit: 1
+    weight: 5
+  radioactivesword:
+    item: radioactivesword
+    price: 75000
+    currency: tokens
+    limit: 1
+    weight: 5
 
   # A crate key example (check your SpecializedCrates key command first, then remove the #):
   # winterkey:

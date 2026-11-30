@@ -58,9 +58,14 @@ import hercules as MH  # noqa: E402    Hercules tools + back blings
 _spec = importlib.util.spec_from_file_location('hercules_armor', os.path.join(CONCEPTS, 'new-sets', 'hercules.py'))
 HA = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(HA)   # Hercules armor (layers + 3D helmet)
 os.chdir(cwd)
+_spec = importlib.util.spec_from_file_location('blackmarket_armor', os.path.join(CONCEPTS, 'new-sets', 'blackmarket.py'))
+BM = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(BM)   # Black Market sets: Warden, Sewer Rat, Hazmat
+os.chdir(cwd)
+import blackmarket_weapons as BW  # noqa: E402   Warden Baton, Rat Claw, Radioactive Sword
 
 SETS = ['winter', 'goldwinter', 'aurora', 'goldaurora', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid',
-        'agamemnon', 'goldagamemnon', 'hercules', 'goldhercules', 'tidecaller']
+        'agamemnon', 'goldagamemnon', 'hercules', 'goldhercules', 'tidecaller',
+        'warden', 'sewerrat', 'hazmat']
 # gold versions of the Valentines sets: (source set, vines stay darker than the plate)
 VGOLD = {'goldthornheart': ('thornheart', True), 'goldcupid': ('cupid', False), 'goldaurora': ('aurora', False)}
 # extra gold options per set: Gold Aurora is light gold and keeps its aurora glow colours
@@ -184,6 +189,10 @@ LAYERS['aurora'] = AA.aurora_layers()
 LAYERS['goldagamemnon'] = (MA.gold(LAYERS['agamemnon'][0], None), MA.gold(LAYERS['agamemnon'][1], None))
 LAYERS['hercules'] = HA.hercules_layers()
 LAYERS['goldhercules'] = tuple(goldify.gold_image(l, keep_gems=False) for l in LAYERS['hercules'])
+# Black Market sets (look only, vanilla enchants)
+LAYERS['warden'] = BM.warden_layers()
+LAYERS['sewerrat'] = BM.rat_layers()
+LAYERS['hazmat'] = BM.hazmat_layers()
 for g, (src, vd) in VGOLD.items():
     LAYERS[g] = (vgold_image(g, LAYERS[src][0]), vgold_image(g, LAYERS[src][1]))
 for s, (l1, l2) in LAYERS.items():
@@ -206,12 +215,12 @@ def capture(fn, *args):
     boxes = []
     def rec(x0, y0, z0, w, h, d, f):
         boxes.append((x0, y0, z0, w, h, d, f)); return []
-    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid)
-    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = AA.solid = HA.solid = rec
+    saved = (R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid, BM.solid)
+    R.solid = G['solid'] = G['parts_mod']['solid'] = CU.solid = AA.solid = HA.solid = BM.solid = rec
     try:
         fn(*args)
     finally:
-        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid = saved
+        R.solid, G['solid'], G['parts_mod']['solid'], CU.solid, AA.solid, HA.solid, BM.solid = saved
     return boxes
 
 HELMETS = {
@@ -227,6 +236,9 @@ HELMETS = {
     'goldagamemnon': (R.H, lambda: R.helmet3d(0, 0, 0)),             # recoloured below (RECOLOR)
     'hercules': (None, lambda: HA.hercules_helmet3d(0)),              # the lion's head hood, face visible
     'goldhercules': (None, lambda: HA.hercules_helmet3d(0)),
+    'warden': (None, lambda: BM.warden_helmet3d(0)),               # riot helmet, visor down over the face
+    'sewerrat': (None, lambda: BM.rat_helmet3d(0)),                # full rat's head
+    'hazmat': (None, lambda: BM.hazmat_helmet3d(0)),               # hood + panoramic respirator
     'tidecaller': (LAYERS['tidecaller'][0], lambda: G['tidecaller_helmet3d'](0)),
 }
 def _box_colors(builder):
@@ -526,6 +538,29 @@ def aurora_icons():
         return navy(x, y)
     return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
 
+def layer_icons(l1, l2):
+    """inventory icons sampled straight from a set's worn textures (front of the chest, legs and boots)"""
+    def sample(img, x0, y0, w, h, fallback):
+        def f(x, y, xs, ys):
+            X = x0 + min(w - 1, int(xs * w)); Y = y0 + min(h - 1, int(ys * h))
+            c = img.getpixel((X, Y))
+            return c[:3] if c[3] else fallback
+        return f
+    body = sample(l1, 40, 40, 16, 24, l1.getpixel((44, 44))[:3])
+    arm = sample(l1, 88, 40, 8, 20, l1.getpixel((90, 42))[:3])
+    leg = sample(l2, 8, 40, 8, 24, l2.getpixel((10, 44))[:3])
+    boot = sample(l1, 8, 40, 8, 24, l1.getpixel((10, 62))[:3])
+    def chest(x, y):
+        if x < 7 or x > 24:                                       # shoulders / arms
+            return arm((x % 6) / 6 * 0 + 0, y, ((x if x < 7 else 31 - x) - 1) / 6, y / 30)
+        return body(x, y, (x - 7) / 18, y / 30)
+    def legs(x, y):
+        return leg(x, y, ((x - 4) % 12) / 8 if x < 16 else ((x - 20) % 12) / 8, y / 30)
+    def boots(x, y):
+        return boot(x, y, ((x - 2) % 14) / 10, 0.55 + (y - 12) / 20 * 0.45)
+    return {'chestplate': icon(CHEST, chest), 'leggings': icon(LEGS, legs), 'boots': icon(BOOTS, boots)}
+
+
 def hercules_icons():
     fur = lambda x, y: HA.fur(x, y, 5)[:3]
     bronze = lambda x, y: HA.bronze(x, y, 7)[:3]
@@ -571,6 +606,8 @@ ICONS['aurora'] = aurora_icons()
 ICONS['goldagamemnon'] = {k: MA.gold(v, OUTLINE[:3]) for k, v in ICONS['agamemnon'].items()}
 ICONS['hercules'] = hercules_icons()
 ICONS['goldhercules'] = {k: goldify.gold_image(v, OUTLINE[:3], keep_gems=False) for k, v in ICONS['hercules'].items()}
+for _s in ('warden', 'sewerrat', 'hazmat'):
+    ICONS[_s] = layer_icons(*LAYERS[_s])
 for g, (src, vd) in VGOLD.items():
     ICONS[g] = {k: vgold_image(g, v, OUTLINE[:3]) for k, v in ICONS[src].items()}
 for s in SETS:
@@ -828,6 +865,10 @@ def myth_tool(name, img, kind):
     write_json({'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{NS}:item/myth/{name}'}, 'display': HANDHELD},
                'assets', NS, 'models', 'item', 'myth', name + '.json')
     write_json({'model': m(f'{NS}:item/myth/{name}')}, 'assets', NS, 'items', name + '.json')
+
+# Black Market weapons (netherite swords, look only)
+for _bid, _name, _fn in BW.ALL:
+    myth_tool(_bid, _fn().image(), 'sword')
 
 for prefix, mod in (('agamemnon', MA), ('hercules', MH)):
     for t in ('sword', 'axe', 'spear', 'scythe', 'pickaxe'):
