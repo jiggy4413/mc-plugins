@@ -250,81 +250,109 @@ def warden_helmet3d(dy=0):
     return Q
 
 
+# =================================================================== shared shading helpers
+def ramp_px(ramp, i, u, v, seed, amt=2):
+    return noise(ramp[max(0, min(len(ramp) - 1, i))], u, v, seed, amt)
+
+
+def cell_rand(cu, cv, seed):
+    return random.Random(cu * 92821 + cv * 68917 + seed * 7).random()
+
+
 # =================================================================== Sewer Rat
-RG = (126, 122, 122); RGL = (176, 172, 168); RGD = (78, 74, 76); RGX = (54, 50, 52)
-BEL = (206, 198, 190); BELD = (168, 160, 152)
-PK = (232, 150, 160); PKL = (250, 190, 196); PKD = (184, 100, 116)
-CLAW = (238, 230, 212); EYE = (210, 24, 34); GRIME = (76, 80, 52)
+# fur ramp (dark -> light), belly ramp, pink ramp for paws / tail / ears
+FUR = [(52, 48, 54), (78, 74, 80), (106, 102, 106), (134, 130, 132), (162, 158, 156), (190, 186, 180)]
+BELLY = [(138, 128, 122), (166, 156, 148), (192, 184, 174), (214, 206, 196), (232, 226, 216)]
+PINK = [(138, 70, 86), (180, 100, 116), (216, 138, 150), (238, 172, 180), (250, 204, 208)]
+CLAW = (238, 230, 212); EYE = (210, 24, 34); GRIME = (70, 74, 48)
+RG = FUR[3]; RGL = FUR[4]; RGD = FUR[1]; BEL = BELLY[3]; PK = PINK[2]; PKD = PINK[1]; PKL = PINK[3]
 
 
-def fur(u, v, seed, base=None, top=False):
-    """simple modern-skin fur: a flat base colour with soft shading, the odd lighter and darker pixel, and
-    very little noise (like a textured Minecraft skin, not photo fur)"""
-    base = base or RG
-    r = random.Random(u * 7919 + v * 104729 + seed).random()
-    if r < 0.08:
-        c = tuple(min(255, x + 22) for x in base)           # a few lighter hairs
-    elif r < 0.15:
-        c = tuple(max(0, x - 22) for x in base)             # a few darker ones
-    else:
-        c = base
-    if top:
-        c = tuple(min(255, x + 10) for x in c)
-    return noise(c, u, v, seed, 2)
+def fur_px(u, v, W, H, ramp, mid, seed, edges=True):
+    """Hand-style fur: every column is a run of locks of different lengths that lie downwards. A lock starts
+    with a lighter tip and ends in a darker root, and the locks in neighbouring columns don't line up, so it
+    reads as soft fur instead of a grid. Lighter at the top of each face, darker at the bottom, edges a shade
+    darker so the pieces read as solid shapes."""
+    i = mid
+    if v < H * 0.15:
+        i += 1
+    elif v > H * 0.85:
+        i -= 1
+    rc = random.Random(u * 7349 + seed * 31)
+    pos, k, length = 0, 0, 3
+    while True:                                                  # walk down this column's locks
+        length = 3 + rc.randint(0, 3)
+        if pos + length > v:
+            k = v - pos
+            break
+        pos += length
+    lock = random.Random(u * 131 + pos * 17 + seed).random()
+    if k == 0 and lock > 0.3:
+        i += 1                                                   # lighter tip
+    elif k == length - 1 and lock < 0.6:
+        i -= 1                                                   # darker root
+    if edges and (u == 0 or u == W - 1):
+        i -= 1
+    return ramp_px(ramp, i, u, v, seed, 1)
 
 
 def r_body(face, u, v, W, H):
-    if face == 'top': return fur(u, v, 80, top=True)
-    if face == 'bottom': return noise(RGD, u, v, 81)
+    if face == 'top': return fur_px(u, v, W, H, FUR, 4, 80, False)
+    if face == 'bottom': return ramp_px(FUR, 1, u, v, 81)
     if face == 'front':
-        cx = W / 2 - .5
-        e = ((u - cx) / (W * 0.33)) ** 2 + ((v - H * 0.58) / (H * 0.48)) ** 2
-        if e <= 1:                                               # pale, fluffy belly
-            return fur(u, v, 82, base=BELD if e > 0.7 else BEL)
-    if v >= H - 2 and (u * 7 + v) % 5 == 0: return noise(GRIME, u, v, 83, 4)    # sewer grime at the hem
-    if face == 'back' and abs(u - (W / 2 - .5)) < 1 and v > 1: return fur(u, v, 84, base=RGD)   # darker spine
-    return fur(u, v, 85)
+        cx = (W - 1) / 2
+        e = ((u - cx) / (W * 0.36)) ** 2 + ((v - H * 0.6) / (H * 0.5)) ** 2
+        jag = 0.12 if cell_rand((u + (v // 4 % 2) * 2) // 4, v // 4, 82) > 0.5 else 0
+        if e <= 0.88 + jag:                                      # pale belly with a furry (ragged) edge
+            return fur_px(u, v, W, H, BELLY, 3 if e < 0.6 else 2, 83, False)
+    if face == 'back' and abs(u - (W - 1) / 2) < 1 and v > 1:
+        return fur_px(u, v, W, H, FUR, 2, 84, False)            # darker stripe down the spine
+    return fur_px(u, v, W, H, FUR, 3, 85)
 
 
 def r_arm(face, u, v, W, H):
-    if face == 'top': return fur(u, v, 90, top=True)
+    if face == 'top': return fur_px(u, v, W, H, FUR, 4, 90, False)
     if face == 'bottom': return None
-    if v >= 10 or (v == 9 and u % 2 == 1): return None          # ragged fur edge at the shoulder
-    return fur(u, v, 91)
+    if v >= 10 or (v == 9 and (u + 1) % 3 == 0): return None    # ragged fur edge at the shoulder
+    return fur_px(u, v, W, H, FUR, 3, 91)
 
 
 def r_boot(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(PKD, u, v, 100)
+    if face == 'bottom': return ramp_px(PINK, 0, u, v, 100)
     if v < H - 11: return None
-    if v >= H - 5:                                               # pink paws: four toes and ivory claws
+    if v >= H - 5:                                               # pink paw: four shaded toes with claws
+        k = v - (H - 5)                                          # 0..4 down the paw
         if face == 'front':
-            if v >= H - 2 and u % 2 == 0: return CLAW + (255,)
-            if u % 2 == 1 and v >= H - 3: return PKD + (255,)   # gaps between the toes
-        return noise(PKL if v == H - 5 else PK, u, v, 101, 4)
-    if v == H - 6 and u % 2 == 0: return None                    # ragged fur over the paw
-    return fur(u, v, 102)
+            if u % 2 == 1 and k >= 2: return ramp_px(PINK, 0, u, v, 101)        # gaps between the toes
+            if k == 4: return CLAW + (255,)                                       # claws
+            return ramp_px(PINK, 3 if k <= 1 else 2, u, v, 102)
+        return ramp_px(PINK, 2 if k < 3 else 1, u, v, 103)
+    if v == H - 6 and u % 3 == 1: return ramp_px(PINK, 3, u, v, 104)          # fur parting over the paw
+    return fur_px(u, v, W, H, FUR, 3, 105)
 
 
 def r_legs(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(RGD, u, v, 110)
-    if face == 'back':                                           # the tail: winding down, ringed like a real rat's
-        x = W / 2 - .5 + 2.2 * math.sin(v / 3.2)
-        w = 1.3 - v / (H * 2.5)
-        if abs(u - x) < w:
-            return noise(PKD if v % 3 == 0 else (PKL if abs(u - x) < .5 else PK), u, v, 111, 3)
-    if face == 'front' and v < 7:
-        return fur(u, v, 112, base=BEL)
-    if v >= H - 2 and (u + v) % 3 == 0: return noise(GRIME, u, v, 113, 4)
-    return fur(u, v, 114)
+    if face == 'bottom': return ramp_px(FUR, 1, u, v, 110)
+    if face == 'back' and u <= 1 and v >= 1:
+        # the tail: both legs share this texture (mirrored), so each leg draws HALF the tail on its inner edge
+        # and the two halves meet in the middle as ONE tail, ringed like a real rat's
+        if v % 3 == 0: return ramp_px(PINK, 1, u, v, 111)
+        return ramp_px(PINK, 3 if u == 0 else 2, u, v, 112)
+    if face == 'front' and v < 6:
+        return fur_px(u, v, W, H, BELLY, 2, 113, False)
+    if v >= H - 3 and cell_rand(u // 3, v, 114) < 0.4:
+        return noise(GRIME, u, v, 115, 4)                       # sewer grime round the ankles
+    return fur_px(u, v, W, H, FUR, 3, 116)
 
 
 def r_leg_body(face, u, v, W, H):
-    if face in ('top', 'bottom'): return None if face == 'top' else noise(RGD, u, v, 115)
+    if face in ('top', 'bottom'): return None if face == 'top' else ramp_px(FUR, 1, u, v, 117)
     if v < H - 6: return None
-    if face == 'back' and abs(u - (W / 2 - .5)) < 1.4: return noise(PK, u, v, 116, 3)   # tail root
-    return fur(u, v, 117)
+    if face == 'back' and abs(u - (W - 1) / 2) < 1.6:          # tail root
+        return ramp_px(PINK, 2 if abs(u - (W - 1) / 2) < 0.6 else 1, u, v, 118)
+    return fur_px(u, v, W, H, FUR, 3, 119)
 
 
 def rat_layers():
@@ -332,117 +360,161 @@ def rat_layers():
 
 
 def rat_helmet3d(dy=0):
-    """a full rat's head - no face showing: a furry head with beady red eyes, a long tapering snout with a pink
-    nose, buck teeth, long whiskers and big round pink-lined ears"""
+    """a full rat's head - no face showing: shaded fur, Minecraft-style 2x2 eyes (white + red), a long tapering
+    snout with a pink nose, buck teeth, long whiskers and big round pink-lined ears"""
     Q = []
-    def furc(f, u, v, fw, fh, k=0):
-        c = fur(u, v, 300 + k + fw * 3, top=(f == 'top'))
-        return c
+    def furc(f, u, v, fw, fh, mid=3, seed=300):
+        if f == 'top':
+            return fur_px(u, v, fw, fh, FUR, mid + 1, seed, False)
+        if f == 'bottom':
+            return ramp_px(FUR, 1, u, v, seed)
+        return fur_px(u, v, fw, fh, FUR, mid, seed)
     def face(f, u, v, fw, fh):
         if f == 'front':
-            # Minecraft-style eyes: each one 2x2 pixels (4x4 texels), white on the outside, red on the inside
-            if 6 <= v <= 9:
+            if 6 <= v <= 9:                                      # eyes: 2x2 pixels each, white outside, red inside
                 if 2 <= u <= 3 or fw - 4 <= u <= fw - 3: return (240, 240, 240, 255)
                 if 4 <= u <= 5 or fw - 6 <= u <= fw - 5: return EYE + (255,)
-            if v >= fh - 4 and abs(u - (fw - 1) / 2) < fw * 0.3: return fur(u, v, 330, base=BEL)  # pale cheeks/chin
-        return furc(f, u, v, fw, fh, 1)
+            if v == 5 and (2 <= u <= 5 or fw - 6 <= u <= fw - 3): return ramp_px(FUR, 1, u, v, 320)   # brow shadow
+            if v >= fh - 6 and abs(u - (fw - 1) / 2) < fw * 0.32:
+                return fur_px(u, v, fw, fh, BELLY, 2, 330, False)    # pale cheeks and chin
+        return furc(f, u, v, fw, fh, 3, 301)
     Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.6, 9.4, face)                     # the whole head, face covered
-    Q += solid(-2.6, 25.2 + dy, -7.6, 5.2, 3.4, 2.9, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 2))   # snout
-    Q += solid(-1.7, 25.6 + dy, -9.4, 3.4, 2.4, 1.8, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 3))   # snout tip
+    Q += solid(-2.6, 25.2 + dy, -7.6, 5.2, 3.4, 2.9, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 3, 302))   # snout
+    Q += solid(-1.7, 25.6 + dy, -9.4, 3.4, 2.4, 1.8, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 4, 303))   # snout tip
     Q += solid(-0.9, 26.9 + dy, -9.9, 1.8, 1.2, 0.6,
-               lambda f, u, v, fw, fh: (PKL if v == 0 else PK) + (255,))        # pink nose
+               lambda f, u, v, fw, fh: ramp_px(PINK, 4 if v == 0 else (2 if v == fh - 1 else 3), u, v, 304))  # nose
     Q += solid(-0.9, 24.6 + dy, -9.0, 0.8, 1.2, 0.3, flat(CLAW))               # buck teeth
     Q += solid(0.1, 24.6 + dy, -9.0, 0.8, 1.2, 0.3, flat(CLAW))
     for side in (-1, 1):                                                          # long whiskers, three a side
         for k, yy in enumerate((26.4, 27.0, 27.6)):
             x0 = 1.6 if side > 0 else -1.6 - 4.0
-            Q += solid(x0, yy + dy, -8.8 + k * .25, 4.0, 0.12, 0.12, flat((230, 226, 220) if k == 1 else (40, 38, 40)))
+            Q += solid(x0, yy + dy, -8.8 + k * .25, 4.0, 0.12, 0.12, flat((226, 222, 216) if k == 1 else (46, 44, 46)))
     for side in (-1, 1):                                                          # big round ears, pink inside
         x = 2.0 if side > 0 else -6.2
         def ear(f, u, v, fw, fh):
             if f == 'front':
-                d = math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2)
-                if d < fw * 0.32: return (PKD if d < fw * 0.12 else PK) + (255,)
-            return fur(u, v, 340 + fw, base=RG)
+                d = math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2 - 0.5)
+                if d < fw * 0.34:
+                    return ramp_px(PINK, 1 if d < fw * 0.14 else (3 if v < fh / 2 else 2), u, v, 340)
+            return fur_px(u, v, fw, fh, FUR, 3, 341)
         Q += solid(x, 32.0 + dy, -1.8, 4.2, 4.0, 0.9, ear)
     for k in range(5):                                                            # a scruffy tuft on top
-        Q += solid(-1.2 + k * 0.5, 33.0 + dy, -2.0 + k * 0.6, 0.5, 0.6 + (k % 2) * 0.4, 0.5, flat(RGD if k % 2 else RGL))
+        Q += solid(-1.2 + k * 0.5, 33.0 + dy, -2.0 + k * 0.6, 0.5, 0.6 + (k % 2) * 0.4, 0.5,
+                   flat(FUR[2] if k % 2 else FUR[4]))
     return Q
 
 
 # =================================================================== Hazmat Scavenger
-YL = (230, 190, 40); YLL = (252, 222, 96); YLD = (176, 136, 20)
-TAPE = (196, 200, 206); TAPED = (130, 134, 142)
-RUB = (34, 34, 36); RUBL = (70, 70, 74)
-STAIN = (120, 112, 56); GLASS = (40, 96, 104); GLASSL = (150, 220, 220)
+YEL = [(140, 98, 12), (180, 136, 18), (214, 172, 30), (236, 198, 60), (250, 224, 118)]
+TAPE = [(96, 100, 108), (146, 150, 158), (196, 200, 206), (232, 236, 240)]
+RUB = [(18, 18, 20), (32, 32, 36), (50, 50, 56), (76, 76, 84)]
+GRM = [(70, 66, 30), (98, 92, 44), (126, 116, 56)]
+GLASS = [(16, 46, 54), (28, 76, 86), (52, 118, 128), (150, 214, 216)]
 
 
-def suit(u, v, seed):
-    """yellow rubberised suit: flat yellow, soft folds, the odd grime stain"""
-    r = random.Random(u * 7919 + v * 104729 + seed).random()
-    c = YLL if r < 0.06 else (YLD if r < 0.16 else YL)
-    if random.Random((u // 3) * 31 + (v // 3) * 17 + seed).random() < 0.07:
-        c = STAIN                                                # sewer grime splotches
+def suit_px(u, v, W, H, seed, mid=2):
+    """rubberised suit: flat yellow with soft vertical folds (a highlight next to a shadow), darker at the
+    bottom, and soft grime that builds up towards the feet (blotches, not speckles)"""
+    i = mid
+    fold = random.Random(seed).randint(1, max(1, W - 3))
+    if u == fold:
+        i += 1
+    elif u == fold + 1:
+        i -= 1
+    if v > H * 0.85:
+        i -= 1
+    if u == 0 or u == W - 1:
+        i -= 1
+    c = YEL[max(0, min(4, i))]
+    g = cell_rand(u // 3, v // 3, seed + 5)
+    depth = v / max(1, H - 1)
+    if depth > 0.7 and g < (depth - 0.7) * 1.2:                # a little grime, only near the bottom
+        c = GRM[2]
     return noise(c, u, v, seed, 2)
 
 
-def tape(u, v, seed, edge_top, edge_bot):
-    if v == edge_top or v == edge_bot:
-        return noise(TAPED, u, v, seed, 2)
-    return noise(TAPE if u % 4 else TAPED, u, v, seed, 2)    # reflective strip
+def tape_px(u, v, v0, v1, seed):
+    """reflective tape: a bright band with a dark edge and a diagonal sheen"""
+    if v == v0:
+        return noise(TAPE[3], u, v, seed, 1)
+    if v == v1:
+        return noise(TAPE[0], u, v, seed, 1)
+    return noise(TAPE[3] if (u + v) % 6 == 0 else TAPE[2], u, v, seed, 1)
+
+
+def seam(u, v, pos, seed):
+    """a stitched seam: dark line with light stitches every other pixel"""
+    return noise(YEL[3] if v % 2 == 0 else YEL[0], u, v, seed, 1)
 
 
 def h_body(face, u, v, W, H):
-    if face == 'top': return suit(u, v, 120)
-    if face == 'bottom': return noise(YLD, u, v, 121)
-    if 8 <= v <= 9: return tape(u, v, 122, 8, 9)               # reflective band round the chest
-    if H - 3 <= v: return noise(RUB if v < H - 1 else RUBL, u, v, 123, 2)   # rubber belt
+    if face == 'top': return suit_px(u, v, W, H, 120, 3)
+    if face == 'bottom': return noise(YEL[0], u, v, 121)
+    if v in (8, 9): return tape_px(u, v, 8, 9, 122)            # reflective chest band
+    if v == 10: return noise(YEL[1], u, v, 123, 1)              # shadow under the tape
+    if H - 3 <= v:                                               # rubber belt with a buckle
+        if face == 'front' and abs(u - (W - 1) / 2) <= 1: return noise(TAPE[2] if v == H - 3 else TAPE[1], u, v, 124, 1)
+        return noise(RUB[2] if v == H - 3 else RUB[1], u, v, 125, 1)
     if face == 'front':
-        if abs(u - (W / 2 - .5)) < 1 and 2 <= v < H - 3:         # zip flap down the middle
-            return noise(YLD if u < W / 2 else YLL, u, v, 124, 2)
-        if 10 <= u <= 13 and 3 <= v <= 5: return (240, 240, 236, 255)      # ID patch
-        if u in (2, 3) and 11 <= v <= 14: return noise(RUB, u, v, 125, 2)  # chest pouch
+        cx = (W - 1) / 2
+        if abs(u - cx) < 0.6 and 2 <= v < H - 3: return noise(YEL[1], u, v, 126, 1)      # zip
+        if abs(u - cx) < 1.6 and 2 <= v < H - 3: return seam(u, v, 0, 127)            # zip flap stitching
+        if 10 <= u <= 13 and 3 <= v <= 6:                                               # ID card in a clear sleeve
+            if v == 3 or u in (10, 13): return noise(TAPE[1], u, v, 128, 1)
+            return (236, 236, 230, 255) if v != 5 else (60, 90, 160, 255)
+        if 1 <= u <= 4 and 12 <= v <= 16:                                               # chest pouch
+            if v == 12: return noise(RUB[3], u, v, 129, 1)
+            return noise(RUB[1] if u in (1, 4) else RUB[2], u, v, 130, 1)
+        if v <= 1: return noise(YEL[1], u, v, 131, 1)                                   # collar
     if face == 'back':
-        # a small black biohazard-style mark on the back: a ring with three blobs
-        cx, cy = W / 2 - .5, 14
-        d = math.hypot(u - cx, v - cy)
-        if 1.5 < d < 2.6 or any(math.hypot(u - (cx + 3 * math.cos(a)), v - (cy + 3 * math.sin(a))) < 1.3
+        cx = (W - 1) / 2
+        if 1 <= u <= W - 2 and 2 <= v <= 6:                                             # air tank strap plate
+            if v in (2, 6) or u in (1, W - 2): return noise(RUB[1], u, v, 132, 1)
+            return noise(RUB[3] if (u + v) % 5 == 0 else RUB[2], u, v, 133, 1)
+        d = math.hypot(u - cx, v - 15)
+        if 1.4 < d < 2.4 or any(math.hypot(u - (cx + 3.2 * math.cos(a)), v - (15 + 3.2 * math.sin(a))) < 1.2
                                  for a in (-math.pi / 2, math.pi / 6, 5 * math.pi / 6)):
-            return RUB + (255,)
-        if 1 <= u <= W - 2 and 2 <= v <= 6: return noise(TAPED if v in (2, 6) else (60, 62, 66), u, v, 126, 2)   # air tank strap plate
-    return suit(u, v, 127)
+            return noise(RUB[0], u, v, 134, 1)                                         # biohazard mark
+    return suit_px(u, v, W, H, 135)
 
 
 def h_arm(face, u, v, W, H):
-    if face == 'top': return suit(u, v, 130)
+    if face == 'top': return suit_px(u, v, W, W, 140, 3)
     if face == 'bottom': return None
     if v >= 10: return None
-    if v in (7, 8): return tape(u, v, 131, 7, 8)
-    return suit(u, v, 132)
+    if v in (6, 7): return tape_px(u, v, 6, 7, 141)
+    if v == 8: return noise(YEL[1], u, v, 142, 1)
+    return suit_px(u, v, W, 10, 143)
 
 
 def h_boot(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(RUB, u, v, 140)
+    if face == 'bottom': return noise(RUB[0] if (u + v) % 2 else RUB[1], u, v, 150, 1)   # tread
     if v < H - 11: return None
-    if v >= H - 2: return noise(RUBL if v == H - 2 else RUB, u, v, 141, 2)
-    if v >= H - 7: return noise(RUB, u, v, 142, 2)              # black rubber boots
-    if v in (H - 9, H - 8): return tape(u, v, 143, H - 9, H - 8)
-    return suit(u, v, 144)
+    if v >= H - 2: return noise(RUB[0] if v == H - 1 else RUB[2], u, v, 151, 1)          # sole
+    if v >= H - 7:                                                                        # rubber boot
+        i = 2 if v == H - 7 else (1 if u in (0, W - 1) else 1 + (1 if u == 2 else 0))
+        return noise(RUB[i], u, v, 152, 1)
+    if v in (H - 9, H - 8): return tape_px(u, v, H - 9, H - 8, 153)
+    return suit_px(u, v, W, H, 154)
 
 
 def h_legs(face, u, v, W, H):
     if face == 'top': return None
-    if face == 'bottom': return noise(YLD, u, v, 150)
-    if v in (10, 11): return tape(u, v, 151, 10, 11)           # reflective band round the knees
-    if face == 'front' and 3 <= v <= 6 and u >= 1: return noise(YLD if v == 3 else YL, u, v, 152, 2)  # thigh pocket
-    return suit(u, v, 153)
+    if face == 'bottom': return noise(YEL[0], u, v, 160)
+    if v in (10, 11): return tape_px(u, v, 10, 11, 161)                                  # knee band
+    if v == 12: return noise(YEL[1], u, v, 162, 1)
+    if face == 'front' and 3 <= v <= 7 and 1 <= u <= W - 2:                             # thigh pocket
+        if v == 3: return noise(YEL[1], u, v, 163, 1)
+        if u in (1, W - 2): return seam(u, v, 0, 164)
+        return suit_px(u, v, W, H, 165, 3)
+    return suit_px(u, v, W, H, 166)
 
 
 def h_leg_body(face, u, v, W, H):
-    if face in ('top', 'bottom'): return None if face == 'top' else noise(YLD, u, v, 154)
+    if face in ('top', 'bottom'): return None if face == 'top' else noise(YEL[0], u, v, 167)
     if v < H - 6: return None
-    return suit(u, v, 155)
+    return suit_px(u, v, W, 6, 168)
 
 
 def hazmat_layers():
@@ -450,30 +522,37 @@ def hazmat_layers():
 
 
 def hazmat_helmet3d(dy=0):
-    """a yellow hazmat hood over the whole head, a black gas mask over the face with two round glass lenses and
-    a filter canister on the front"""
+    """a yellow hazmat hood over the whole head, and a modern full-face respirator: one wide panoramic visor,
+    a twin pair of filter cartridges on the cheeks and a speaking diaphragm in the middle"""
     Q = []
-    hood = lambda f, u, v, fw, fh: suit(u, v, 160 + fw)
+    hood = lambda f, u, v, fw, fh: suit_px(u, v, fw, fh, 170 + fw, 3 if f == 'top' else 2)
     Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.8, 9.4, lambda f, u, v, fw, fh: None if f == 'front' else hood(f, u, v, fw, fh))
     def mask(f, u, v, fw, fh):
         if f != 'front':
-            return RUB + (255,)
-        for ex in (fw * 0.27, fw * 0.73):                        # round lenses with a glint
-            d = math.hypot(u + .5 - ex, v + .5 - fh * 0.38)
-            if d < fw * 0.17:
-                return (GLASSL if (d < fw * 0.07 and u + .5 < ex) else GLASS) + (255,)
-            if d < fw * 0.22:
-                return RUBL + (255,)                             # lens rim
-        return (RUBL if v == 0 else RUB) + (255,)
-    Q += solid(-4.9, 24.6 + dy, -5.0, 9.8, 7.4, 0.6, mask)                      # mask over the face
-    Q += solid(-4.9, 31.8 + dy, -4.9, 9.8, 1.4, 0.4, lambda f, u, v, fw, fh: suit(u, v, 170))   # hood edge above
-    def can(f, u, v, fw, fh):
+            return noise(RUB[1], u, v, 180, 1)
+        top, bot = int(fh * 0.12), int(fh * 0.55)                # the panoramic visor band
+        if top <= v <= bot and 1 <= u <= fw - 2:
+            if v == top or v == bot or u in (1, fw - 2):
+                return noise(RUB[3], u, v, 181, 1)               # visor frame
+            t = (v - top) / max(1, bot - top)
+            g = GLASS[2] if t < 0.35 else (GLASS[1] if t < 0.75 else GLASS[0])
+            if abs((u - v * 1.2) - fw * 0.25) < 1.0 or abs((u - v * 1.2) - fw * 0.42) < 0.5:
+                g = GLASS[3]                                     # reflections
+            return g + (255,)
+        return noise(RUB[2] if v == bot + 1 else RUB[1], u, v, 182, 1)
+    Q += solid(-4.9, 24.6 + dy, -5.0, 9.8, 7.6, 0.6, mask)                      # the mask over the face
+    def cartridge(f, u, v, fw, fh):
         if f == 'front':
-            return (RUBL if math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2) < fw * 0.25 else (52, 52, 56)) + (255,)
-        return ((52, 52, 56) if v % 2 else RUB) + (255,)       # ridged canister
-    Q += solid(-1.6, 24.6 + dy, -7.4, 3.2, 3.0, 2.4, can)                       # filter canister
-    for sx in (-4.95, 4.55):                                                      # straps
-        Q += solid(sx, 27.4 + dy, -4.9, 0.4, 0.8, 9.6, flat(RUB))
+            d = math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2)
+            if d < fw * 0.28 and (u + v) % 2 == 0: return noise(RUB[0], u, v, 183, 1)   # grille
+            return noise(RUB[3] if d > fw * 0.42 else RUB[2], u, v, 184, 1)
+        return noise(RUB[2] if v % 2 else RUB[1], u, v, 185, 1)  # ridged sides
+    for x in (-4.3, 1.5):                                                         # twin filter cartridges
+        Q += solid(x, 24.8 + dy, -6.9, 2.8, 2.8, 1.9, cartridge)
+    Q += solid(-1.0, 25.4 + dy, -5.8, 2.0, 1.6, 0.8,
+               lambda f, u, v, fw, fh: noise(TAPE[1] if f == 'front' and v == 0 else RUB[2], u, v, 186, 1))   # diaphragm
+    for sx in (-4.95, 4.55):                                                      # head straps
+        Q += solid(sx, 28.2 + dy, -4.9, 0.4, 0.8, 9.6, flat(RUB[1]))
     return Q
 
 
