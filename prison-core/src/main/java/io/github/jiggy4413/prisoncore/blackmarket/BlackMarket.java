@@ -191,7 +191,19 @@ public final class BlackMarket implements Listener {
         long seed = p.hashCode() * 31L + data.getInt("rerolls." + p, 0) * 7919L + config.getLong("seed", 0);
         Random r = new Random(seed);
         int slots = Math.max(1, config.getInt("items-for-sale", 7));
+        Map<String, Integer> inGroup = new HashMap<String, Integer>();
         while (ids.size() < slots && !left.isEmpty()) {
+            // entries whose group is already full today can't be picked (e.g. at most 2 of the 3 scroll deals)
+            for (int i = left.size() - 1; i >= 0; i--) {
+                String g = pool.getString(left.get(i) + ".group", "");
+                if (g != null && !g.isEmpty() && config.isSet("groups." + g)
+                        && inGroup.getOrDefault(g, 0) >= config.getInt("groups." + g)) {
+                    left.remove(i);
+                }
+            }
+            if (left.isEmpty()) {
+                break;
+            }
             double total = 0;
             for (String k : left) {
                 total += Math.max(0, pool.getDouble(k + ".weight", 10));
@@ -203,7 +215,12 @@ public final class BlackMarket implements Listener {
             for (int i = 0; i < left.size(); i++) {
                 roll -= Math.max(0, pool.getDouble(left.get(i) + ".weight", 10));
                 if (roll <= 0) {
-                    ids.add(left.remove(i));
+                    String picked = left.remove(i);
+                    ids.add(picked);
+                    String g = pool.getString(picked + ".group", "");
+                    if (g != null && !g.isEmpty()) {
+                        inGroup.put(g, inGroup.getOrDefault(g, 0) + 1);
+                    }
                     break;
                 }
             }

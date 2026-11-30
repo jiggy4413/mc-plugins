@@ -18,6 +18,10 @@ items-for-sale: 7
 # change this number to shuffle which items come up on which days
 seed: 0
 
+# Entries can share a group (group: scrolls). This is the most of one group that can be for sale on the same day.
+groups:
+  scrolls: 2
+
 menu:
   title: "&8&lBlack Market"
   rows: 3
@@ -45,32 +49,80 @@ messages:
   restocked-while-open: "&cThe stock just changed. Open the market again."
   broken: "&cThat item isn't set up right. Tell a staff member."
 
-# The pool of things the dealer can sell. For each entry:
-#   item:      an item from items.yml (e.g. frostsword), "soulbound-scroll", or a plain material (e.g. GOLDEN_APPLE)
+# The pool of things the dealer can sell. No crate items here: those stay in their crates.
+# For each entry:
+#   item:      an item from items.yml (e.g. prisonerchestplate), "soulbound-scroll", or a material (e.g. GOLDEN_APPLE)
 #   amount:    how many (default 1)
 #   commands:  console commands to run instead of / as well as giving an item ({player} = the buyer),
-#              e.g. cosmetics or crate keys. Use "display" to set the icon for these.
+#              e.g. kits or crate keys. Use "display" to set the icon for these.
 #   display:   optional icon (material, name, lore, item-model, glow); default = the item itself
 #   name:      optional name used in the "You bought" message
+#   group:     optional; see "groups" above
 #   price:     the price
 #   currency:  tokens or money
 #   limit:     how many each player can buy per day
 #   weight:    how likely it is to be picked (higher = more often)
 pool:
-  soulbound:
+  # ---- Soulbound Scroll deals (at most 2 of these 3 on the same day) ----
+  scroll:
     item: soulbound-scroll
+    group: scrolls
     price: 25000
     currency: tokens
     limit: 2
     weight: 20
+  scrollmoney:
+    item: soulbound-scroll
+    group: scrolls
+    price: 2500000
+    currency: money
+    limit: 1
+    weight: 15
+  scrollbundle:
+    item: soulbound-scroll
+    amount: 3
+    name: "&d&l3x Soulbound Scroll"
+    group: scrolls
+    price: 60000
+    currency: tokens
+    limit: 1
+    weight: 10
 
+  # ---- Kits (given with Essentials: check the kit names match yours) ----
+  kitfighter:
+    commands:
+      - "kit fighter {player}"
+    display:
+      material: IRON_SWORD
+      name: "&c&lKit Fighter"
+      lore: ["&7Gives you the Fighter kit."]
+      glow: true
+    name: "&c&lKit Fighter"
+    price: 30000
+    currency: tokens
+    limit: 1
+    weight: 15
+  kitlegends:
+    commands:
+      - "kit legends {player}"
+    display:
+      material: NETHERITE_SWORD
+      name: "&6&lKit Legends"
+      lore: ["&7Gives you the Legends kit."]
+      glow: true
+    name: "&6&lKit Legends"
+    price: 75000
+    currency: tokens
+    limit: 1
+    weight: 8
+
+  # ---- Supplies ----
   enchantedapple:
     item: ENCHANTED_GOLDEN_APPLE
     price: 15000
     currency: tokens
     limit: 2
     weight: 15
-
   goldenapples:
     item: GOLDEN_APPLE
     amount: 16
@@ -79,63 +131,13 @@ pool:
     limit: 3
     weight: 20
 
-  frostsword:
-    item: frostsword
-    price: 100000
-    currency: tokens
-    limit: 1
-    weight: 5
-
-  aurorapickaxe:
-    item: aurorapickaxe
-    price: 100000
-    currency: tokens
-    limit: 1
-    weight: 5
-
-  thornheartsword:
-    item: thornheartsword
-    price: 100000
-    currency: tokens
-    limit: 1
-    weight: 5
-
-  cupidbow:
-    item: cupidbow
-    price: 100000
-    currency: tokens
-    limit: 1
-    weight: 5
-
-  snowflake:
-    commands:
-      - "prisoncore cosmetic unlock {player} snowflake"
-    display:
-      material: PAPER
-      item-model: "classicprison:snowflake_backbling"
-      name: "&b&lSnowflake Back Bling"
-      lore: ["&7A back bling from the Winter Crate."]
-      glow: true
-    name: "&b&lSnowflake Back Bling"
-    price: 50000
-    currency: tokens
-    limit: 1
-    weight: 5
-
-  heartofthorns:
-    commands:
-      - "prisoncore cosmetic unlock {player} heartofthorns"
-    display:
-      material: PAPER
-      item-model: "classicprison:heartofthorns_backbling"
-      name: "&c&lHeart of Thorns Back Bling"
-      lore: ["&7A back bling from the Valentines Crate."]
-      glow: true
-    name: "&c&lHeart of Thorns Back Bling"
-    price: 50000
-    currency: tokens
-    limit: 1
-    weight: 5
+  # The 3 Black Market armor sets go here once they're in items.yml (one entry per piece), e.g.
+  # prisonerhelmet:
+  #   item: prisonerhelmet
+  #   price: 40000
+  #   currency: tokens
+  #   limit: 1
+  #   weight: 6
 
   # A crate key example (check your SpecializedCrates key command first, then remove the #):
   # winterkey:
