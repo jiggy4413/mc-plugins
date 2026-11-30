@@ -102,6 +102,11 @@ the "Latest build" release. See README.md for commands and setup.
   too big. Bad word filter (whole words, repeats/leet/dots/spaced letters caught; replace with **** or block),
   link + server IP blocker with an allow list, /mutechat, /clearchat, light anti-spam, same checks on /msg etc.
   Colors/format stay with EssentialsX Chat; single-player mutes stay with Essentials /mute.
+- Black Market (PrisonCore 2.16.0, `blackmarket/BlackMarket.java`, `blackmarket.yml`): `/warp blackmarket` NPC runs
+  `prisoncore blackmarket <p>` from the console. 7 items a day from a weighted pool (same picks all day, even after
+  a restart; `reroll` picks again), daily reset 00:00 America/Chicago, price per item in tokens OR money (Vault),
+  per-player limit per day. Pool entries: items.yml id, soulbound-scroll, a material, or console commands + display.
+  Planned for later: look-only custom armor sets (no enchants) sold there.
 - The server's own cosmetics.yml (Nov 2026) is saved in `server-configs/cosmetics.yml`. Build every future
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added

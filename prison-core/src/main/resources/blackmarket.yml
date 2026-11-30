@@ -1,0 +1,152 @@
+# The Black Market: a few rare items for sale, picked from the pool below. The stock changes once a day.
+#
+# Open it with a Citizens NPC (runs from the console, so players need no permission and PL-Hide is fine):
+#   /npc command add prisoncore blackmarket <p>
+# Staff: /prisoncore blackmarket stock   (what's for sale today and when it changes)
+#        /prisoncore blackmarket reroll  (pick new items for today right now)
+# After editing: /prisoncore reload
+#
+# The prices below are only examples - set them to fit your economy.
+
+# when the new stock comes in every day (24h clock) and in which time zone
+reset-time: "00:00"
+timezone: America/Chicago
+
+# how many items are for sale at once (picked from the pool by weight, no duplicates)
+items-for-sale: 7
+
+# change this number to shuffle which items come up on which days
+seed: 0
+
+menu:
+  title: "&8&lBlack Market"
+  rows: 3
+  filler: BLACK_STAINED_GLASS_PANE
+  # where the items go (one per item for sale)
+  item-slots: [10, 11, 12, 13, 14, 15, 16]
+  clock-slot: 22
+  clock-name: "&6New stock in &f{time}"
+  clock-lore:
+    - "&7The dealer gets new goods every day."
+    - ""
+    - "&7Your tokens: &e{tokens}"
+  price-line: "&7Price: &f{price}"
+  limit-line: "&7You can buy: &f{left}&7/&f{limit} &7today"
+  buy-line: "&eClick to buy"
+  sold-out-line: "&cSold out for you today"
+  open-sound: BLOCK_ENDER_CHEST_OPEN
+
+messages:
+  # sent to everyone when the stock changes ("none" = no announcement)
+  restocked: "&8[&5Black Market&8] &7The dealer has new goods. &f/warp blackmarket"
+  bought: "&aYou bought &f{item} &afor {price}&a."
+  too-poor: "&cYou can't afford that. It costs {price}&c."
+  limit: "&cYou've bought all you can of that today."
+  restocked-while-open: "&cThe stock just changed. Open the market again."
+  broken: "&cThat item isn't set up right. Tell a staff member."
+
+# The pool of things the dealer can sell. For each entry:
+#   item:      an item from items.yml (e.g. frostsword), "soulbound-scroll", or a plain material (e.g. GOLDEN_APPLE)
+#   amount:    how many (default 1)
+#   commands:  console commands to run instead of / as well as giving an item ({player} = the buyer),
+#              e.g. cosmetics or crate keys. Use "display" to set the icon for these.
+#   display:   optional icon (material, name, lore, item-model, glow); default = the item itself
+#   name:      optional name used in the "You bought" message
+#   price:     the price
+#   currency:  tokens or money
+#   limit:     how many each player can buy per day
+#   weight:    how likely it is to be picked (higher = more often)
+pool:
+  soulbound:
+    item: soulbound-scroll
+    price: 25000
+    currency: tokens
+    limit: 2
+    weight: 20
+
+  enchantedapple:
+    item: ENCHANTED_GOLDEN_APPLE
+    price: 15000
+    currency: tokens
+    limit: 2
+    weight: 15
+
+  goldenapples:
+    item: GOLDEN_APPLE
+    amount: 16
+    price: 250000
+    currency: money
+    limit: 3
+    weight: 20
+
+  frostsword:
+    item: frostsword
+    price: 100000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  aurorapickaxe:
+    item: aurorapickaxe
+    price: 100000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  thornheartsword:
+    item: thornheartsword
+    price: 100000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  cupidbow:
+    item: cupidbow
+    price: 100000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  snowflake:
+    commands:
+      - "prisoncore cosmetic unlock {player} snowflake"
+    display:
+      material: PAPER
+      item-model: "classicprison:snowflake_backbling"
+      name: "&b&lSnowflake Back Bling"
+      lore: ["&7A back bling from the Winter Crate."]
+      glow: true
+    name: "&b&lSnowflake Back Bling"
+    price: 50000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  heartofthorns:
+    commands:
+      - "prisoncore cosmetic unlock {player} heartofthorns"
+    display:
+      material: PAPER
+      item-model: "classicprison:heartofthorns_backbling"
+      name: "&c&lHeart of Thorns Back Bling"
+      lore: ["&7A back bling from the Valentines Crate."]
+      glow: true
+    name: "&c&lHeart of Thorns Back Bling"
+    price: 50000
+    currency: tokens
+    limit: 1
+    weight: 5
+
+  # A crate key example (check your SpecializedCrates key command first, then remove the #):
+  # winterkey:
+  #   commands:
+  #     - "sc give {player} SpecialCrate 1"
+  #   display:
+  #     material: TRIPWIRE_HOOK
+  #     name: "&f[Winter] &6Crate Key"
+  #     glow: true
+  #   name: "&f[Winter] &6Crate Key"
+  #   price: 1000000
+  #   currency: money
+  #   limit: 1
+  #   weight: 10
