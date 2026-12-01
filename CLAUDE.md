@@ -56,6 +56,11 @@ the "Latest build" release. See README.md for commands and setup.
   $100,000, Creeping Vines 1-3% per block and grows 3 vines x 10 blocks, Impale pins for 2 s. Bleed stays 1 damage
   (half a heart) per second. 2.12.3: Reap 2-6 hearts on a kill + 4 s Regeneration II, Soul Harvest 5-15%, and the
   Valentines scythes got attack-damage 8 / attack-speed 1.2 like the Winter scythes.
+- Enchanter weapon page (PrisonCore 2.19.0): swords/axes/scythes plus bows, crossbows, TRIDENT, FISHING_ROD and SHIELD
+  all use the sword category (PvP points). Vanilla added: bow Power V, Punch II, Flame, Infinity; trident Impaling V,
+  Loyalty III, Riptide III, Channeling; fishing rod Lure III, Luck of the Sea III; Unbreaking/Mending on all of them
+  incl. shields. `only-for` matches exactly (BOW isn't CROSSBOW). `conflicts:` blocks vanilla-incompatible combos
+  (infinity/mending, riptide/loyalty/channeling). The owner's "spears" are netherite swords, so sword enchants.
 - Custom weapon enchants (rule from the server owner): every weapon enchant has 5 levels. Regular crate
   weapons roll level I-IV at random each time they're given (items.yml `enchants: {id: {1: 40, 2: 30, 3: 20,
   4: 10}}`, like the frost weapons); gold versions always get level V.

@@ -97,6 +97,8 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         Material icon;
         List<String> description = new ArrayList<String>();
         List<String> appliesTo = new ArrayList<String>();
+        /** Enchant ids (same page) this one can't be on an item with, e.g. riptide vs loyalty. */
+        List<String> conflicts = new ArrayList<String>();
         /** False for crate-only enchants: not sold in the Enchanter, only added with /enchanter apply. */
         boolean inMenu = true;
         /** Where it sits on its Enchanter page, or -1 to fill the next free spot. */
@@ -123,7 +125,9 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                 return true;
             }
             for (String a : appliesTo) {
-                if (type.endsWith(a.toUpperCase(Locale.ROOT))) {
+                String want = a.toUpperCase(Locale.ROOT);
+                // exact type, or the end of one: SWORD = any *_SWORD, but BOW isn't CROSSBOW and AXE isn't PICKAXE
+                if (type.equals(want) || type.endsWith("_" + want)) {
                     return true;
                 }
             }
@@ -222,6 +226,9 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                     d.icon = icon != null && icon.isItem() ? icon : Material.ENCHANTED_BOOK;
                     d.description = s.getStringList("description");
                     d.appliesTo = s.getStringList("only-for");
+                    for (String x : s.getStringList("conflicts")) {
+                        d.conflicts.add(x.toLowerCase(Locale.ROOT));
+                    }
                     map.put(d.id, d);
                 }
             }
@@ -308,10 +315,10 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         if (t.endsWith("_PICKAXE")) {
             return Category.PICKAXE;
         }
-        // axes, hoes (scythes) and bows use the sword page and enchants
+        // axes, hoes (scythes), bows, tridents and fishing rods use the weapon (sword) page and enchants
         // shields too, but only enchants that name SHIELD in only-for go on them (see Def.fits)
         if (t.endsWith("_SWORD") || t.endsWith("_AXE") || t.endsWith("_HOE") || t.equals("BOW") || t.equals("CROSSBOW")
-                || t.equals("SHIELD")) {
+                || t.equals("TRIDENT") || t.equals("FISHING_ROD") || t.equals("SHIELD")) {
             return Category.SWORD;
         }
         if (t.endsWith("_HELMET") || t.endsWith("_CHESTPLATE") || t.endsWith("_LEGGINGS") || t.endsWith("_BOOTS")) {
@@ -712,7 +719,7 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         ItemStack item = target.getInventory().getItemInMainHand();
         Category c = category(item);
         if (c == null) {
-            sender.sendMessage(Text.color("&cHold a pickaxe, sword or armor piece."));
+            sender.sendMessage(Text.color("&cHold a pickaxe, weapon, fishing rod, shield or armor piece."));
             return;
         }
         Def d = def(c, args[1].toLowerCase(Locale.ROOT));
@@ -800,9 +807,29 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
 
     // ================================================================== buying
 
+    /** The name of an enchant already on the item that this one can't be combined with, or null. */
+    String conflict(ItemStack item, Def d) {
+        for (String id : d.conflicts) {
+            Def other = def(d.category, id);
+            if (other != null && level(item, other) > 0) {
+                return other.name;
+            }
+        }
+        // and the other way round, so a conflict only has to be written on one of the two
+        for (Def other : defs(d.category)) {
+            if (other != d && other.conflicts.contains(d.id) && level(item, other) > 0) {
+                return other.name;
+            }
+        }
+        return null;
+    }
+
     /** Buys up to {@code levels} levels. Returns how many were bought. */
     int buy(Player p, ItemStack item, Def d, int levels) {
         int bought = 0;
+        if (conflict(item, d) != null) {
+            return 0;
+        }
         for (int i = 0; i < levels; i++) {
             int lvl = level(item, d);
             if (lvl >= d.max) {

@@ -131,10 +131,10 @@ public final class EnchantMenu implements InventoryHolder {
                         held == Enchants.Category.PICKAXE ? "&aClick to upgrade" : "&cHold a pickaxe to upgrade it")));
         actions.put(20, itemPage(EquipmentSlot.HAND, Enchants.Category.PICKAXE, "&cHold the pickaxe you want to upgrade."));
 
-        inventory.setItem(22, icon(Material.NETHERITE_SWORD, "&c&lSword Enchants",
-                lines("&7Spend &cPvP Points &7on the sword", "&7in your hand.", "",
-                        held == Enchants.Category.SWORD ? "&aClick to upgrade" : "&cHold a sword to upgrade it")));
-        actions.put(22, itemPage(EquipmentSlot.HAND, Enchants.Category.SWORD, "&cHold the sword you want to upgrade."));
+        inventory.setItem(22, icon(Material.NETHERITE_SWORD, "&c&lWeapon Enchants",
+                lines("&7Spend &cPvP Points &7on the sword, axe,", "&7scythe, bow, trident, fishing rod", "&7or shield in your hand.", "",
+                        held == Enchants.Category.SWORD ? "&aClick to upgrade" : "&cHold a weapon to upgrade it")));
+        actions.put(22, itemPage(EquipmentSlot.HAND, Enchants.Category.SWORD, "&cHold the weapon, fishing rod or shield you want to upgrade."));
 
         inventory.setItem(24, icon(Material.NETHERITE_CHESTPLATE, "&b&lArmor Enchants",
                 lines("&7Spend &cPvP Points &7on the armor", "&7you're wearing.", "", "&aClick to choose a piece")));
@@ -208,8 +208,11 @@ public final class EnchantMenu implements InventoryHolder {
             }
             lore.add("");
             lore.add("&7Level: &f" + (lvl > 0 ? enchants.levelText(lvl) : "0") + "&7/&f" + enchants.levelText(d.max));
+            String clash = lvl > 0 ? null : enchants.conflict(item, d);
             if (lvl >= d.max) {
                 lore.add("&a&lMAXED");
+            } else if (clash != null) {
+                lore.add("&cCan't be used with " + clash + ".");
             } else {
                 long cost = d.cost(lvl);
                 boolean afford = enchants.balance(player, category) >= cost;
@@ -288,6 +291,12 @@ public final class EnchantMenu implements InventoryHolder {
         int lvl = enchants.level(item, d);
         if (lvl >= d.max) {
             enchants.actionBar(player, "&a" + d.name + " is already maxed.");
+            return;
+        }
+        String clash = enchants.conflict(item, d);
+        if (clash != null) {
+            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+            enchants.actionBar(player, "&c" + d.name + " can't be used with " + clash + ".");
             return;
         }
         int bought = enchants.buy(player, item, d, shift ? 10 : 1);
