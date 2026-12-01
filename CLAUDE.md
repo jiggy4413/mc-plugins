@@ -11,6 +11,12 @@ the "Latest build" release. See README.md for commands and setup.
   branch so it shows in his GitHub contributions), so `main` is now 1.21.4 too and its "Latest build" release
   has the 2.x jars. Push new work to `paper-1.21` and to `main` (they stay identical). The last 1.16.5 / Java 8
   commit is e4214a6 (PrisonCore 1.19.x).
+- Paper 1.21.11 port (Dec 2026, branch `paper-1.21.11`, CI pre-release `latest-1.21.11`, PrisonCore 2.21.0+): the
+  owner is moving the server to 1.21.11 for the real vanilla spear. paper-api 1.21.11 compiles clean (only
+  Sound.valueOf/getPluginLoader deprecation warnings). The resource pack's pack.mcmeta spans formats 46-75
+  (pack_format 46 + supported_formats [46, 75] + min_format/max_format) so one pack works on 1.21.4 and 1.21.11;
+  checked against vanilla 1.21.11 assets (misode/mcmeta): our item textures are all under textures/item (the new
+  items atlas), equipment/model formats unchanged. Merge into paper-1.21 + main once the owner confirms 1.21.11 works.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is

@@ -925,7 +925,10 @@ def armor_glint(size=128):
 armor_glint().save(p('assets', 'minecraft', 'textures', 'misc', 'enchanted_glint_armor.png'))
 
 # ---------------------------------------------------------------- pack.mcmeta, icon, zip
-write_json({'pack': {'pack_format': 46, 'description': '§6Classic Prison §7- 1.21.4 items & armor'}},
+# One pack for 1.21.4 (format 46) through 1.21.11 (format 75). 1.21.9+ reads min_format/max_format; older
+# clients read pack_format/supported_formats, which must cover the same range.
+write_json({'pack': {'pack_format': 46, 'supported_formats': [46, 75], 'min_format': 46, 'max_format': 75,
+                     'description': '§6Classic Prison §7- items & armor'}},
            'pack.mcmeta')
 logo = Image.new('RGBA', (128, 128), (26, 34, 48, 255))
 logo.alpha_composite(ICONS['agamemnon']['chestplate'].resize((64, 64), Image.NEAREST), (0, 0))
