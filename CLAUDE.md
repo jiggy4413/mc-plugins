@@ -17,6 +17,10 @@ the "Latest build" release. See README.md for commands and setup.
   (pack_format 46 + supported_formats [46, 75] + min_format/max_format) so one pack works on 1.21.4 and 1.21.11;
   checked against vanilla 1.21.11 assets (misode/mcmeta): our item textures are all under textures/item (the new
   items atlas), equipment/model formats unchanged. Merge into paper-1.21 + main once the owner confirms 1.21.11 works.
+  2.22.0 (1.21.11 only): Enchanter main page is ONE row in the owner's order: Pickaxe 19, Weapons 20, Armor 21,
+  Bow 22, Spear 23, Shield 24, Fishing Rod 25. Real vanilla spears (*_SPEAR) use the sword category with their own
+  page; SPEAR added to sharpness/fire-aspect/knockback/looting/unbreaking/mending, plus vanilla Lunge I-III
+  (only-for [SPEAR], 10/20/40 PvP points). Checked against vanilla 1.21.11 enchantable tags.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is

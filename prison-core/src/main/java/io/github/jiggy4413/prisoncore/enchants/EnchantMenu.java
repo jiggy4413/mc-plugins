@@ -19,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * The enchant menus: the main page (pickaxe, sword, bow, fishing rod, shield, armor and both balances), the armor page
+ * The enchant menus: the main page (pickaxe, weapons, armor, bow, spear, shield, fishing rod and both balances), the armor page
  * (the four pieces the player is wearing) and an upgrade page for one item.
  * The item being upgraded is always the real one in the player's hand or armor slot.
  */
@@ -39,7 +39,7 @@ public final class EnchantMenu implements InventoryHolder {
     /** For ITEM pages: which slot holds the item (main hand, or an armor slot). */
     private final EquipmentSlot slot;
     private final Enchants.Category category;
-    /** For weapon-page items: which page (sword, bow, rod, shield); null otherwise. */
+    /** For weapon-page items: which page (sword, bow, spear, rod, shield); null otherwise. */
     private final String kind;
     private Inventory inventory;
     private final Map<Integer, Runnable> actions = new HashMap<Integer, Runnable>();
@@ -59,12 +59,15 @@ public final class EnchantMenu implements InventoryHolder {
         this.kind = kind;
     }
 
-    /** Which weapon page an item belongs on: sword (swords, axes, scythes), bow (and crossbow), rod, shield. */
+    /** Which weapon page an item belongs on: sword (swords, axes, scythes), bow (and crossbow), spear, rod, shield. */
     static String kind(ItemStack item) {
         if (Enchants.category(item) != Enchants.Category.SWORD) {
             return null;
         }
         String t = item.getType().name();
+        if (t.endsWith("_SPEAR")) {
+            return "spear";                               // vanilla 1.21.11 spears (wooden ... netherite)
+        }
         if (t.equals("BOW") || t.equals("CROSSBOW")) {
             return "bow";
         }
@@ -79,6 +82,7 @@ public final class EnchantMenu implements InventoryHolder {
 
     private static String kindName(String kind) {
         if ("bow".equals(kind)) return "Bow";
+        if ("spear".equals(kind)) return "Spear";
         if ("rod".equals(kind)) return "Fishing Rod";
         if ("shield".equals(kind)) return "Shield";
         return "Sword";
@@ -157,22 +161,33 @@ public final class EnchantMenu implements InventoryHolder {
     private void renderMain() {
         final ItemStack hand = player.getInventory().getItemInMainHand();
         Enchants.Category held = Enchants.category(hand);
-
-        inventory.setItem(20, icon(Material.NETHERITE_PICKAXE, "&e&lPickaxe Enchants",
+        String heldKind = kind(hand);
+        // one row, left to right: pickaxe, weapons, armor, bow, spear, shield, fishing rod
+        inventory.setItem(19, icon(Material.NETHERITE_PICKAXE, "&e&lPickaxe Enchants",
                 lines("&7Spend &eTokens &7on the pickaxe", "&7in your hand.", "",
                         held == Enchants.Category.PICKAXE ? "&aClick to upgrade" : "&cHold a pickaxe to upgrade it")));
-        actions.put(20, itemPage(EquipmentSlot.HAND, Enchants.Category.PICKAXE, "&cHold the pickaxe you want to upgrade."));
+        actions.put(19, itemPage(EquipmentSlot.HAND, Enchants.Category.PICKAXE, "&cHold the pickaxe you want to upgrade."));
 
-        String heldKind = kind(hand);
-        inventory.setItem(22, icon(Material.NETHERITE_SWORD, "&c&lSword Enchants",
+        inventory.setItem(20, icon(Material.NETHERITE_SWORD, "&c&lWeapon Enchants",
                 lines("&7Spend &cPvP Points &7on the sword,", "&7axe or scythe in your hand.", "",
-                        "sword".equals(heldKind) ? "&aClick to upgrade" : "&cHold a sword to upgrade it")));
-        actions.put(22, weaponPage("sword", "&cHold the sword, axe or scythe you want to upgrade."));
+                        "sword".equals(heldKind) ? "&aClick to upgrade" : "&cHold a weapon to upgrade it")));
+        actions.put(20, weaponPage("sword", "&cHold the sword, axe or scythe you want to upgrade."));
 
+        inventory.setItem(21, icon(Material.NETHERITE_CHESTPLATE, "&b&lArmor Enchants",
+                lines("&7Spend &cPvP Points &7on the armor", "&7you're wearing.", "", "&aClick to choose a piece")));
+        actions.put(21, new Runnable() {
+            @Override
+            public void run() {
+                openLater(new EnchantMenu(enchants, player, Page.ARMOR, null, null));
+            }
+        });
+
+        Material spearIcon = Material.matchMaterial("IRON_SPEAR");
         Object[][] extra = {
-                {29, Material.BOW, "&a&lBow Enchants", "bow", "bow or crossbow", "&cHold the bow you want to upgrade."},
-                {31, Material.FISHING_ROD, "&9&lFishing Rod Enchants", "rod", "fishing rod", "&cHold the fishing rod you want to upgrade."},
-                {33, Material.SHIELD, "&7&lShield Enchants", "shield", "shield", "&cHold the shield you want to upgrade."}};
+                {22, Material.BOW, "&a&lBow Enchants", "bow", "bow or crossbow", "&cHold the bow you want to upgrade."},
+                {23, spearIcon == null ? Material.TRIDENT : spearIcon, "&6&lSpear Enchants", "spear", "spear", "&cHold the spear you want to upgrade."},
+                {24, Material.SHIELD, "&7&lShield Enchants", "shield", "shield", "&cHold the shield you want to upgrade."},
+                {25, Material.FISHING_ROD, "&9&lFishing Rod Enchants", "rod", "fishing rod", "&cHold the fishing rod you want to upgrade."}};
         for (Object[] b : extra) {
             String k = (String) b[3];
             inventory.setItem((Integer) b[0], icon((Material) b[1], (String) b[2],
@@ -180,15 +195,6 @@ public final class EnchantMenu implements InventoryHolder {
                             k.equals(heldKind) ? "&aClick to upgrade" : "&cHold a " + b[4] + " to upgrade it")));
             actions.put((Integer) b[0], weaponPage(k, (String) b[5]));
         }
-
-        inventory.setItem(24, icon(Material.NETHERITE_CHESTPLATE, "&b&lArmor Enchants",
-                lines("&7Spend &cPvP Points &7on the armor", "&7you're wearing.", "", "&aClick to choose a piece")));
-        actions.put(24, new Runnable() {
-            @Override
-            public void run() {
-                openLater(new EnchantMenu(enchants, player, Page.ARMOR, null, null));
-            }
-        });
     }
 
     private void renderArmor() {

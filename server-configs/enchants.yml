@@ -1,8 +1,8 @@
 # ==============================================================================
 #  PrisonCore enchants
 #  Players open the menu by right-clicking an enchanting table, or with /enchanter.
-#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, bow,
-#  fishing rod, shield) and armor enchants cost PvP points
+#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, spear,
+#  bow, fishing rod, shield) and armor enchants cost PvP points
 #  (1 per kill). Apply changes with /prisoncore reload.
 #
 #  Each enchant:
@@ -15,7 +15,7 @@
 #                  % increase per level.)
 #    strength      for prison enchants: how strong each level is, level 1 first (see each
 #                  description). Use "per-level: 2" instead for the same increase every level.
-#    only-for      limit to some items, e.g. [BOOTS], [BOW], [FISHING_ROD], [SHIELD]
+#    only-for      limit to some items, e.g. [BOOTS], [BOW], [SPEAR], [FISHING_ROD], [SHIELD]
 #    conflicts     enchants it can't be on the same item with, e.g. infinity: conflicts: [mending]
 #    in-menu       false = crate-only: not sold in the Enchanter, only added by staff with
 #                  /enchanter apply <enchant> <level> (for crate rewards). Its levels come from
@@ -418,7 +418,7 @@ enchants:
   sword:
     sharpness:
       name: Sharpness
-      only-for: [SWORD, AXE, HOE]
+      only-for: [SWORD, AXE, HOE, SPEAR]
       vanilla: sharpness
       icon: IRON_SWORD
       description: ["More damage.", "Level 6 is one past normal Minecraft."]
@@ -431,7 +431,7 @@ enchants:
         - 9          # level 6
     fire-aspect:
       name: Fire Aspect
-      only-for: [SWORD, AXE, HOE]
+      only-for: [SWORD, AXE, HOE, SPEAR]
       vanilla: fire_aspect
       icon: BLAZE_POWDER
       description: ["Sets your target on fire."]
@@ -440,7 +440,7 @@ enchants:
         - 30         # level 2
     knockback:
       name: Knockback
-      only-for: [SWORD, AXE, HOE]
+      only-for: [SWORD, AXE, HOE, SPEAR]
       vanilla: knockback
       icon: PISTON
       description: ["Knocks your target back."]
@@ -449,7 +449,7 @@ enchants:
         - 20         # level 2
     looting:
       name: Looting
-      only-for: [SWORD, AXE, HOE]
+      only-for: [SWORD, AXE, HOE, SPEAR]
       vanilla: looting
       icon: GOLD_INGOT
       description: ["More drops from mobs."]
@@ -521,10 +521,22 @@ enchants:
         - 6          # level 2
         - 9          # level 3
 
+    # ---- Spear (vanilla 1.21.11 spears) ----
+    lunge:
+      name: Lunge
+      only-for: [SPEAR]
+      vanilla: lunge
+      icon: FEATHER
+      description: ["Jabbing with your spear dashes you", "forward (vanilla Lunge)."]
+      costs:
+        - 10         # level 1
+        - 20         # level 2
+        - 40         # level 3
+
     # ---- All weapons, fishing rods and shields ----
     unbreaking:
       name: Unbreaking
-      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, SPEAR, BOW, CROSSBOW, FISHING_ROD, SHIELD]
       vanilla: unbreaking
       icon: ANVIL
       description: ["Your weapon lasts longer."]
@@ -534,7 +546,7 @@ enchants:
         - 5          # level 3
     mending:
       name: Mending
-      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, SPEAR, BOW, CROSSBOW, FISHING_ROD, SHIELD]
       vanilla: mending
       icon: EXPERIENCE_BOTTLE
       description: ["XP repairs your weapon.", "Can't be used with Infinity on bows."]
