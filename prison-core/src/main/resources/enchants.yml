@@ -1,7 +1,7 @@
 # ==============================================================================
 #  PrisonCore enchants
 #  Players open the menu by right-clicking an enchanting table, or with /enchanter.
-#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, bow, trident,
+#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, spear, bow,
 #  fishing rod, shield) and armor enchants cost PvP points
 #  (1 per kill). Apply changes with /prisoncore reload.
 #
@@ -15,9 +15,9 @@
 #                  % increase per level.)
 #    strength      for prison enchants: how strong each level is, level 1 first (see each
 #                  description). Use "per-level: 2" instead for the same increase every level.
-#    only-for      limit to some items, e.g. [BOOTS], [BOW], [TRIDENT], [FISHING_ROD], [SHIELD],
+#    only-for      limit to some items, e.g. [BOOTS], [BOW], [FISHING_ROD], [SHIELD],
 #                  [SPEAR] (the craftable spears from spears.yml)
-#    conflicts     enchants it can't be on the same item with, e.g. riptide: conflicts: [loyalty]
+#    conflicts     enchants it can't be on the same item with, e.g. infinity: conflicts: [mending]
 #    slot          where it sits on its Enchanter page (5 rows = slots 0-44, left to right, top to
 #                  bottom). Enchants without a slot fill the free spots in rows 3 and 4 in the order
 #                  they're listed. Slots 3, 5, 13, 36 and 40 are the balances, item, back and close.
@@ -521,50 +521,6 @@ enchants:
       costs:
         - 25         # level 1
 
-    # ---- Trident ----
-    impaling:
-      name: Impaling
-      only-for: [TRIDENT]
-      vanilla: impaling
-      icon: PRISMARINE_SHARD
-      description: ["More damage to sea mobs."]
-      costs:
-        - 2          # level 1
-        - 3          # level 2
-        - 4          # level 3
-        - 5          # level 4
-        - 7          # level 5
-    loyalty:
-      name: Loyalty
-      only-for: [TRIDENT]
-      vanilla: loyalty
-      icon: LEAD
-      description: ["Your trident flies back to you.", "Can't be used with Riptide."]
-      conflicts: [riptide]
-      costs:
-        - 5          # level 1
-        - 10         # level 2
-        - 15         # level 3
-    riptide:
-      name: Riptide
-      only-for: [TRIDENT]
-      vanilla: riptide
-      icon: HEART_OF_THE_SEA
-      description: ["Launches you with the trident", "in water or rain.", "Can't be used with Loyalty or Channeling."]
-      conflicts: [loyalty, channeling]
-      costs:
-        - 5          # level 1
-        - 10         # level 2
-        - 15         # level 3
-    channeling:
-      name: Channeling
-      only-for: [TRIDENT]
-      vanilla: channeling
-      icon: LIGHTNING_ROD
-      description: ["Calls lightning on your target", "during a thunderstorm.", "Can't be used with Riptide."]
-      costs:
-        - 25         # level 1
-
     # ---- Fishing rod ----
     lure:
       name: Lure
@@ -606,7 +562,7 @@ enchants:
     # ---- All weapons, fishing rods and shields ----
     unbreaking:
       name: Unbreaking
-      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, TRIDENT, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, FISHING_ROD, SHIELD]
       vanilla: unbreaking
       icon: ANVIL
       description: ["Your weapon lasts longer."]
@@ -616,7 +572,7 @@ enchants:
         - 5          # level 3
     mending:
       name: Mending
-      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, TRIDENT, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, FISHING_ROD, SHIELD]
       vanilla: mending
       icon: EXPERIENCE_BOTTLE
       description: ["XP repairs your weapon.", "Can't be used with Infinity on bows."]

@@ -67,10 +67,12 @@ the "Latest build" release. See README.md for commands and setup.
   craftable ones: wooden/stone/copper/iron/golden/diamond (vanilla 1.21.11 recipe: material top-right, stick middle,
   stick bottom-left) + netherite by smithing a diamond spear. Sword-based (WOODEN_SWORD..NETHERITE_SWORD, copper on
   STONE_SWORD), tagged with PDC `prisoncore:spear` = tier, item-model `classicprison:<tier>_spear`, sword damage,
-  1.4 speed, +0.5 reach, vanilla durability. Tridents stay vanilla. Lunge (sword section, `only-for: [SPEAR]`):
+  1.4 speed, +0.5 reach, vanilla durability. Tridents stay vanilla and (2.20.1) are no longer in the Enchanter. Lunge (sword section, `only-for: [SPEAR]`):
   on hit dashes forward 0.458/0.916/1.374 blocks/tick, 1 hunger per level, min food 6, not in water/vehicle/gliding,
-  0.5 s cooldown. Enchanter has a Spear page (row 4 is now Bow 29, Spear 30, Trident 31, Rod 32, Shield 33).
-  `/prisoncore spear <player> <tier> [amount]`. Art: `concepts/weapons/spears.py`, sheet `concepts/spears.png`.
+  0.5 s cooldown. 2.20.1: the Spear page replaced the Trident page (row 4: Bow 28, Spear 30, Rod 32, Shield 34); trident
+  enchants removed from enchants.yml.
+  `/prisoncore spear <player> <tier> [amount]`. Art: `concepts/weapons/spears.py` (2.20.1: 16x16 vanilla tool style, vanilla stick/tool colours, `item/handheld`),
+  sheet `concepts/spears.png`; PNGs in `resource-pack/vanilla-spears/` (git-ignored, e.g. Mojang's own) override them.
 - Custom weapon enchants (rule from the server owner): every weapon enchant has 5 levels. Regular crate
   weapons roll level I-IV at random each time they're given (items.yml `enchants: {id: {1: 40, 2: 30, 3: 20,
   4: 10}}`, like the frost weapons); gold versions always get level V.

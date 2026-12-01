@@ -871,9 +871,17 @@ def myth_tool(name, img, kind):
 for _bid, _name, _fn in BW.ALL:
     myth_tool(_bid, _fn().image(), 'sword')
 
-# Craftable spears (PrisonCore spears.yml): item-model classicprison:<tier>_spear
+# Craftable spears (PrisonCore spears.yml): item-model classicprison:<tier>_spear, 16x16 vanilla-style, held like a
+# vanilla sword. A PNG in resource-pack/vanilla-spears/ named <tier>_spear.png (e.g. Mojang's own 1.21.11 spear
+# texture from your Minecraft jar) is used instead of the drawn one.
+_VSP = os.path.join(HERE, 'vanilla-spears')
 for _t in SP.ALL:
-    myth_tool(_t + '_spear', SP.spear(_t).image(), 'spear')
+    _f = os.path.join(_VSP, _t + '_spear.png')
+    _img = Image.open(_f).convert('RGBA') if os.path.isfile(_f) else SP.spear(_t)
+    _img.save(p('assets', NS, 'textures', 'item', 'spear', _t + '_spear.png'))
+    write_json({'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{NS}:item/spear/{_t}_spear'}},
+               'assets', NS, 'models', 'item', 'spear', _t + '_spear.json')
+    write_json({'model': m(f'{NS}:item/spear/{_t}_spear')}, 'assets', NS, 'items', _t + '_spear.json')
 
 for prefix, mod in (('agamemnon', MA), ('hercules', MH)):
     for t in ('sword', 'axe', 'spear', 'scythe', 'pickaxe'):

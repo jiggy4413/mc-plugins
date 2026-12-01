@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "classicprison:item/myth/stone_spear"
+    "model": "classicprison:item/spear/stone_spear"
   }
 }

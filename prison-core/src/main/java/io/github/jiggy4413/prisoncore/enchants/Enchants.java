@@ -321,10 +321,10 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         if (t.endsWith("_PICKAXE")) {
             return Category.PICKAXE;
         }
-        // axes, hoes (scythes), bows, tridents and fishing rods use the weapon (sword) page and enchants
+        // axes, hoes (scythes), spears (swords underneath), bows and fishing rods use the weapon (sword) enchants
         // shields too, but only enchants that name SHIELD in only-for go on them (see Def.fits)
         if (t.endsWith("_SWORD") || t.endsWith("_AXE") || t.endsWith("_HOE") || t.equals("BOW") || t.equals("CROSSBOW")
-                || t.equals("TRIDENT") || t.equals("FISHING_ROD") || t.equals("SHIELD")) {
+                || t.equals("FISHING_ROD") || t.equals("SHIELD")) {
             return Category.SWORD;
         }
         if (t.endsWith("_HELMET") || t.endsWith("_CHESTPLATE") || t.endsWith("_LEGGINGS") || t.endsWith("_BOOTS")) {
