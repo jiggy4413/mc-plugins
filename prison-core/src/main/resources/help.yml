@@ -52,9 +52,46 @@ lines:
   - {command: "/balance", description: "Check your money"}
   - {command: "/baltop", description: "The richest players"}
   - {command: "/pay <player> <amount>", description: "Send money to a player"}
+  - {text: "&e&lTokens"}
+  - {command: "/tokens", description: "Check your tokens"}
+  - {command: "/tokens <player>", description: "Check another player's tokens"}
+  - {command: "/tokens pay <player> <amount>", description: "Send tokens to a player"}
+  - {command: "/tokens top", description: "The players with the most tokens"}
+  - {command: "/enchanter", description: "Upgrade your pickaxe with tokens"}
+  - {command: "/blackmarket", description: "Today's Black Market deals (/bm)"}
+  - {text: "&e&lPvP"}
+  - {command: "/pvppoints", description: "Check your PvP points"}
+  - {command: "/pvppoints <player>", description: "Check another player's PvP points"}
+  - {text: "&e&lMining"}
+  - {command: "/auto", description: "Auto-smelt and auto-pickup menu"}
+  - {command: "/autosmelt", description: "Turn auto-smelt on or off"}
+  - {command: "/autopickup", description: "Turn auto-pickup on or off"}
+  - {text: "&e&lExtras"}
+  - {command: "/cosmetics", description: "Equip your back blings"}
+  - {command: "/store", description: "The server store"}
+  - {command: "/board", description: "Turn your scoreboard on or off"}
   - {text: "&e&lOther"}
   - {command: "/vote", description: "Vote for rewards"}
   - {command: "/msg <player> <message>", description: "Message a player"}
   - {command: "/r <message>", description: "Reply to your last message"}
   - {command: "/nick <name>", description: "Change your nickname", permission: essentials.nick}
   - {command: "/hat", description: "Wear the item in your hand", permission: essentials.hat}
+
+  # ---- Staff only (each line only shows to players with its permission) ----
+  - {text: "&c&lStaff", permission: prisoncore.chat.mutechat}
+  - {command: "/mutechat", description: "Mute or unmute the whole chat", permission: prisoncore.chat.mutechat}
+  - {command: "/clearchat", description: "Clear the chat for everyone (/cc)", permission: prisoncore.chat.clearchat}
+  - {command: "/tokens give <player> <amount>", description: "Give tokens (also take / set)", permission: prisoncore.tokens.admin}
+  - {command: "/pvppoints give <player> <amount>", description: "Give PvP points (also take / set)", permission: prisoncore.tokens.admin}
+  - {command: "/enchanter apply <enchant> <level>", description: "Enchant the item you're holding", permission: prisoncore.enchants.admin}
+  - {command: "/enchanter remove <enchant>", description: "Remove an enchant from your item", permission: prisoncore.enchants.admin}
+  - {command: "/pmine list", description: "Mines: list, info, pos1, pos2, setregion, setspawn, reset", permission: prisoncore.mines.admin}
+  - {command: "/pwarps check", description: "Check how every warp is set up", permission: prisoncore.admin}
+  - {command: "/prisoncore reload", description: "Reload every PrisonCore config", permission: prisoncore.admin}
+  - {command: "/prisoncore give <player> <item> [amount]", description: "Give a special item", permission: prisoncore.admin}
+  - {command: "/prisoncore items", description: "List the special item names", permission: prisoncore.admin}
+  - {command: "/prisoncore soulbound <player> [amount]", description: "Give Soulbound Scrolls", permission: prisoncore.admin}
+  - {command: "/prisoncore cosmetic unlock <player> <id>", description: "Unlock a back bling (or lock)", permission: prisoncore.admin}
+  - {command: "/prisoncore blackmarket stock", description: "Today's Black Market stock", permission: prisoncore.admin}
+  - {command: "/prisoncore blackmarket reroll", description: "Pick new Black Market stock now", permission: prisoncore.admin}
+  - {command: "/help all", description: "The server's full command list", permission: prisoncore.help.all}
