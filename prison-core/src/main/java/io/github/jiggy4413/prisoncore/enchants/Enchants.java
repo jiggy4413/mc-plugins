@@ -126,6 +126,12 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
             }
             for (String a : appliesTo) {
                 String want = a.toUpperCase(Locale.ROOT);
+                if (want.equals("SPEAR")) {
+                    if (Spears.isSpear(item)) {
+                        return true;              // PrisonCore's craftable spears (spears.yml)
+                    }
+                    continue;
+                }
                 // exact type, or the end of one: SWORD = any *_SWORD, but BOW isn't CROSSBOW and AXE isn't PICKAXE
                 if (type.equals(want) || type.endsWith("_" + want)) {
                     return true;

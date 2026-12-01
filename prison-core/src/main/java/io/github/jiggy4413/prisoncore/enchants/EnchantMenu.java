@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -64,6 +65,9 @@ public final class EnchantMenu implements InventoryHolder {
         if (Enchants.category(item) != Enchants.Category.SWORD) {
             return null;
         }
+        if (Spears.isSpear(item)) {
+            return "spear";
+        }
         String t = item.getType().name();
         if (t.equals("BOW") || t.equals("CROSSBOW")) {
             return "bow";
@@ -82,6 +86,7 @@ public final class EnchantMenu implements InventoryHolder {
 
     private static String kindName(String kind) {
         if ("bow".equals(kind)) return "Bow";
+        if ("spear".equals(kind)) return "Spear";
         if ("trident".equals(kind)) return "Trident";
         if ("rod".equals(kind)) return "Fishing Rod";
         if ("shield".equals(kind)) return "Shield";
@@ -174,16 +179,24 @@ public final class EnchantMenu implements InventoryHolder {
         actions.put(22, weaponPage("sword", "&cHold the sword, axe or scythe you want to upgrade."));
 
         Object[][] extra = {
-                {28, Material.BOW, "&a&lBow Enchants", "bow", "bow or crossbow", "&cHold the bow you want to upgrade."},
-                {30, Material.TRIDENT, "&3&lTrident Enchants", "trident", "trident", "&cHold the trident you want to upgrade."},
+                {29, Material.BOW, "&a&lBow Enchants", "bow", "bow or crossbow", "&cHold the bow you want to upgrade."},
+                {30, Material.IRON_SWORD, "&6&lSpear Enchants", "spear", "spear", "&cHold the spear you want to upgrade."},
+                {31, Material.TRIDENT, "&3&lTrident Enchants", "trident", "trident", "&cHold the trident you want to upgrade."},
                 {32, Material.FISHING_ROD, "&9&lFishing Rod Enchants", "rod", "fishing rod", "&cHold the fishing rod you want to upgrade."},
-                {34, Material.SHIELD, "&7&lShield Enchants", "shield", "shield", "&cHold the shield you want to upgrade."}};
+                {33, Material.SHIELD, "&7&lShield Enchants", "shield", "shield", "&cHold the shield you want to upgrade."}};
         for (Object[] b : extra) {
             String k = (String) b[3];
             inventory.setItem((Integer) b[0], icon((Material) b[1], (String) b[2],
                     lines("&7Spend &cPvP Points &7on the", "&7" + b[4] + " in your hand.", "",
                             k.equals(heldKind) ? "&aClick to upgrade" : "&cHold a " + b[4] + " to upgrade it")));
             actions.put((Integer) b[0], weaponPage(k, (String) b[5]));
+            if (k.equals("spear")) {                       // show the spear's own look from the resource pack
+                ItemStack sp = inventory.getItem((Integer) b[0]);
+                ItemMeta sm = sp.getItemMeta();
+                sm.setItemModel(NamespacedKey.fromString("classicprison:iron_spear"));
+                sp.setItemMeta(sm);
+                inventory.setItem((Integer) b[0], sp);
+            }
         }
 
         inventory.setItem(24, icon(Material.NETHERITE_CHESTPLATE, "&b&lArmor Enchants",

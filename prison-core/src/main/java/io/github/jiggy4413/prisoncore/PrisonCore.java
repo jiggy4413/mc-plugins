@@ -65,6 +65,7 @@ public final class PrisonCore extends JavaPlugin {
     private io.github.jiggy4413.prisoncore.enchants.DamageTooltip damageTooltip;
     private io.github.jiggy4413.prisoncore.cosmetics.Cosmetics cosmetics;
     private io.github.jiggy4413.prisoncore.soulbound.Soulbound soulbound;
+    private io.github.jiggy4413.prisoncore.enchants.Spears spears;
     private io.github.jiggy4413.prisoncore.chat.ChatGuard chatGuard;
     private io.github.jiggy4413.prisoncore.blackmarket.BlackMarket blackMarket;
     private io.github.jiggy4413.prisoncore.enchants.ItemsMenu itemsMenu;
@@ -182,6 +183,12 @@ public final class PrisonCore extends JavaPlugin {
         });
         specialItems = new io.github.jiggy4413.prisoncore.enchants.SpecialItems(this, enchants);
         specialItems.load();
+        spears = new io.github.jiggy4413.prisoncore.enchants.Spears(this, enchants);
+        String spearsProblem = spears.load();
+        if (spearsProblem != null) {
+            getLogger().warning(spearsProblem);
+        }
+        getServer().getPluginManager().registerEvents(spears, this);
         io.github.jiggy4413.prisoncore.enchants.ItemsMenu itemsMenuTmp =
                 new io.github.jiggy4413.prisoncore.enchants.ItemsMenu(specialItems, cosmetics, soulbound);
         getServer().getPluginManager().registerEvents(itemsMenuTmp, this);
@@ -490,6 +497,42 @@ public final class PrisonCore extends JavaPlugin {
             return true;
         }
 
+        // /prisoncore spear <player> <tier> [amount]
+        if (args.length > 0 && args[0].equalsIgnoreCase("spear")) {
+            if (!sender.hasPermission("prisoncore.admin")) {
+                sender.sendMessage(ChatColor.RED + "You don't have permission.");
+                return true;
+            }
+            if (args.length < 3) {
+                sender.sendMessage(ChatColor.RED + "Usage: /prisoncore spear <player> <tier> [amount]  (tiers: "
+                        + String.join(", ", spears.tierIds()) + ")");
+                return true;
+            }
+            Player target = getServer().getPlayerExact(args[1]);
+            if (target == null) {
+                sender.sendMessage(ChatColor.RED + args[1] + " isn't online.");
+                return true;
+            }
+            org.bukkit.inventory.ItemStack spear = spears.create(args[2]);
+            if (spear == null) {
+                sender.sendMessage(ChatColor.RED + "No spear tier '" + args[2] + "'. Tiers: " + String.join(", ", spears.tierIds()));
+                return true;
+            }
+            int amount = 1;
+            try {
+                amount = args.length > 3 ? Math.max(1, Math.min(64, Integer.parseInt(args[3]))) : 1;
+            } catch (NumberFormatException ignored) {
+                // keep 1
+            }
+            for (int i = 0; i < amount; i++) {
+                for (org.bukkit.inventory.ItemStack left : target.getInventory().addItem(spear.clone()).values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), left);
+                }
+            }
+            sender.sendMessage(ChatColor.GREEN + "Gave " + target.getName() + " " + amount + "x " + args[2].toLowerCase() + " spear.");
+            return true;
+        }
+
         // /prisoncore blackmarket <player> | stock | reroll (the Black Market NPC runs it from the console)
         if (args.length > 0 && args[0].equalsIgnoreCase("blackmarket")) {
             blackMarket.command(sender, args);
@@ -570,6 +613,10 @@ public final class PrisonCore extends JavaPlugin {
                 if (itemsProblem != null) {
                     sender.sendMessage(ChatColor.RED + itemsProblem);
                 }
+                String spearsProblem = spears.load();
+                if (spearsProblem != null) {
+                    sender.sendMessage(ChatColor.RED + spearsProblem);
+                }
                 if (enchantsProblem != null) {
                     sender.sendMessage(ChatColor.RED + enchantsProblem);
                 }
@@ -618,7 +665,7 @@ public final class PrisonCore extends JavaPlugin {
         }
         List<String> options = command.getName().equalsIgnoreCase("prisonranks")
                 ? Arrays.asList("ranks", "prestiges")
-                : (sender.hasPermission("prisoncore.admin") ? Arrays.asList("reload", "give", "items", "sellall", "cosmetic", "soulbound", "blackmarket", "debug") : Collections.<String>emptyList());
+                : (sender.hasPermission("prisoncore.admin") ? Arrays.asList("reload", "give", "items", "sellall", "cosmetic", "soulbound", "blackmarket", "spear", "debug") : Collections.<String>emptyList());
         List<String> out = new ArrayList<String>();
         for (String o : options) {
             if (o.startsWith(args[0].toLowerCase())) {

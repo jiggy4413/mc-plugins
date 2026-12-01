@@ -62,6 +62,7 @@ _spec = importlib.util.spec_from_file_location('blackmarket_armor', os.path.join
 BM = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(BM)   # Black Market sets: Warden, Sewer Rat, Hazmat
 os.chdir(cwd)
 import blackmarket_weapons as BW  # noqa: E402   Warden Baton, Rat Claw, Radioactive Sword
+import spears as SP  # noqa: E402   craftable spears (PrisonCore spears.yml), wooden ... netherite
 
 SETS = ['winter', 'goldwinter', 'aurora', 'goldaurora', 'thornheart', 'goldthornheart', 'cupid', 'goldcupid',
         'agamemnon', 'goldagamemnon', 'hercules', 'goldhercules', 'tidecaller',
@@ -869,6 +870,10 @@ def myth_tool(name, img, kind):
 # Black Market weapons (netherite swords, look only)
 for _bid, _name, _fn in BW.ALL:
     myth_tool(_bid, _fn().image(), 'sword')
+
+# Craftable spears (PrisonCore spears.yml): item-model classicprison:<tier>_spear
+for _t in SP.ALL:
+    myth_tool(_t + '_spear', SP.spear(_t).image(), 'spear')
 
 for prefix, mod in (('agamemnon', MA), ('hercules', MH)):
     for t in ('sword', 'axe', 'spear', 'scythe', 'pickaxe'):

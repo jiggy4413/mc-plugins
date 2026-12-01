@@ -1,0 +1,87 @@
+# ==============================================================================
+#  PrisonCore spears
+#  1.21.4 has no vanilla spear, so these are swords underneath (same damage as that tier's
+#  sword) with a spear look from the Classic Prison resource pack and a little extra reach.
+#  Crafted like the vanilla 1.21.11 spear:
+#        . . M        M = the tier's material (planks, cobblestone, copper, iron, gold, diamond)
+#        . S .        S = stick
+#        S . .
+#  Netherite: put a diamond spear in a smithing table with a netherite upgrade template and
+#  a netherite ingot (enchants and name are kept).
+#  Lunge (enchants.yml, sword section) only goes on these spears.
+#  Apply changes with /prisoncore reload.
+# ==============================================================================
+
+# false = no spear recipes at all
+enabled: true
+
+# extra reach (blocks) while holding a spear. Players normally reach 3 blocks.
+reach-bonus: 0.5
+
+# Each tier:
+#   name         the spear's name
+#   base         the item underneath (decides repairs and how it counts in other plugins)
+#   ingredient   the material in the recipe; "#tag" = any item in that Minecraft item tag.
+#                Leave it out for tiers that only come from smithing (netherite).
+#   item-model   the look in the resource pack
+#   damage       attack damage (hearts x2)
+#   speed        attack speed (swords are 1.6)
+#   durability   uses before it breaks (0 = the base item's own)
+#   upgrades-to  which tier a smithing table turns it into
+tiers:
+  wooden:
+    name: "Wooden Spear"
+    base: WOODEN_SWORD
+    ingredient: "#planks"
+    item-model: "classicprison:wooden_spear"
+    damage: 4
+    speed: 1.4
+    durability: 59
+  stone:
+    name: "Stone Spear"
+    base: STONE_SWORD
+    ingredient: "#stone_tool_materials"
+    item-model: "classicprison:stone_spear"
+    damage: 5
+    speed: 1.4
+    durability: 131
+  copper:
+    name: "Copper Spear"
+    base: STONE_SWORD
+    ingredient: COPPER_INGOT
+    item-model: "classicprison:copper_spear"
+    damage: 5
+    speed: 1.4
+    durability: 190
+  iron:
+    name: "Iron Spear"
+    base: IRON_SWORD
+    ingredient: IRON_INGOT
+    item-model: "classicprison:iron_spear"
+    damage: 6
+    speed: 1.4
+    durability: 250
+  golden:
+    name: "Golden Spear"
+    base: GOLDEN_SWORD
+    ingredient: GOLD_INGOT
+    item-model: "classicprison:golden_spear"
+    damage: 4
+    speed: 1.4
+    durability: 32
+  diamond:
+    name: "Diamond Spear"
+    base: DIAMOND_SWORD
+    ingredient: DIAMOND
+    item-model: "classicprison:diamond_spear"
+    damage: 7
+    speed: 1.4
+    durability: 1561
+    upgrades-to: netherite
+  netherite:
+    name: "Netherite Spear"
+    base: NETHERITE_SWORD
+    item-model: "classicprison:netherite_spear"
+    damage: 8
+    speed: 1.4
+    durability: 2031
