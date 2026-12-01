@@ -922,7 +922,8 @@ def armor_glint(size=128):
             px[x, y] = (int(min(255, 190 * k + 40)), int(min(255, 105 * k + 30)), 255, 255)
     return img
 
-armor_glint().save(p('assets', 'minecraft', 'textures', 'misc', 'enchanted_glint_armor.png'))
+# Not used since the move to 1.21.11 (owner wants vanilla glint everywhere): keep the vanilla armor glint.
+# armor_glint().save(p('assets', 'minecraft', 'textures', 'misc', 'enchanted_glint_armor.png'))
 
 # ---------------------------------------------------------------- pack.mcmeta, icon, zip
 # One pack for 1.21.4 (format 46) through 1.21.11 (format 75). 1.21.9+ reads min_format/max_format; older

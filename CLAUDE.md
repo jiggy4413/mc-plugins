@@ -26,6 +26,13 @@ the "Latest build" release. See README.md for commands and setup.
   prices (Lure 500/1000/2000, Luck of the Sea 1000/2500/5000); the shared unbreaking/mending no longer include
   FISHING_ROD. redrawLore skips vanilla defs that don't fit the item, so two entries for one vanilla enchant don't
   give two lore lines.
+  2.22.2: Lunge cooldown (default 10 s, enchants.yml enchant-settings.lunge.cooldown-seconds / show-cooldown).
+  Vanilla runs Lunge, so `LungeCooldown.java` writes a data pack world/datapacks/prisoncore-lunge (format 94):
+  minecraft:lunge = vanilla + entity_scores requirement (prisoncore_lunge <= 0) + run_function prisoncore:lunge_used
+  (sets the score to the cooldown ticks); a tick function counts scores down. Enchantments only load at startup, so a
+  cooldown change needs a restart. The plugin shows an ender-pearl style cooldown on all *_SPEAR items when a score
+  jumps up (setCooldown, which also pauses the right-click charge). Resource pack: custom armor glint removed
+  (owner wants vanilla glint on 1.21.11).
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is

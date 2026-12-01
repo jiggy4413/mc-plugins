@@ -65,6 +65,13 @@ messages:
 
 # Extra settings for some prison enchants.
 enchant-settings:
+  lunge:
+    # cooldown after a Lunge dash, like an ender pearl (0 = no cooldown). PrisonCore writes this into a small
+    # data pack (world/datapacks/prisoncore-lunge); after changing it, restart the server.
+    cooldown-seconds: 10
+    # show the cooldown on the player's spears like an ender pearl's (it also pauses the spear's
+    # right-click charge attack for that time). false = no overlay, the dash is still on cooldown.
+    show-cooldown: true
   blizzard:
     # how long a blizzard lasts, and how much every mined block drops during it
     seconds: 5

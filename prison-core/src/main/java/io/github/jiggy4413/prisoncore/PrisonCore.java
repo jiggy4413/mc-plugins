@@ -65,6 +65,7 @@ public final class PrisonCore extends JavaPlugin {
     private io.github.jiggy4413.prisoncore.enchants.DamageTooltip damageTooltip;
     private io.github.jiggy4413.prisoncore.cosmetics.Cosmetics cosmetics;
     private io.github.jiggy4413.prisoncore.soulbound.Soulbound soulbound;
+    private io.github.jiggy4413.prisoncore.enchants.LungeCooldown lungeCooldown;
     private io.github.jiggy4413.prisoncore.chat.ChatGuard chatGuard;
     private io.github.jiggy4413.prisoncore.blackmarket.BlackMarket blackMarket;
     private io.github.jiggy4413.prisoncore.enchants.ItemsMenu itemsMenu;
@@ -149,6 +150,12 @@ public final class PrisonCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(enchantEffects, this);
         getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.enchants.WeaponEnchants(enchants), this);
         getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.enchants.MythEnchants(enchants, mines), this);
+        lungeCooldown = new io.github.jiggy4413.prisoncore.enchants.LungeCooldown(this, enchants);
+        String lungeNote = lungeCooldown.install();
+        if (lungeNote != null) {
+            getLogger().warning(lungeNote);
+        }
+        lungeCooldown.start();
         enchantEffects.start();
         cosmetics = new io.github.jiggy4413.prisoncore.cosmetics.Cosmetics(this);
         cosmetics.load();
@@ -285,6 +292,9 @@ public final class PrisonCore extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (lungeCooldown != null) {
+            lungeCooldown.stop();
+        }
         if (blackMarket != null) {
             blackMarket.stop();
         }
@@ -551,6 +561,10 @@ public final class PrisonCore extends JavaPlugin {
                     sender.sendMessage(ChatColor.RED + storeProblem);
                 }
                 String enchantsProblem = enchants.load();
+                String lungeNote = lungeCooldown.install();
+                if (lungeNote != null) {
+                    sender.sendMessage(ChatColor.YELLOW + lungeNote);
+                }
                 cosmetics.load();
                 String soulProblem = soulbound.load();
                 if (soulProblem != null) {
