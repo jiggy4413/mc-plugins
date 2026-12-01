@@ -235,7 +235,7 @@ def warden_helmet3d(dy=0):
         if f == 'top' and abs(u - fw / 2) < 1: return PLL + (255,)                  # centre ridge
         return (PLL if v == 0 and f != 'top' else (PL if (u + v) % 9 else PLD)) + (255,)
     Q += solid(-4.6, 29.4 + dy, -4.6, 9.2, 3.6, 9.2, lambda f, u, v, fw, fh: None if f == 'bottom' else shell(f, u, v, fw, fh))
-    Q += solid(-4.6, 24.4 + dy, -2.0, 9.2, 5.2, 6.6, lambda f, u, v, fw, fh: None if f in ('bottom', 'front', 'top') else shell(f, u, v, fw, fh))
+    Q += solid(-4.6, 23.9 + dy, -4.6, 9.2, 5.5, 9.2, lambda f, u, v, fw, fh: None if f in ('bottom', 'front', 'top') else shell(f, u, v, fw, fh))
     Q += solid(-0.5, 33.0 + dy, -4.4, 1.0, 0.5, 8.8, flat(PLL))                    # top ridge
     def visor(f, u, v, fw, fh):
         if f != 'front':
@@ -243,7 +243,7 @@ def warden_helmet3d(dy=0):
         if abs((u - v * 0.7) - fw * 0.35) < 0.8 or abs((u - v * 0.7) - fw * 0.55) < 0.4:   # reflections
             return (120, 150, 190, 255)
         return ((22, 30, 48) if v < fh * 0.5 else (14, 20, 34)) + (255,)
-    Q += solid(-4.9, 24.6 + dy, -5.3, 9.8, 5.0, 0.7, visor)                        # visor over the face
+    Q += solid(-4.9, 23.9 + dy, -5.3, 9.8, 5.5, 0.7, visor)                        # visor over the face
     Q += solid(-4.9, 29.4 + dy, -5.1, 9.8, 0.6, 0.6, flat(PLD))                    # visor hinge band
     Q += solid(-0.7, 30.6 + dy, -4.9, 1.4, 1.4, 0.4, flat(GD))                     # gold star
     Q += solid(-1.5, 31.0 + dy, -4.85, 3.0, 0.6, 0.3, flat(GD))
@@ -371,7 +371,7 @@ def rat_helmet3d(dy=0):
             if v >= fh - 6 and abs(u - (fw - 1) / 2) < fw * 0.32:
                 return fur_px(u, v, fw, fh, BELLY, 2, 330, False)    # pale cheeks and chin
         return furc(f, u, v, fw, fh, 3, 301)
-    Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.6, 9.4, face)                     # the whole head, face covered
+    Q += solid(-4.7, 23.9 + dy, -4.7, 9.4, 9.1, 9.4, face)                     # the whole head, face covered
     Q += solid(-2.6, 25.2 + dy, -7.6, 5.2, 3.4, 2.9, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 3, 302))   # snout
     Q += solid(-1.7, 25.6 + dy, -9.4, 3.4, 2.4, 1.8, lambda f, u, v, fw, fh: furc(f, u, v, fw, fh, 4, 303))   # snout tip
     Q += solid(-0.9, 26.9 + dy, -9.9, 1.8, 1.2, 0.6,
@@ -523,7 +523,7 @@ def hazmat_helmet3d(dy=0):
     a twin pair of filter cartridges on the cheeks and a speaking diaphragm in the middle"""
     Q = []
     hood = lambda f, u, v, fw, fh: suit_px(u, v, fw, fh, 170 + fw, 3 if f == 'top' else 2)
-    Q += solid(-4.7, 24.4 + dy, -4.7, 9.4, 8.8, 9.4, lambda f, u, v, fw, fh: None if f == 'front' else hood(f, u, v, fw, fh))
+    Q += solid(-4.7, 23.9 + dy, -4.7, 9.4, 9.3, 9.4, hood)            # every face, so nothing is open above the mask
     def mask(f, u, v, fw, fh):
         if f != 'front':
             return noise(RUB[1], u, v, 180, 1)
@@ -537,7 +537,7 @@ def hazmat_helmet3d(dy=0):
                 g = GLASS[3]                                     # reflections
             return g + (255,)
         return noise(RUB[2] if v == bot + 1 else RUB[1], u, v, 182, 1)
-    Q += solid(-4.9, 24.6 + dy, -5.0, 9.8, 7.6, 0.6, mask)                      # the mask over the face
+    Q += solid(-4.9, 24.0 + dy, -5.0, 9.8, 8.2, 0.6, mask)                      # the mask over the face
     def cartridge(f, u, v, fw, fh):
         if f == 'front':
             d = math.hypot(u - (fw - 1) / 2, v - (fh - 1) / 2)
