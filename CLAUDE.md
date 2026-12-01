@@ -33,6 +33,7 @@ the "Latest build" release. See README.md for commands and setup.
   cooldown change needs a restart. The plugin shows an ender-pearl style cooldown on all *_SPEAR items when a score
   jumps up (setCooldown, which also pauses the right-click charge). Resource pack: custom armor glint removed
   (owner wants vanilla glint on 1.21.11).
+  2.22.3: jabbing with a Lunge spear during the cooldown sends `cooldown-message` (&c, {time} = seconds left), max 1/s.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is

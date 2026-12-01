@@ -28,7 +28,7 @@ import org.bukkit.scoreboard.Objective;
  * This class keeps that pack's cooldown in step with enchants.yml (enchant-settings.lunge.cooldown-seconds) and shows
  * the cooldown on the player's spears like an ender pearl's.
  */
-public final class LungeCooldown {
+public final class LungeCooldown implements org.bukkit.event.Listener {
 
     static final String OBJECTIVE = "prisoncore_lunge";
     private static final String PACK = "prisoncore-lunge";
@@ -38,6 +38,7 @@ public final class LungeCooldown {
     private final JavaPlugin plugin;
     private final Enchants enchants;
     private final Map<UUID, Integer> last = new HashMap<UUID, Integer>();
+    private final Map<UUID, Long> lastMessage = new HashMap<UUID, Long>();
     private BukkitTask task;
 
     public LungeCooldown(JavaPlugin plugin, Enchants enchants) {
@@ -181,11 +182,51 @@ public final class LungeCooldown {
         }, 1L, 1L);
     }
 
+    /** A jab while Lunge is cooling down: tell the player how long is left (like an ender pearl message). */
+    @org.bukkit.event.EventHandler(ignoreCancelled = true)
+    public void onSwing(org.bukkit.event.player.PlayerAnimationEvent event) {
+        if (event.getAnimationType() != org.bukkit.event.player.PlayerAnimationType.ARM_SWING) {
+            return;
+        }
+        Player p = event.getPlayer();
+        org.bukkit.inventory.ItemStack hand = p.getInventory().getItemInMainHand();
+        if (!hand.getType().name().endsWith("_SPEAR")) {
+            return;
+        }
+        org.bukkit.enchantments.Enchantment lunge =
+                org.bukkit.Registry.ENCHANTMENT.get(org.bukkit.NamespacedKey.minecraft("lunge"));
+        if (lunge == null || hand.getEnchantmentLevel(lunge) <= 0) {
+            return;
+        }
+        Objective o = Bukkit.getScoreboardManager().getMainScoreboard().getObjective(OBJECTIVE);
+        if (o == null || !o.getScore(p.getName()).isScoreSet()) {
+            return;
+        }
+        int left = o.getScore(p.getName()).getScore();
+        if (left <= 0) {
+            return;
+        }
+        String msg = enchants.config().getString("enchant-settings.lunge.cooldown-message",
+                "&cYou must wait {time} seconds before using Lunge again.");
+        if (msg == null || msg.isEmpty() || msg.equalsIgnoreCase("none")) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        Long before = lastMessage.get(p.getUniqueId());
+        if (before != null && now - before < 1000) {
+            return;                                       // at most one message a second while spam-clicking
+        }
+        lastMessage.put(p.getUniqueId(), now);
+        String time = String.valueOf((left + 19) / 20);  // whole seconds, rounded up
+        p.sendMessage(io.github.jiggy4413.prisoncore.util.Text.color(p, msg.replace("{time}", time)));
+    }
+
     public void stop() {
         if (task != null) {
             task.cancel();
             task = null;
         }
         last.clear();
+        lastMessage.clear();
     }
 }

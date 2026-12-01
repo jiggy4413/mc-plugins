@@ -69,6 +69,8 @@ enchant-settings:
     # show the cooldown on the player's spears like an ender pearl's (it also pauses the spear's
     # right-click charge attack for that time). false = no overlay, the dash is still on cooldown.
     show-cooldown: true
+    # sent when a player jabs while Lunge is still cooling down ({time} = seconds left, "none" = no message)
+    cooldown-message: "&cYou must wait {time} seconds before using Lunge again."
   blizzard:
     # how long a blizzard lasts, and how much every mined block drops during it
     seconds: 5

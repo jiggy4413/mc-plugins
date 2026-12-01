@@ -156,6 +156,7 @@ public final class PrisonCore extends JavaPlugin {
             getLogger().warning(lungeNote);
         }
         lungeCooldown.start();
+        getServer().getPluginManager().registerEvents(lungeCooldown, this);
         enchantEffects.start();
         cosmetics = new io.github.jiggy4413.prisoncore.cosmetics.Cosmetics(this);
         cosmetics.load();
