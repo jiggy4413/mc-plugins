@@ -193,6 +193,17 @@ public final class PrisonCore extends JavaPlugin {
         }
         getServer().getPluginManager().registerEvents(blackMarket, this);
         blackMarket.start();
+        getCommand("blackmarket").setExecutor(new org.bukkit.command.CommandExecutor() {
+            @Override
+            public boolean onCommand(CommandSender sender, org.bukkit.command.Command command, String label, String[] args) {
+                if (!(sender instanceof org.bukkit.entity.Player)) {
+                    sender.sendMessage("Players only. From the console use /prisoncore blackmarket <player>.");
+                    return true;
+                }
+                blackMarket.open((org.bukkit.entity.Player) sender);
+                return true;
+            }
+        });
         totemDebug = new io.github.jiggy4413.prisoncore.debug.TotemDebug(this);
         getServer().getPluginManager().registerEvents(totemDebug, this);
         autoMine = new io.github.jiggy4413.prisoncore.auto.AutoMine(this);

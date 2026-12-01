@@ -82,6 +82,11 @@ commands:
     usage: /clearchat
     aliases: [cc, chatclear]
     permission: prisoncore.chat.clearchat
+  blackmarket:
+    description: Opens the Black Market.
+    usage: /blackmarket
+    aliases: [bm]
+    permission: prisoncore.blackmarket.use
   prisonranks:
     description: Opens the ranks menu.
     usage: /prisonranks [prestiges]
@@ -129,6 +134,9 @@ permissions:
     default: true
   prisoncore.cosmetics:
     description: Open the /cosmetics menu and wear unlocked cosmetics.
+    default: true
+  prisoncore.blackmarket.use:
+    description: Open the Black Market with /blackmarket or /bm.
     default: true
   prisoncore.chat.mutechat:
     description: Use /mutechat.

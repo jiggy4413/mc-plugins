@@ -103,7 +103,7 @@ the "Latest build" release. See README.md for commands and setup.
   link + server IP blocker with an allow list, /mutechat, /clearchat, light anti-spam, same checks on /msg etc.
   Colors/format stay with EssentialsX Chat; single-player mutes stay with Essentials /mute.
 - Black Market (PrisonCore 2.16.0, `blackmarket/BlackMarket.java`, `blackmarket.yml`): `/warp blackmarket` NPC runs
-  `prisoncore blackmarket <p>` from the console. 7 items a day from a weighted pool (same picks all day, even after
+  `prisoncore blackmarket <p>` from the console; players can also use /blackmarket or /bm (2.17.1, permission prisoncore.blackmarket.use, default true). 7 items a day from a weighted pool (same picks all day, even after
   a restart; `reroll` picks again), daily reset 00:00 America/Chicago, price per item in tokens OR money (Vault),
   per-player limit per day. Pool entries: items.yml id, soulbound-scroll, a material, or console commands + display.
   Pool groups (`groups: {scrolls: 2}`): at most 2 of the 3 Soulbound Scroll deals on one day. No crate items in
