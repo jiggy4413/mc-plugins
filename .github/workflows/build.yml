@@ -5,7 +5,7 @@ name: Build plugins
 
 on:
   push:
-    branches: [ main, paper-1.21 ]
+    branches: [ main, paper-1.21, paper-1.21.11 ]
   pull_request:
   workflow_dispatch:
 
@@ -60,5 +60,18 @@ jobs:
           gh release create latest-1.21 */target/*.jar \
             --title "Latest build (Paper 1.21.4)" \
             --notes "Paper 1.21.4 / Java 21 build from commit ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA" \
+            --prerelease
+
+      # On pushes to paper-1.21.11, publish the Paper 1.21.11 jars as their own pre-release
+      - name: Publish 1.21.11 release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/paper-1.21.11'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest-1.21.11 --cleanup-tag --yes || true
+          gh release create latest-1.21.11 */target/*.jar \
+            --title "Latest build (Paper 1.21.11)" \
+            --notes "Paper 1.21.11 / Java 21 build from commit ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA" \
             --prerelease
