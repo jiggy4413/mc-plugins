@@ -63,16 +63,10 @@ the "Latest build" release. See README.md for commands and setup.
   (infinity/mending, riptide/loyalty/channeling). The owner's "spears" are netherite swords, so sword enchants.
   2.19.1: the main page has separate Sword / Bow (+crossbow) / Trident / Fishing Rod / Shield buttons (row 4,
   see Spears for the current slots), each opening only for its own item type (`EnchantMenu.kind()`); the owner wanted own pages.
-- Spears (PrisonCore 2.20.0, `enchants/Spears.java`, `spears.yml`): 1.21.4 has no vanilla spear, so the owner wanted
-  craftable ones: wooden/stone/copper/iron/golden/diamond (vanilla 1.21.11 recipe: material top-right, stick middle,
-  stick bottom-left) + netherite by smithing a diamond spear. Sword-based (WOODEN_SWORD..NETHERITE_SWORD, copper on
-  STONE_SWORD), tagged with PDC `prisoncore:spear` = tier, item-model `classicprison:<tier>_spear`, sword damage,
-  1.4 speed, +0.5 reach, vanilla durability. Tridents stay vanilla and (2.20.1) are no longer in the Enchanter. Lunge (sword section, `only-for: [SPEAR]`):
-  on hit dashes forward 0.458/0.916/1.374 blocks/tick, 1 hunger per level, min food 6, not in water/vehicle/gliding,
-  0.5 s cooldown. 2.20.1: the Spear page replaced the Trident page (row 4: Bow 28, Spear 30, Rod 32, Shield 34); trident
-  enchants removed from enchants.yml.
-  `/prisoncore spear <player> <tier> [amount]`. Art: `concepts/weapons/spears.py` (2.20.1: 16x16 vanilla tool style, vanilla stick/tool colours, `item/handheld`),
-  sheet `concepts/spears.png`; PNGs in `resource-pack/vanilla-spears/` (git-ignored, e.g. Mojang's own) override them.
+- Fake spears removed (PrisonCore 2.20.2): 2.20.0-2.20.1 had sword-based craftable spears + a faked Lunge; the owner
+  found them not good enough (look, hold, Lunge) and removed them with all their enchants. Plan: update the server to
+  1.21.11+ for real vanilla spears/Lunge instead. Tridents are also out of the Enchanter (2.20.1); weapon row is now
+  Bow 29, Fishing Rod 31, Shield 33.
 - Custom weapon enchants (rule from the server owner): every weapon enchant has 5 levels. Regular crate
   weapons roll level I-IV at random each time they're given (items.yml `enchants: {id: {1: 40, 2: 30, 3: 20,
   4: 10}}`, like the frost weapons); gold versions always get level V.

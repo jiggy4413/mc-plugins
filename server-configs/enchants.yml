@@ -1,7 +1,7 @@
 # ==============================================================================
 #  PrisonCore enchants
 #  Players open the menu by right-clicking an enchanting table, or with /enchanter.
-#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, spear, bow,
+#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, bow,
 #  fishing rod, shield) and armor enchants cost PvP points
 #  (1 per kill). Apply changes with /prisoncore reload.
 #
@@ -15,8 +15,7 @@
 #                  % increase per level.)
 #    strength      for prison enchants: how strong each level is, level 1 first (see each
 #                  description). Use "per-level: 2" instead for the same increase every level.
-#    only-for      limit to some items, e.g. [BOOTS], [BOW], [FISHING_ROD], [SHIELD],
-#                  [SPEAR] (the craftable spears from spears.yml)
+#    only-for      limit to some items, e.g. [BOOTS], [BOW], [FISHING_ROD], [SHIELD]
 #    conflicts     enchants it can't be on the same item with, e.g. infinity: conflicts: [mending]
 #    in-menu       false = crate-only: not sold in the Enchanter, only added by staff with
 #                  /enchanter apply <enchant> <level> (for crate rewards). Its levels come from
@@ -63,13 +62,6 @@ messages:
 
 # Extra settings for some prison enchants.
 enchant-settings:
-  lunge:
-    # no dash below this much food (6 = 3 drumsticks)
-    min-food: 6
-    # hunger points used per Lunge level on each dash
-    hunger-per-level: 1
-    # a player can dash at most once every this many seconds
-    cooldown-seconds: 0.5
   blizzard:
     # how long a blizzard lasts, and how much every mined block drops during it
     seconds: 5
@@ -528,22 +520,6 @@ enchants:
         - 3          # level 1
         - 6          # level 2
         - 9          # level 3
-
-    # ---- Spear (the craftable spears from spears.yml) ----
-    lunge:
-      name: Lunge
-      only-for: [SPEAR]
-      # dash speed when you hit (blocks per tick), like vanilla Lunge I / II / III
-      strength:
-        - 0.458      # level 1
-        - 0.916      # level 2
-        - 1.374      # level 3
-      icon: FEATHER
-      description: ["Hitting with your spear dashes you", "forward. Costs 1 hunger per level.", "Not in water, on a mount or gliding."]
-      costs:
-        - 10         # level 1
-        - 20         # level 2
-        - 40         # level 3
 
     # ---- All weapons, fishing rods and shields ----
     unbreaking:

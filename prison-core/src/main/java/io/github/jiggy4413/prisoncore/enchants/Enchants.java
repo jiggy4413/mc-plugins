@@ -126,12 +126,6 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
             }
             for (String a : appliesTo) {
                 String want = a.toUpperCase(Locale.ROOT);
-                if (want.equals("SPEAR")) {
-                    if (Spears.isSpear(item)) {
-                        return true;              // PrisonCore's craftable spears (spears.yml)
-                    }
-                    continue;
-                }
                 // exact type, or the end of one: SWORD = any *_SWORD, but BOW isn't CROSSBOW and AXE isn't PICKAXE
                 if (type.equals(want) || type.endsWith("_" + want)) {
                     return true;
@@ -321,7 +315,7 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         if (t.endsWith("_PICKAXE")) {
             return Category.PICKAXE;
         }
-        // axes, hoes (scythes), spears (swords underneath), bows and fishing rods use the weapon (sword) enchants
+        // axes, hoes (scythes), bows and fishing rods use the weapon (sword) enchants
         // shields too, but only enchants that name SHIELD in only-for go on them (see Def.fits)
         if (t.endsWith("_SWORD") || t.endsWith("_AXE") || t.endsWith("_HOE") || t.equals("BOW") || t.equals("CROSSBOW")
                 || t.equals("FISHING_ROD") || t.equals("SHIELD")) {

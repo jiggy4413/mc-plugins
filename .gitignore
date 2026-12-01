@@ -13,5 +13,3 @@ Thumbs.db
 # Local test server, if you make one
 run/
 
-# Mojang textures dropped in locally (see resource-pack/vanilla-spears/README.md)
-resource-pack/vanilla-spears/*.png

@@ -91,7 +91,6 @@ lines:
   - {command: "/prisoncore give <player> <item> [amount]", description: "Give a special item", permission: prisoncore.admin}
   - {command: "/prisoncore items", description: "List the special item names", permission: prisoncore.admin}
   - {command: "/prisoncore soulbound <player> [amount]", description: "Give Soulbound Scrolls", permission: prisoncore.admin}
-  - {command: "/prisoncore spear <player> <tier>", description: "Give a spear (wooden ... netherite)", permission: prisoncore.admin}
   - {command: "/prisoncore cosmetic unlock <player> <id>", description: "Unlock a back bling (or lock)", permission: prisoncore.admin}
   - {command: "/prisoncore blackmarket stock", description: "Today's Black Market stock", permission: prisoncore.admin}
   - {command: "/prisoncore blackmarket reroll", description: "Pick new Black Market stock now", permission: prisoncore.admin}
