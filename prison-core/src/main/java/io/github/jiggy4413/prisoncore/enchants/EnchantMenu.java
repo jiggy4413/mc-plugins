@@ -19,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * The enchant menus: the main page (pickaxe, sword, armor and both balances), the armor page
+ * The enchant menus: the main page (pickaxe, sword, bow, trident, fishing rod, shield, armor and both balances), the armor page
  * (the four pieces the player is wearing) and an upgrade page for one item.
  * The item being upgraded is always the real one in the player's hand or armor slot.
  */
@@ -39,17 +39,53 @@ public final class EnchantMenu implements InventoryHolder {
     /** For ITEM pages: which slot holds the item (main hand, or an armor slot). */
     private final EquipmentSlot slot;
     private final Enchants.Category category;
+    /** For weapon-page items: which page (sword, bow, trident, rod, shield); null otherwise. */
+    private final String kind;
     private Inventory inventory;
     private final Map<Integer, Runnable> actions = new HashMap<Integer, Runnable>();
     private final Map<Integer, Enchants.Def> enchantAt = new HashMap<Integer, Enchants.Def>();
     private long lastClick;
 
     private EnchantMenu(Enchants enchants, Player player, Page page, EquipmentSlot slot, Enchants.Category category) {
+        this(enchants, player, page, slot, category, null);
+    }
+
+    private EnchantMenu(Enchants enchants, Player player, Page page, EquipmentSlot slot, Enchants.Category category, String kind) {
         this.enchants = enchants;
         this.player = player;
         this.page = page;
         this.slot = slot;
         this.category = category;
+        this.kind = kind;
+    }
+
+    /** Which weapon page an item belongs on: sword (swords, axes, scythes), bow (and crossbow), trident, rod, shield. */
+    static String kind(ItemStack item) {
+        if (Enchants.category(item) != Enchants.Category.SWORD) {
+            return null;
+        }
+        String t = item.getType().name();
+        if (t.equals("BOW") || t.equals("CROSSBOW")) {
+            return "bow";
+        }
+        if (t.equals("TRIDENT")) {
+            return "trident";
+        }
+        if (t.equals("FISHING_ROD")) {
+            return "rod";
+        }
+        if (t.equals("SHIELD")) {
+            return "shield";
+        }
+        return "sword";
+    }
+
+    private static String kindName(String kind) {
+        if ("bow".equals(kind)) return "Bow";
+        if ("trident".equals(kind)) return "Trident";
+        if ("rod".equals(kind)) return "Fishing Rod";
+        if ("shield".equals(kind)) return "Shield";
+        return "Sword";
     }
 
     @Override
@@ -83,7 +119,7 @@ public final class EnchantMenu implements InventoryHolder {
             title = c.getString("menu.armor-title", "<gradient:#FFAA00:#FFFF55>&lArmor</gradient>");
         } else {
             title = c.getString("menu.item-title", "<gradient:#FFAA00:#FFFF55>&lUpgrade {item}</gradient>")
-                    .replace("{item}", nice(category.name()));
+                    .replace("{item}", kind != null ? kindName(kind) : nice(category.name()));
         }
         inventory = Bukkit.createInventory(this, 45, Text.color(player, title));
         render();
@@ -104,7 +140,7 @@ public final class EnchantMenu implements InventoryHolder {
                         "", "&7Find tokens while mining.", "&7Spend them on pickaxe enchants.")));
         inventory.setItem(PVP_SLOT, icon(Material.NETHER_STAR, "&c&lPvP Points",
                 lines("&7Balance: &c" + Tokens.format(enchants.pvp().get(player.getUniqueId())),
-                        "", "&7Get 1 point for every kill.", "&7Spend them on sword and armor enchants.")));
+                        "", "&7Get 1 point for every kill.", "&7Spend them on weapon and armor enchants.")));
         inventory.setItem(CLOSE_SLOT, icon(Material.BARRIER, "&cClose", null));
         actions.put(CLOSE_SLOT, new Runnable() {
             @Override
@@ -131,10 +167,24 @@ public final class EnchantMenu implements InventoryHolder {
                         held == Enchants.Category.PICKAXE ? "&aClick to upgrade" : "&cHold a pickaxe to upgrade it")));
         actions.put(20, itemPage(EquipmentSlot.HAND, Enchants.Category.PICKAXE, "&cHold the pickaxe you want to upgrade."));
 
-        inventory.setItem(22, icon(Material.NETHERITE_SWORD, "&c&lWeapon Enchants",
-                lines("&7Spend &cPvP Points &7on the sword, axe,", "&7scythe, bow, trident, fishing rod", "&7or shield in your hand.", "",
-                        held == Enchants.Category.SWORD ? "&aClick to upgrade" : "&cHold a weapon to upgrade it")));
-        actions.put(22, itemPage(EquipmentSlot.HAND, Enchants.Category.SWORD, "&cHold the weapon, fishing rod or shield you want to upgrade."));
+        String heldKind = kind(hand);
+        inventory.setItem(22, icon(Material.NETHERITE_SWORD, "&c&lSword Enchants",
+                lines("&7Spend &cPvP Points &7on the sword,", "&7axe or scythe in your hand.", "",
+                        "sword".equals(heldKind) ? "&aClick to upgrade" : "&cHold a sword to upgrade it")));
+        actions.put(22, weaponPage("sword", "&cHold the sword, axe or scythe you want to upgrade."));
+
+        Object[][] extra = {
+                {28, Material.BOW, "&a&lBow Enchants", "bow", "bow or crossbow", "&cHold the bow you want to upgrade."},
+                {30, Material.TRIDENT, "&3&lTrident Enchants", "trident", "trident", "&cHold the trident you want to upgrade."},
+                {32, Material.FISHING_ROD, "&9&lFishing Rod Enchants", "rod", "fishing rod", "&cHold the fishing rod you want to upgrade."},
+                {34, Material.SHIELD, "&7&lShield Enchants", "shield", "shield", "&cHold the shield you want to upgrade."}};
+        for (Object[] b : extra) {
+            String k = (String) b[3];
+            inventory.setItem((Integer) b[0], icon((Material) b[1], (String) b[2],
+                    lines("&7Spend &cPvP Points &7on the", "&7" + b[4] + " in your hand.", "",
+                            k.equals(heldKind) ? "&aClick to upgrade" : "&cHold a " + b[4] + " to upgrade it")));
+            actions.put((Integer) b[0], weaponPage(k, (String) b[5]));
+        }
 
         inventory.setItem(24, icon(Material.NETHERITE_CHESTPLATE, "&b&lArmor Enchants",
                 lines("&7Spend &cPvP Points &7on the armor", "&7you're wearing.", "", "&aClick to choose a piece")));
@@ -256,10 +306,24 @@ public final class EnchantMenu implements InventoryHolder {
         };
     }
 
+    private Runnable weaponPage(final String k, final String missing) {
+        return new Runnable() {
+            @Override
+            public void run() {
+                if (!k.equals(kind(player.getInventory().getItemInMainHand()))) {
+                    player.sendMessage(Text.color(player, missing));
+                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    return;
+                }
+                openLater(new EnchantMenu(enchants, player, Page.ITEM, EquipmentSlot.HAND, Enchants.Category.SWORD, k));
+            }
+        };
+    }
+
     /** The real item being upgraded, or null if it's gone (then the menu goes back). */
     private ItemStack target() {
         ItemStack item = player.getInventory().getItem(slot);
-        if (Enchants.category(item) != category) {
+        if (Enchants.category(item) != category || (kind != null && !kind.equals(kind(item)))) {
             player.sendMessage(Text.color(player, "&cThat item isn't there anymore."));
             openLater(new EnchantMenu(enchants, player, Page.MAIN, null, null));
             return null;

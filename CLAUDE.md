@@ -61,6 +61,8 @@ the "Latest build" release. See README.md for commands and setup.
   Loyalty III, Riptide III, Channeling; fishing rod Lure III, Luck of the Sea III; Unbreaking/Mending on all of them
   incl. shields. `only-for` matches exactly (BOW isn't CROSSBOW). `conflicts:` blocks vanilla-incompatible combos
   (infinity/mending, riptide/loyalty/channeling). The owner's "spears" are netherite swords, so sword enchants.
+  2.19.1: the main page has separate Sword / Bow (+crossbow) / Trident / Fishing Rod / Shield buttons (row 4:
+  slots 28/30/32/34), each opening only for its own item type (`EnchantMenu.kind()`); the owner wanted own pages.
 - Custom weapon enchants (rule from the server owner): every weapon enchant has 5 levels. Regular crate
   weapons roll level I-IV at random each time they're given (items.yml `enchants: {id: {1: 40, 2: 30, 3: 20,
   4: 10}}`, like the frost weapons); gold versions always get level V.
