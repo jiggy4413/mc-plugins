@@ -556,7 +556,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
     private void open(Player p) {
         Holder h = new Holder();
         // one row of 7 per 7 back blings, between a border row on top and the remove button row below
-        int rows = Math.max(1, Math.min(4, (backBlings.size() + 6) / 7));
+        int shown = hideLocked() ? owned(p).size() : backBlings.size();
+        int rows = Math.max(1, Math.min(4, (shown + 6) / 7));
         int size = 9 * (rows + 2);
         h.removeSlot = size - 5;
         Inventory inv = Bukkit.createInventory(h, size, Text.color(p, config.getString("menu.title", "&8Cosmetics")));
@@ -593,7 +594,11 @@ public final class Cosmetics implements Listener, CommandExecutor {
             }
             String id = e.getKey();
             boolean have = mine.contains(id);
-            ItemStack it = icon(e.getValue(), true);
+            if (!have && hideLocked()) {
+                continue;                                   // locked ones aren't shown at all
+            }
+            boolean mystery = !have && "mystery".equalsIgnoreCase(config.getString("menu.locked", "mystery"));
+            ItemStack it = mystery ? mysteryIcon(p) : icon(e.getValue(), true);
             ItemMeta m = it.getItemMeta();
             List<String> lore = m.hasLore() ? new ArrayList<String>(m.getLore()) : new ArrayList<String>();
             lore.add("");
@@ -616,6 +621,29 @@ public final class Cosmetics implements Listener, CommandExecutor {
         nm.setDisplayName(Text.color("&cRemove back bling"));
         none.setItemMeta(nm);
         inv.setItem(h.removeSlot, none);
+    }
+
+    /** menu.locked: "hide" = locked back blings aren't in the menu at all. */
+    private boolean hideLocked() {
+        return "hide".equalsIgnoreCase(config.getString("menu.locked", "mystery"));
+    }
+
+    /** The "???" icon a locked back bling shows as (menu.locked: mystery), so players can't see what it is. */
+    private ItemStack mysteryIcon(Player p) {
+        Material mat = Material.matchMaterial(config.getString("menu.mystery-icon", "GRAY_DYE"));
+        ItemStack it = new ItemStack(mat == null || !mat.isItem() ? Material.GRAY_DYE : mat);
+        ItemMeta m = it.getItemMeta();
+        m.setDisplayName(Text.color(p, config.getString("menu.mystery-name", "&8&l???")));
+        List<String> lore = new ArrayList<String>();
+        List<String> cfg = config.isList("menu.mystery-lore") ? config.getStringList("menu.mystery-lore")
+                : java.util.Arrays.asList("&7A mystery back bling.", "&7Find it in a crate to see what it is.");
+        for (String line : cfg) {
+            lore.add(Text.color(p, line));
+        }
+        m.setLore(lore);
+        m.addItemFlags(ItemFlag.values());
+        it.setItemMeta(m);
+        return it;
     }
 
     private ItemStack icon(ConfigurationSection c, boolean withText) {

@@ -118,5 +118,7 @@ the "Latest build" release. See README.md for commands and setup.
   cosmetics.yml from it WITHOUT changing its stats: rider-up -0.7, back-offset 0.32, back-height 1.32,
   sneak-drop 0.18, sizes (wings and winged hearts 2.1, aurora moons 1.3, others 1.2). New back blings get added
   to it; the bundled default cosmetics.yml uses the same values. Keep server-configs/ updated when he sends a newer copy.
+  Locked back blings (PrisonCore 2.18.0, cosmetics.yml `menu.locked`): `mystery` (default, a "???" gray dye icon),
+  `hide`, or `show` (real look + LOCKED); the owner wanted players curious about what's still out there.
   `server-configs/items.yml` and `server-configs/enchants.yml` are the latest server copies we handed over
   (edit those, not old attachments, when he asks for changes).

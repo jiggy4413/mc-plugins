@@ -11,6 +11,16 @@
 
 menu:
   title: "&8Cosmetics"
+  # How locked back blings show in /cosmetics:
+  #   mystery = a "???" icon, so players can see there's more to find but not what it is
+  #   hide    = not shown at all (only the ones the player owns)
+  #   show    = shown with their real look and a LOCKED line
+  locked: mystery
+  mystery-icon: GRAY_DYE
+  mystery-name: "&8&l???"
+  mystery-lore:
+    - "&7A mystery back bling."
+    - "&7Find it in a crate to see what it is."
 
 back-blings:
   # ---- WINTER ---- #
