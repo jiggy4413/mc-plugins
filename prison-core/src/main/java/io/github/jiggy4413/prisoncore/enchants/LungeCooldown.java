@@ -203,8 +203,8 @@ public final class LungeCooldown implements org.bukkit.event.Listener {
             return;
         }
         int left = o.getScore(p.getName()).getScore();
-        if (left <= 0) {
-            return;
+        if (left <= 0 || left > ticks() - 5) {
+            return;   // no cooldown, or this is the swing of the jab that just lunged (it arrives right after the hit)
         }
         String msg = enchants.config().getString("enchant-settings.lunge.cooldown-message",
                 "&cYou must wait {time} seconds before using Lunge again.");
