@@ -137,7 +137,7 @@ public final class EnchantMenu implements InventoryHolder {
         }
         inventory.setItem(TOKENS_SLOT, icon(Material.SUNFLOWER, "&e&lTokens",
                 lines("&7Balance: &e" + Tokens.format(enchants.tokens().get(player.getUniqueId())),
-                        "", "&7Find tokens while mining.", "&7Spend them on pickaxe enchants.")));
+                        "", "&7Find tokens while mining.", "&7Spend them on pickaxe and", "&7fishing rod enchants.")));
         inventory.setItem(PVP_SLOT, icon(Material.NETHER_STAR, "&c&lPvP Points",
                 lines("&7Balance: &c" + Tokens.format(enchants.pvp().get(player.getUniqueId())),
                         "", "&7Get 1 point for every kill.", "&7Spend them on weapon and armor enchants.")));
@@ -191,7 +191,8 @@ public final class EnchantMenu implements InventoryHolder {
         for (Object[] b : extra) {
             String k = (String) b[3];
             inventory.setItem((Integer) b[0], icon((Material) b[1], (String) b[2],
-                    lines("&7Spend &cPvP Points &7on the", "&7" + b[4] + " in your hand.", "",
+                    lines(k.equals("rod") ? "&7Spend &eTokens &7on the" : "&7Spend &cPvP Points &7on the",
+                            "&7" + b[4] + " in your hand.", "",
                             k.equals(heldKind) ? "&aClick to upgrade" : "&cHold a " + b[4] + " to upgrade it")));
             actions.put((Integer) b[0], weaponPage(k, (String) b[5]));
         }
@@ -228,7 +229,7 @@ public final class EnchantMenu implements InventoryHolder {
         }
         inventory.setItem(13, item.clone());
         int i = 0;
-        String unit = enchants.currency(category);
+        String unit = enchants.currency(category, item);
         // enchants with their own "slot:" go there; the rest fill the free enchant slots in order
         java.util.Set<Integer> taken = new java.util.HashSet<Integer>();
         for (Enchants.Def d : enchants.defs(category)) {
@@ -266,7 +267,7 @@ public final class EnchantMenu implements InventoryHolder {
                 lore.add("&cCan't be used with " + clash + ".");
             } else {
                 long cost = d.cost(lvl);
-                boolean afford = enchants.balance(player, category) >= cost;
+                boolean afford = enchants.balance(player, category, item) >= cost;
                 lore.add("&7Next level: " + (afford ? "&a" : "&c") + Tokens.format(cost) + " " + unit);
                 lore.add("");
                 lore.add("&eClick &7to buy 1 level");
@@ -367,7 +368,7 @@ public final class EnchantMenu implements InventoryHolder {
         int bought = enchants.buy(player, item, d, shift ? 10 : 1);
         if (bought == 0) {
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
-            enchants.actionBar(player, "&cYou need " + Tokens.format(d.cost(lvl)) + " " + enchants.currency(category) + "&c.");
+            enchants.actionBar(player, "&cYou need " + Tokens.format(d.cost(lvl)) + " " + enchants.currency(category, item) + "&c.");
             return;
         }
         player.getInventory().setItem(slot, item);

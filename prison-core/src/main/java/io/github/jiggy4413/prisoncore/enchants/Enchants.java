@@ -381,6 +381,9 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         List<String> ours = new ArrayList<String>();
         String format = config.getString("lore-format", "&7{name} &f{level}");
         for (Def d : defs(c)) {
+            if (d.vanilla != null && !d.fits(item)) {
+                continue;   // e.g. the fishing rod's own Unbreaking entry vs the weapons' one: one lore line each
+            }
             int lvl = d.vanilla != null ? item.getEnchantmentLevel(d.vanilla) : levelFromMeta(meta, d);
             if (lvl > 0) {
                 ours.add(Text.color(format.replace("{name}", d.name).replace("{level}", levelText(lvl))
@@ -836,7 +839,7 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                 break;
             }
             long cost = d.cost(lvl);
-            boolean paid = d.category == Category.PICKAXE ? tokens.take(p, cost) : pvp.take(p, cost);
+            boolean paid = tokenPriced(d.category, item) ? tokens.take(p, cost) : pvp.take(p, cost);
             if (!paid) {
                 break;
             }
@@ -846,12 +849,25 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
         return bought;
     }
 
+    /** Pickaxe and fishing rod enchants cost Tokens; everything else costs PvP points. */
+    static boolean tokenPriced(Category c, ItemStack item) {
+        return c == Category.PICKAXE || (item != null && item.getType() == Material.FISHING_ROD);
+    }
+
     long balance(Player p, Category c) {
-        return c == Category.PICKAXE ? tokens.get(p.getUniqueId()) : pvp.get(p.getUniqueId());
+        return balance(p, c, null);
+    }
+
+    long balance(Player p, Category c, ItemStack item) {
+        return tokenPriced(c, item) ? tokens.get(p.getUniqueId()) : pvp.get(p.getUniqueId());
     }
 
     String currency(Category c) {
-        return c == Category.PICKAXE ? config.getString("currency.tokens", "&eTokens")
+        return currency(c, null);
+    }
+
+    String currency(Category c, ItemStack item) {
+        return tokenPriced(c, item) ? config.getString("currency.tokens", "&eTokens")
                 : config.getString("currency.pvp-points", "&cPvP Points");
     }
 

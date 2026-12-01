@@ -21,6 +21,11 @@ the "Latest build" release. See README.md for commands and setup.
   Bow 22, Spear 23, Shield 24, Fishing Rod 25. Real vanilla spears (*_SPEAR) use the sword category with their own
   page; SPEAR added to sharpness/fire-aspect/knockback/looting/unbreaking/mending, plus vanilla Lunge I-III
   (only-for [SPEAR], 10/20/40 PvP points). Checked against vanilla 1.21.11 enchantable tags.
+  2.22.1 (owner's call): the Spear page sells ONLY Lunge + Unbreaking. Fishing rod enchants cost TOKENS
+  (`Enchants.tokenPriced()`: pickaxe or FISHING_ROD), with their own `rod-unbreaking` / `rod-mending` entries at token
+  prices (Lure 500/1000/2000, Luck of the Sea 1000/2500/5000); the shared unbreaking/mending no longer include
+  FISHING_ROD. redrawLore skips vanilla defs that don't fit the item, so two entries for one vanilla enchant don't
+  give two lore lines.
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is

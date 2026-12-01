@@ -1,8 +1,8 @@
 # ==============================================================================
 #  PrisonCore enchants
 #  Players open the menu by right-clicking an enchanting table, or with /enchanter.
-#  Pickaxe enchants cost Tokens (found while mining). Weapon (sword, axe, scythe, spear,
-#  bow, fishing rod, shield) and armor enchants cost PvP points
+#  Pickaxe and fishing rod enchants cost Tokens (found while mining). Weapon (sword, axe,
+#  scythe, spear, bow, shield) and armor enchants cost PvP points
 #  (1 per kill). Apply changes with /prisoncore reload.
 #
 #  Each enchant:
@@ -432,7 +432,7 @@ enchants:
   sword:
     sharpness:
       name: Sharpness
-      only-for: [SWORD, AXE, HOE, SPEAR]
+      only-for: [SWORD, AXE, HOE]
       vanilla: sharpness
       icon: IRON_SWORD
       description: ["More damage.", "Level 6 is one past normal Minecraft."]
@@ -445,7 +445,7 @@ enchants:
         - 9          # level 6
     fire-aspect:
       name: Fire Aspect
-      only-for: [SWORD, AXE, HOE, SPEAR]
+      only-for: [SWORD, AXE, HOE]
       vanilla: fire_aspect
       icon: BLAZE_POWDER
       description: ["Sets your target on fire."]
@@ -454,7 +454,7 @@ enchants:
         - 30         # level 2
     knockback:
       name: Knockback
-      only-for: [SWORD, AXE, HOE, SPEAR]
+      only-for: [SWORD, AXE, HOE]
       vanilla: knockback
       icon: PISTON
       description: ["Knocks your target back."]
@@ -463,7 +463,7 @@ enchants:
         - 20         # level 2
     looting:
       name: Looting
-      only-for: [SWORD, AXE, HOE, SPEAR]
+      only-for: [SWORD, AXE, HOE]
       vanilla: looting
       icon: GOLD_INGOT
       description: ["More drops from mobs."]
@@ -513,7 +513,7 @@ enchants:
       costs:
         - 25         # level 1
 
-    # ---- Fishing rod ----
+    # ---- Fishing rod (paid in Tokens, like pickaxe enchants) ----
     lure:
       name: Lure
       only-for: [FISHING_ROD]
@@ -521,9 +521,9 @@ enchants:
       icon: COD
       description: ["Fish bite faster."]
       costs:
-        - 2          # level 1
-        - 4          # level 2
-        - 6          # level 3
+        - 500        # level 1 (tokens)
+        - 1000       # level 2
+        - 2000       # level 3
     luck-of-the-sea:
       name: Luck of the Sea
       only-for: [FISHING_ROD]
@@ -531,10 +531,27 @@ enchants:
       icon: NAUTILUS_SHELL
       description: ["Better treasure when fishing."]
       costs:
-        - 3          # level 1
-        - 6          # level 2
-        - 9          # level 3
-
+        - 1000       # level 1 (tokens)
+        - 2500       # level 2
+        - 5000       # level 3
+    rod-unbreaking:
+      name: Unbreaking
+      only-for: [FISHING_ROD]
+      vanilla: unbreaking
+      icon: ANVIL
+      description: ["Your fishing rod lasts longer."]
+      costs:
+        - 15         # level 1 (tokens)
+        - 20         # level 2
+        - 26         # level 3
+    rod-mending:
+      name: Mending
+      only-for: [FISHING_ROD]
+      vanilla: mending
+      icon: EXPERIENCE_BOTTLE
+      description: ["XP repairs your fishing rod."]
+      costs:
+        - 2500       # level 1 (tokens)
     # ---- Spear (vanilla 1.21.11 spears) ----
     lunge:
       name: Lunge
@@ -550,7 +567,7 @@ enchants:
     # ---- All weapons, fishing rods and shields ----
     unbreaking:
       name: Unbreaking
-      only-for: [SWORD, AXE, HOE, SPEAR, BOW, CROSSBOW, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, SPEAR, BOW, CROSSBOW, SHIELD]
       vanilla: unbreaking
       icon: ANVIL
       description: ["Your weapon lasts longer."]
@@ -560,7 +577,7 @@ enchants:
         - 5          # level 3
     mending:
       name: Mending
-      only-for: [SWORD, AXE, HOE, SPEAR, BOW, CROSSBOW, FISHING_ROD, SHIELD]
+      only-for: [SWORD, AXE, HOE, BOW, CROSSBOW, SHIELD]
       vanilla: mending
       icon: EXPERIENCE_BOTTLE
       description: ["XP repairs your weapon.", "Can't be used with Infinity on bows."]
