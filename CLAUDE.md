@@ -14,7 +14,8 @@ the "Latest build" release. See README.md for commands and setup.
 - Paper 1.21.11 port (Dec 2026, branch `paper-1.21.11`, CI pre-release `latest-1.21.11`, PrisonCore 2.21.0+): the
   owner is moving the server to 1.21.11 for the real vanilla spear. paper-api 1.21.11 compiles clean (only
   Sound.valueOf/getPluginLoader deprecation warnings). The resource pack's pack.mcmeta spans formats 46-75
-  (pack_format 46 + supported_formats [46, 75] + min_format/max_format) so one pack works on 1.21.4 and 1.21.11;
+  (pack_format 46 + supported_formats [46, 97] + min_format/max_format; widened to 97 = 26.3 because newer clients
+  join through ViaVersion) so one pack works on 1.21.4 through 26.3;
   checked against vanilla 1.21.11 assets (misode/mcmeta): our item textures are all under textures/item (the new
   items atlas), equipment/model formats unchanged. The live server runs 1.21.11 (Dec 2026), so new work goes on
   `paper-1.21.11`. The owner wants it kept SEPARATE from paper-1.21/main for now; don't merge until he asks.

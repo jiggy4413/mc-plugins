@@ -926,9 +926,11 @@ def armor_glint(size=128):
 # armor_glint().save(p('assets', 'minecraft', 'textures', 'misc', 'enchanted_glint_armor.png'))
 
 # ---------------------------------------------------------------- pack.mcmeta, icon, zip
-# One pack for 1.21.4 (format 46) through 1.21.11 (format 75). 1.21.9+ reads min_format/max_format; older
-# clients read pack_format/supported_formats, which must cover the same range.
-write_json({'pack': {'pack_format': 46, 'supported_formats': [46, 75], 'min_format': 46, 'max_format': 75,
+# One pack for 1.21.4 (format 46) through 26.3 (format 97; 1.21.11 = 75, 26.1 = 84, 26.2 = 88). 1.21.9+ reads
+# min_format/max_format; older clients read pack_format/supported_formats, which must cover the same range.
+# Checked against vanilla 26.3 assets: item definitions, model parents, equipment paths and the item atlas we use
+# are unchanged. Newer players can join through ViaVersion, so the pack has to accept their formats too.
+write_json({'pack': {'pack_format': 46, 'supported_formats': [46, 97], 'min_format': 46, 'max_format': 97,
                      'description': '§6Classic Prison §7- items & armor'}},
            'pack.mcmeta')
 logo = Image.new('RGBA', (128, 128), (26, 34, 48, 255))
