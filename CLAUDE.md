@@ -16,7 +16,8 @@ the "Latest build" release. See README.md for commands and setup.
   Sound.valueOf/getPluginLoader deprecation warnings). The resource pack's pack.mcmeta spans formats 46-75
   (pack_format 46 + supported_formats [46, 75] + min_format/max_format) so one pack works on 1.21.4 and 1.21.11;
   checked against vanilla 1.21.11 assets (misode/mcmeta): our item textures are all under textures/item (the new
-  items atlas), equipment/model formats unchanged. Merge into paper-1.21 + main once the owner confirms 1.21.11 works.
+  items atlas), equipment/model formats unchanged. The live server runs 1.21.11 (Dec 2026), so new work goes on
+  `paper-1.21.11`. The owner wants it kept SEPARATE from paper-1.21/main for now; don't merge until he asks.
   2.22.0 (1.21.11 only): Enchanter main page is ONE row in the owner's order: Pickaxe 19, Weapons 20, Armor 21,
   Bow 22, Spear 23, Shield 24, Fishing Rod 25. Real vanilla spears (*_SPEAR) use the sword category with their own
   page; SPEAR added to sharpness/fire-aspect/knockback/looting/unbreaking/mending, plus vanilla Lunge I-III
