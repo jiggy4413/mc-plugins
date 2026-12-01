@@ -925,6 +925,14 @@ def armor_glint(size=128):
 # Not used since the move to 1.21.11 (owner wants vanilla glint everywhere): keep the vanilla armor glint.
 # armor_glint().save(p('assets', 'minecraft', 'textures', 'misc', 'enchanted_glint_armor.png'))
 
+# ---------------------------------------------------------------- barred window froglight
+# The ochre froglight is used as lit windows on the server: retextured as yellow light behind thin iron bars
+# (concepts/blocks/froglight_window.py, the owner's pick "B3"). Same texture on the sides and the ends.
+_fws = importlib.util.spec_from_file_location('froglight_window', os.path.join(CONCEPTS, 'blocks', 'froglight_window.py'))
+FW = importlib.util.module_from_spec(_fws); _fws.loader.exec_module(FW)
+for _face in ('ochre_froglight_side', 'ochre_froglight_top'):
+    FW.window().save(p('assets', 'minecraft', 'textures', 'block', _face + '.png'))
+
 # ---------------------------------------------------------------- pack.mcmeta, icon, zip
 # One pack for 1.21.4 (format 46) through 26.3 (format 97; 1.21.11 = 75, 26.1 = 84, 26.2 = 88). 1.21.9+ reads
 # min_format/max_format; older clients read pack_format/supported_formats, which must cover the same range.

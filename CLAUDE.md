@@ -37,6 +37,9 @@ the "Latest build" release. See README.md for commands and setup.
   (owner wants vanilla glint on 1.21.11).
   2.22.3: jabbing with a Lunge spear during the cooldown sends `cooldown-message` (&c, {time} = seconds left), max 1/s.
   2.22.4: the swing of the jab that started the cooldown (arrives right after the hit) no longer triggers it.
+- Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
+  minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
+  (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).
 - Mine names on the server: A-K are `amine`, `bmine` ... `kmine`; L-Z are just the letter: `l`, `m` ... `z`.
   Plus `woodmine` and `pvpmine`. Never rename them or assume `lmine`-`zmine`.
 - Special item names in the server's items.yml have no dashes (easier to type in game): armor is
