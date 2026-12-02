@@ -243,7 +243,11 @@ public final class Tokens implements Listener, CommandExecutor, TabCompleter {
         if (mine == null && config.getBoolean("earning.only-in-mines", true)) {
             return;
         }
-        double chance = config.getDouble("earning.chance-percent", 2.0);
+        // optional per-mine buff (earning.mines.<id>): its own chance and/or a multiplier on the amount
+        org.bukkit.configuration.ConfigurationSection own =
+                mine == null ? null : config.getConfigurationSection("earning.mines." + mine.id().toLowerCase(Locale.ROOT));
+        double chance = own != null && own.contains("chance-percent") ? own.getDouble("chance-percent")
+                : config.getDouble("earning.chance-percent", 2.0);
         if (chanceBoost != null) {
             chance *= Math.max(0, chanceBoost.applyAsDouble(player));
         }
@@ -258,6 +262,11 @@ public final class Tokens implements Listener, CommandExecutor, TabCompleter {
         if (number > 1) {
             double bonus = config.getDouble("earning.bonus-percent-per-mine", 10) * (number - 1) / 100.0;
             amount = Math.round(amount * (1 + bonus));
+        }
+        if (own != null && own.contains("multiplier")) {
+            // random rounding, so e.g. x1.5 on 1 token really averages 1.5 (not always 2 or always 1)
+            double exact = amount * Math.max(0, own.getDouble("multiplier"));
+            amount = (long) Math.floor(exact) + (r.nextDouble() < exact - Math.floor(exact) ? 1 : 0);
         }
         if (amount <= 0) {
             return;

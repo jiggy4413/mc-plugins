@@ -25,6 +25,17 @@ earning:
   max: 3
   # Each mine after A gives this much more (10 = B +10%, C +20% ... Z +250%).
   bonus-percent-per-mine: 10
+  # Buff (or nerf) single mines only. Mine names as in mines.yml (amine ... kmine, l ... z, woodmine, pvpmine).
+  #   chance-percent: this mine's own chance per block (instead of the one above)
+  #   multiplier:     tokens per find x this (on top of the per-mine bonus); 1.5 = 50% more
+  # Mines not listed here use the normal settings. Example (remove the # to use it):
+  mines:
+  #  amine:
+  #    chance-percent: 4.0
+  #    multiplier: 1.5
+  #  bmine:
+  #    chance-percent: 3.5
+  #    multiplier: 1.4
   # Where the "+tokens" message shows: actionbar (above the hotbar), chat, or none.
   notify: actionbar
   message: "&e+{amount} &6Tokens"

@@ -37,6 +37,9 @@ the "Latest build" release. See README.md for commands and setup.
   (owner wants vanilla glint on 1.21.11).
   2.22.3: jabbing with a Lunge spear during the cooldown sends `cooldown-message` (&c, {time} = seconds left), max 1/s.
   2.22.4: the swing of the jab that started the cooldown (arrives right after the hit) no longer triggers it.
+  2.23.0: per-mine token buffs (owner wants only the weak early mines buffed, not tokens as a whole):
+  tokens.yml `earning.mines.<mine id>.chance-percent` (replaces the global chance there) and `.multiplier` (on the
+  amount, after bonus-percent-per-mine, with random rounding). Empty by default = no change.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).
