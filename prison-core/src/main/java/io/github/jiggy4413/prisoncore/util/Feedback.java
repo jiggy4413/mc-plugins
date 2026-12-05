@@ -13,6 +13,7 @@ import org.bukkit.entity.Player;
  * still refused every time.</li>
  * <li>{@link #enchant(Player)}: at most one Enchanter purchase per second, so players can't level items by
  * spam clicking.</li>
+ * <li>{@link #page(Player)}: menu page / tab changes at most twice a second, because each one rebuilds the menu.</li>
  * </ul>
  */
 public final class Feedback {
@@ -21,6 +22,8 @@ public final class Feedback {
     public static final long DENY_MS = 1000L;
     /** At most one Enchanter purchase per player per second. */
     public static final long ENCHANT_MS = 1000L;
+    /** Menu page / tab changes (each one rebuilds the whole menu): at most one per half second. */
+    public static final long PAGE_MS = 500L;
 
     private static final Map<String, Long> LAST = new ConcurrentHashMap<String, Long>();
 
@@ -35,6 +38,11 @@ public final class Feedback {
     /** True if this player may buy an enchant now (and starts the wait), false while it's waiting. */
     public static boolean enchant(Player player) {
         return ready(player, "enchant", ENCHANT_MS);
+    }
+
+    /** True if this player may change page or tab in a menu now (and starts the wait). */
+    public static boolean page(Player player) {
+        return ready(player, "page", PAGE_MS);
     }
 
     private static boolean ready(Player player, String what, long wait) {

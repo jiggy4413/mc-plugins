@@ -45,6 +45,8 @@ the "Latest build" release. See README.md for commands and setup.
   locked back blings). The click is still refused every time.
   2.23.2 (owner's call, server load): Enchanter purchases are limited to ONE per second per player (`Feedback.enchant`);
   faster clicks are ignored silently. Shift-click still buys up to 10 levels in that one purchase.
+  2.23.3: ranks menu page arrows and Ranks/Prestiges tabs (each rebuilds + reopens the menu) at most one per 0.5 s
+  per player (`Feedback.page`).
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

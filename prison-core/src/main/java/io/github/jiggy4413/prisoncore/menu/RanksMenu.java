@@ -253,11 +253,17 @@ public final class RanksMenu implements InventoryHolder {
                 }
                 break;
             case PREVIOUS_PAGE:
+                if (!Feedback.page(player)) {
+                    return; // each page change rebuilds the menu, so at most two a second
+                }
                 page--;
                 sound("page");
                 reopenLater();
                 break;
             case NEXT_PAGE:
+                if (!Feedback.page(player)) {
+                    return;
+                }
                 page++;
                 sound("page");
                 reopenLater();
@@ -298,7 +304,7 @@ public final class RanksMenu implements InventoryHolder {
     }
 
     private void switchTab(Tab newTab) {
-        if (tab == newTab) {
+        if (tab == newTab || !Feedback.page(player)) {
             return;
         }
         tab = newTab;
