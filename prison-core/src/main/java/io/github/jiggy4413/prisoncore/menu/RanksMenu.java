@@ -5,6 +5,7 @@ import io.github.jiggy4413.prisoncore.rankup.Ladder;
 import io.github.jiggy4413.prisoncore.rankup.LadderEntry;
 import io.github.jiggy4413.prisoncore.rankup.RankupBridge;
 import io.github.jiggy4413.prisoncore.util.ItemTemplate;
+import io.github.jiggy4413.prisoncore.util.Feedback;
 import io.github.jiggy4413.prisoncore.util.Text;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -241,11 +242,13 @@ public final class RanksMenu implements InventoryHolder {
                 deny(c.getString("messages.locked"));
                 break;
             case COMPLETED:
-                message(c.getString("messages.completed"));
+                if (Feedback.deny(player)) {
+                    message(c.getString("messages.completed"));
+                }
                 break;
             case CURRENT:
                 Ladder ranks = plugin.getRankup().ranks(player);
-                if (tab == Tab.RANKS && ranks.next == null) {
+                if (tab == Tab.RANKS && ranks.next == null && Feedback.deny(player)) {
                     message(c.getString("messages.max-rank"));
                 }
                 break;
@@ -462,7 +465,11 @@ public final class RanksMenu implements InventoryHolder {
         }
     }
 
+    /** Locked rank / can't prestige: message + sound, at most once a second (spam clicks stay quiet). */
     private void deny(String text) {
+        if (!Feedback.deny(player)) {
+            return;
+        }
         message(text);
         sound("deny");
     }

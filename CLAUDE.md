@@ -40,6 +40,9 @@ the "Latest build" release. See README.md for commands and setup.
   2.23.0: per-mine token buffs (owner wants only the weak early mines buffed, not tokens as a whole):
   tokens.yml `earning.mines.<mine id>.chance-percent` (replaces the global chance there) and `.multiplier` (on the
   amount, after bonus-percent-per-mine, with random rounding). Empty by default = no change.
+  2.23.1: spam-clicking a locked rank/prestige or an enchant you can't afford flooded chat + sounds. `util/Feedback.deny(p)`
+  allows the deny message + sound at most once per second per player (ranks menu, Enchanter, Black Market too-poor,
+  locked back blings). The click is still refused every time; successful clicks are never throttled.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

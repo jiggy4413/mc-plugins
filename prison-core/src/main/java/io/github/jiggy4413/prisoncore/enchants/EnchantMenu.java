@@ -1,6 +1,7 @@
 package io.github.jiggy4413.prisoncore.enchants;
 
 import io.github.jiggy4413.prisoncore.tokens.Tokens;
+import io.github.jiggy4413.prisoncore.util.Feedback;
 import io.github.jiggy4413.prisoncore.util.Text;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -299,8 +300,10 @@ public final class EnchantMenu implements InventoryHolder {
             @Override
             public void run() {
                 if (Enchants.category(player.getInventory().getItem(where)) != cat) {
-                    player.sendMessage(Text.color(player, missing));
-                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    if (Feedback.deny(player)) {
+                        player.sendMessage(Text.color(player, missing));
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    }
                     return;
                 }
                 openLater(new EnchantMenu(enchants, player, Page.ITEM, where, cat));
@@ -313,8 +316,10 @@ public final class EnchantMenu implements InventoryHolder {
             @Override
             public void run() {
                 if (!k.equals(kind(player.getInventory().getItemInMainHand()))) {
-                    player.sendMessage(Text.color(player, missing));
-                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    if (Feedback.deny(player)) {
+                        player.sendMessage(Text.color(player, missing));
+                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    }
                     return;
                 }
                 openLater(new EnchantMenu(enchants, player, Page.ITEM, EquipmentSlot.HAND, Enchants.Category.SWORD, k));
@@ -356,19 +361,25 @@ public final class EnchantMenu implements InventoryHolder {
         }
         int lvl = enchants.level(item, d);
         if (lvl >= d.max) {
-            enchants.actionBar(player, "&a" + d.name + " is already maxed.");
+            if (Feedback.deny(player)) {
+                enchants.actionBar(player, "&a" + d.name + " is already maxed.");
+            }
             return;
         }
         String clash = enchants.conflict(item, d);
         if (clash != null) {
-            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
-            enchants.actionBar(player, "&c" + d.name + " can't be used with " + clash + ".");
+            if (Feedback.deny(player)) {
+                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                enchants.actionBar(player, "&c" + d.name + " can't be used with " + clash + ".");
+            }
             return;
         }
         int bought = enchants.buy(player, item, d, shift ? 10 : 1);
         if (bought == 0) {
-            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
-            enchants.actionBar(player, "&cYou need " + Tokens.format(d.cost(lvl)) + " " + enchants.currency(category, item) + "&c.");
+            if (Feedback.deny(player)) {
+                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                enchants.actionBar(player, "&cYou need " + Tokens.format(d.cost(lvl)) + " " + enchants.currency(category, item) + "&c.");
+            }
             return;
         }
         player.getInventory().setItem(slot, item);

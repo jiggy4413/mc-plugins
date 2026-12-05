@@ -1,5 +1,6 @@
 package io.github.jiggy4413.prisoncore.cosmetics;
 
+import io.github.jiggy4413.prisoncore.util.Feedback;
 import io.github.jiggy4413.prisoncore.util.Text;
 import java.io.File;
 import java.util.ArrayList;
@@ -693,8 +694,10 @@ public final class Cosmetics implements Listener, CommandExecutor {
         }
         ConfigurationSection c = backBlings.get(id);
         if (!owned(p).contains(id)) {
-            msg(p, "locked", c);
-            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.6f, 1.0f);
+            if (Feedback.deny(p)) {
+                msg(p, "locked", c);
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.6f, 1.0f);
+            }
             return;
         }
         if (id.equals(worn(p))) {

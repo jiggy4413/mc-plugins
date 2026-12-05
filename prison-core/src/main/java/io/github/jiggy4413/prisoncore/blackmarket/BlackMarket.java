@@ -3,6 +3,7 @@ package io.github.jiggy4413.prisoncore.blackmarket;
 import io.github.jiggy4413.prisoncore.enchants.SpecialItems;
 import io.github.jiggy4413.prisoncore.soulbound.Soulbound;
 import io.github.jiggy4413.prisoncore.tokens.Tokens;
+import io.github.jiggy4413.prisoncore.util.Feedback;
 import io.github.jiggy4413.prisoncore.util.Text;
 import java.io.File;
 import java.lang.reflect.Method;
@@ -402,8 +403,10 @@ public final class BlackMarket implements Listener {
             }
             double price = Math.max(0, e.getDouble("price", 0));
             if (!pay(p, e, price)) {
-                p.sendMessage(msg("too-poor", "&cYou can't afford that.").replace("{price}", Text.color(priceText(e))));
-                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1f);
+                if (Feedback.deny(p)) {
+                    p.sendMessage(msg("too-poor", "&cYou can't afford that.").replace("{price}", Text.color(priceText(e))));
+                    p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1f);
+                }
                 return;
             }
             if (give != null) {
