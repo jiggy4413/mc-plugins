@@ -374,6 +374,9 @@ public final class EnchantMenu implements InventoryHolder {
             }
             return;
         }
+        if (!Feedback.enchant(player)) {
+            return; // at most one purchase a second, so items can't be levelled by spam clicking
+        }
         int bought = enchants.buy(player, item, d, shift ? 10 : 1);
         if (bought == 0) {
             if (Feedback.deny(player)) {
