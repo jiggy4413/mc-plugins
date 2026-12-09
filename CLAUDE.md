@@ -18,7 +18,9 @@ the "Latest build" release. See README.md for commands and setup.
   join through ViaVersion) so one pack works on 1.21.4 through 26.3;
   checked against vanilla 1.21.11 assets (misode/mcmeta): our item textures are all under textures/item (the new
   items atlas), equipment/model formats unchanged. The live server runs 1.21.11 (Dec 2026), so new work goes on
-  `paper-1.21.11`. The owner wants it kept SEPARATE from paper-1.21/main for now; don't merge until he asks.
+  `paper-1.21.11`. On Dec 8 2026 the owner had `main` fast-forwarded to `paper-1.21.11` (GitHub only counts commits on
+  the default branch for his contributions graph), so `main` is now 1.21.11 too: push new work to `paper-1.21.11` AND
+  `main` (keep them identical). `paper-1.21` stays the frozen 1.21.4 line (last at 2.20.2).
   2.22.0 (1.21.11 only): Enchanter main page is ONE row in the owner's order: Pickaxe 19, Weapons 20, Armor 21,
   Bow 22, Spear 23, Shield 24, Fishing Rod 25. Real vanilla spears (*_SPEAR) use the sword category with their own
   page; SPEAR added to sharpness/fire-aspect/knockback/looting/unbreaking/mending, plus vanilla Lunge I-III
