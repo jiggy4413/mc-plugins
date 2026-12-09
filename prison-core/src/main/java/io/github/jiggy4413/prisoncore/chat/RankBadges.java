@@ -14,7 +14,8 @@ import org.bukkit.command.CommandSender;
  *
  * /prisoncore badges test                        - shows the four badges in your chat (checks the pack is loaded)
  * /prisoncore badges setup [priority]            - suffix for vip, elite, ultra and kingpin (default priority 100)
- * /prisoncore badges set <group> <badge> [prio]  - one group, for group names that differ from the badge names
+ * /prisoncore badges set <group> <badge> [prio] [suffix|prefix]
+ *                                               - one group (any badge, e.g. staff ranks as a prefix)
  */
 public final class RankBadges {
 
@@ -22,11 +23,18 @@ public final class RankBadges {
     public static final Map<String, String> BADGES = new LinkedHashMap<String, String>();
 
     static {
-        BADGES.put("vip", "");
-        BADGES.put("elite", "");
-        BADGES.put("ultra", "");
-        BADGES.put("kingpin", "");
+        BADGES.put("vip", "\ue100");
+        BADGES.put("elite", "\ue101");
+        BADGES.put("ultra", "\ue102");
+        BADGES.put("kingpin", "\ue103");
+        BADGES.put("owner", "\ue104");
+        BADGES.put("developer", "\ue105");
+        BADGES.put("moderator", "\ue106");
+        BADGES.put("helper", "\ue107");
     }
+
+    /** The donor ranks that "setup" gives a suffix. Staff badges are set one by one with "set". */
+    private static final String[] DONOR = {"vip", "elite", "ultra", "kingpin"};
 
     private RankBadges() {
     }
@@ -48,8 +56,8 @@ public final class RankBadges {
         }
         if (sub.equals("setup")) {
             int priority = args.length > 2 ? parse(args[2], 100) : 100;
-            for (String badge : BADGES.keySet()) {
-                set(sender, badge, badge, priority);
+            for (String badge : DONOR) {
+                set(sender, badge, badge, priority, false);
             }
             return;
         }
@@ -59,20 +67,26 @@ public final class RankBadges {
                 sender.sendMessage(Text.color("&cUnknown badge &f" + args[3] + "&c. Badges: " + String.join(", ", BADGES.keySet())));
                 return;
             }
-            set(sender, args[2], badge, args.length > 4 ? parse(args[4], 100) : 100);
+            boolean prefix = args.length > 5 && args[5].equalsIgnoreCase("prefix");
+            set(sender, args[2], badge, args.length > 4 ? parse(args[4], 100) : 100, prefix);
             return;
         }
         sender.sendMessage(Text.color("&e/prisoncore badges test &7- show the badges in your chat"));
         sender.sendMessage(Text.color("&e/prisoncore badges setup [priority] &7- badge suffix for vip, elite, ultra, kingpin"));
-        sender.sendMessage(Text.color("&e/prisoncore badges set <group> <badge> [priority] &7- one group"));
+        sender.sendMessage(Text.color("&e/prisoncore badges set <group> <badge> [priority] [suffix|prefix] &7- one group"));
+        sender.sendMessage(Text.color("&7Badges: " + String.join(", ", BADGES.keySet())));
     }
 
-    /** Runs LuckPerms' own command from the console: suffix = space, white, badge character. */
-    private static void set(CommandSender sender, String group, String badge, int priority) {
-        String cmd = "lp group " + group + " meta setsuffix " + priority + " \" &f" + BADGES.get(badge) + "\"";
+    /**
+     * Runs LuckPerms' own command from the console. Suffix = space, white, badge; prefix = white, badge, space.
+     * (Chat formats may still need their own spaces: some setups drop the leading space.)
+     */
+    private static void set(CommandSender sender, String group, String badge, int priority, boolean prefix) {
+        String value = prefix ? "&f" + BADGES.get(badge) + " " : " &f" + BADGES.get(badge);
+        String cmd = "lp group " + group + " meta set" + (prefix ? "prefix " : "suffix ") + priority + " \"" + value + "\"";
         boolean ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
         sender.sendMessage(Text.color((ok ? "&aSet the &f" : "&cCouldn't run LuckPerms for &f") + badge
-                + (ok ? " &abadge as the suffix of group &f" : " &c(group &f") + group
+                + (ok ? " &abadge as the " + (prefix ? "prefix" : "suffix") + " of group &f" : " &c(group &f") + group
                 + (ok ? " &a(priority " + priority + ")." : "&c). Is LuckPerms installed?")));
     }
 

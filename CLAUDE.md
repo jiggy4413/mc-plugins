@@ -50,10 +50,12 @@ the "Latest build" release. See README.md for commands and setup.
   2.23.3: ranks menu page arrows and Ranks/Prestiges tabs (each rebuilds + reopens the menu) at most one per 0.5 s
   per player (`Feedback.page`).
 - Rank badges (Dec 2026): donor ranks show as small pictures instead of coloured text. Order low -> high: VIP (&b aqua),
-  Elite (&d pink), Ultra (&e yellow), Kingpin (&c red). Owner's pick: style "B" (rounded, light top edge, dark bottom
+  Elite (&d pink), Ultra (&e yellow), Kingpin (&c red). Owner's pick (final): style "square" (S1: sharp corners, light top edge, dark bottom
   edge, white 3x5 pixel letters, 8 px tall / ascent 7 = exactly one text line; 9 px overlapped the row above in Tab). Art + concept sheet: `concepts/ranks/badges.py` ->
   `concepts/rank-badges.png`. In the pack they are bitmap glyphs in minecraft:default (fonts merge across packs, so
-  only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103. Used as LuckPerms SUFFIXES
+  only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103; staff (2.25.0): Owner U+E104
+  (&6 gold), Developer U+E105 (&e yellow), Moderator U+E106 (&9 blue), Helper U+E107 (&a green). `badges set ... prefix`
+  sets a PREFIX ("&f<char> ") instead of a suffix; `setup` only does the 4 donor ranks. Used as LuckPerms SUFFIXES
   (the owner's ranks are suffixes): " &f<char>" (&f so the font doesn't tint the picture). The CloudNord web console and
   copy/paste from chat apps drop these characters, so PrisonCore 2.24.0 has `/prisoncore badges test | setup [priority] |
   set <group> <badge> [priority]` (`chat/RankBadges.java`, chars must match BADGE_CHARS in build_pack.py), which runs

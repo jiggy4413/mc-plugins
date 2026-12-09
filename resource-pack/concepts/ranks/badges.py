@@ -11,6 +11,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 5 px tall pixel letters (1 = white pixel)
 GLYPHS = {
     "A": ["010", "101", "111", "101", "101"],
+    "D": ["110", "101", "101", "101", "110"],
+    "H": ["101", "101", "111", "101", "101"],
+    "M": ["10001", "11011", "10101", "10001", "10001"],
+    "O": ["111", "101", "101", "101", "111"],
+    "W": ["10001", "10001", "10101", "11011", "10001"],
     "E": ["111", "100", "110", "100", "111"],
     "G": ["0111", "1000", "1011", "1001", "0111"],
     "I": ["111", "010", "010", "010", "111"],
@@ -42,7 +47,8 @@ def text_width(text):
 
 
 def badge(text, colour, style="bevel", colour2=None, ink=(255, 255, 255, 255)):
-    """style: 'flat' (solid box), 'bevel' (rounded corners, light top edge, dark bottom edge)."""
+    """style: 'flat' (solid box), 'bevel' (rounded corners, light top edge, dark bottom edge),
+    'square' (like bevel with sharp corners: the owner's pick, Dec 2026)."""
     w = text_width(text) + 6
     img = Image.new("RGBA", (w, HEIGHT), (0, 0, 0, 0))
     px = img.load()
@@ -53,7 +59,7 @@ def badge(text, colour, style="bevel", colour2=None, ink=(255, 255, 255, 255)):
         base = tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3)) + (255,)
         for y in range(HEIGHT):
             c = base
-            if style == "bevel":
+            if style in ("bevel", "square"):
                 if y == 0:
                     c = shade(base, 1.25)
                 elif y == HEIGHT - 1:
@@ -84,6 +90,14 @@ RANKS = [
     ("ELITE", "#CC45CC", None),
     ("ULTRA", "#E0B419", None),
     ("KINGPIN", "#DD3333", None),
+]
+
+# Staff badges (chat colours: Owner &6 gold, Developer &e yellow, Moderator &9 blue, Helper &a green).
+STAFF = [
+    ("OWNER", "#E8890C", None),
+    ("DEVELOPER", "#E0B419", None),
+    ("MODERATOR", "#3B5BDB", None),
+    ("HELPER", "#2FB84A", None),
 ]
 
 

@@ -936,16 +936,17 @@ FW = importlib.util.module_from_spec(_fws); _fws.loader.exec_module(FW)
 
 # ---------------------------------------------------------------- rank badges (chat / tab prefixes)
 # Each donor rank is a small picture in the default font, on its own private-use character, so a LuckPerms
-# prefix can show it: /lp group <rank> meta setprefix <weight> "<char> ". Style "B" (owner's pick, Dec 2026):
-# rounded, light top edge, dark bottom edge, white letters. Art: concepts/ranks/badges.py.
+# prefix/suffix can show it (/prisoncore badges ...). Style "square" (owner's pick, Dec 2026): sharp corners, light
+# top edge, dark bottom edge, white letters. Donor ranks + staff ranks. Art: concepts/ranks/badges.py.
 # Fonts from all packs are merged, so this only ADDS these characters to the vanilla font.
 _rbs = importlib.util.spec_from_file_location('rank_badges', os.path.join(CONCEPTS, 'ranks', 'badges.py'))
 RB = importlib.util.module_from_spec(_rbs); _rbs.loader.exec_module(RB)
-BADGE_CHARS = {'VIP': '', 'ELITE': '', 'ULTRA': '', 'KINGPIN': ''}
+BADGE_CHARS = {'VIP': '\ue100', 'ELITE': '\ue101', 'ULTRA': '\ue102', 'KINGPIN': '\ue103',
+               'OWNER': '\ue104', 'DEVELOPER': '\ue105', 'MODERATOR': '\ue106', 'HELPER': '\ue107'}
 _providers = []
-for _name, _col, _ in RB.RANKS:
+for _name, _col, _ in RB.RANKS + RB.STAFF:
     _file = 'badge_' + _name.lower()
-    RB.badge(_name, _col, 'bevel').save(p('assets', NS, 'textures', 'font', _file + '.png'))
+    RB.badge(_name, _col, 'square').save(p('assets', NS, 'textures', 'font', _file + '.png'))
     # 8 px tall with ascent 7 = exactly the vanilla text cell. (9 px / ascent 8 poked 1 px into the row above
     # in the Tab list, so two badges on neighbouring rows touched.)
     _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 7, 'height': 8,

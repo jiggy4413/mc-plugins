@@ -35,6 +35,42 @@
       "chars": [
         "\ue103"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "classicprison:font/badge_owner.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "classicprison:font/badge_developer.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "classicprison:font/badge_moderator.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "classicprison:font/badge_helper.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": [
+        "\ue107"
+      ]
     }
   ]
 }
