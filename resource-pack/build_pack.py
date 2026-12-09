@@ -946,8 +946,9 @@ _providers = []
 for _name, _col, _ in RB.RANKS:
     _file = 'badge_' + _name.lower()
     RB.badge(_name, _col, 'bevel').save(p('assets', NS, 'textures', 'font', _file + '.png'))
-    # 9 px tall like a chat line; ascent 8 puts it 1 px above and below the letters, centred on the text
-    _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 8, 'height': 9,
+    # 8 px tall with ascent 7 = exactly the vanilla text cell. (9 px / ascent 8 poked 1 px into the row above
+    # in the Tab list, so two badges on neighbouring rows touched.)
+    _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 7, 'height': 8,
                        'chars': [BADGE_CHARS[_name]]})
 write_json({'providers': _providers}, 'assets', 'minecraft', 'font', 'default.json')
 

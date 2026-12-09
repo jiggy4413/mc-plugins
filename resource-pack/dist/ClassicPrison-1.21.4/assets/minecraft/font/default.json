@@ -3,8 +3,8 @@
     {
       "type": "bitmap",
       "file": "classicprison:font/badge_vip.png",
-      "ascent": 8,
-      "height": 9,
+      "ascent": 7,
+      "height": 8,
       "chars": [
         "\ue100"
       ]
@@ -12,8 +12,8 @@
     {
       "type": "bitmap",
       "file": "classicprison:font/badge_elite.png",
-      "ascent": 8,
-      "height": 9,
+      "ascent": 7,
+      "height": 8,
       "chars": [
         "\ue101"
       ]
@@ -21,8 +21,8 @@
     {
       "type": "bitmap",
       "file": "classicprison:font/badge_ultra.png",
-      "ascent": 8,
-      "height": 9,
+      "ascent": 7,
+      "height": 8,
       "chars": [
         "\ue102"
       ]
@@ -30,8 +30,8 @@
     {
       "type": "bitmap",
       "file": "classicprison:font/badge_kingpin.png",
-      "ascent": 8,
-      "height": 9,
+      "ascent": 7,
+      "height": 8,
       "chars": [
         "\ue103"
       ]
