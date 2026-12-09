@@ -53,7 +53,11 @@ the "Latest build" release. See README.md for commands and setup.
   Elite (&d pink), Ultra (&e yellow), Kingpin (&c red). Owner's pick: style "B" (rounded, light top edge, dark bottom
   edge, white 3x5 pixel letters, 9 px tall like a chat line). Art + concept sheet: `concepts/ranks/badges.py` ->
   `concepts/rank-badges.png`. In the pack they are bitmap glyphs in minecraft:default (fonts merge across packs, so
-  only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103. Used as LuckPerms prefixes.
+  only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103. Used as LuckPerms SUFFIXES
+  (the owner's ranks are suffixes): " &f<char>" (&f so the font doesn't tint the picture). The CloudNord web console and
+  copy/paste from chat apps drop these characters, so PrisonCore 2.24.0 has `/prisoncore badges test | setup [priority] |
+  set <group> <badge> [priority]` (`chat/RankBadges.java`, chars must match BADGE_CHARS in build_pack.py), which runs
+  `lp group <g> meta setsuffix ...` from the console with the right characters.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

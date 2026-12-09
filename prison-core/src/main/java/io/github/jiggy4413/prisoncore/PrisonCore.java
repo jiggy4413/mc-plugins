@@ -513,6 +513,12 @@ public final class PrisonCore extends JavaPlugin {
             return true;
         }
 
+        // /prisoncore badges test | setup [priority] | set <group> <badge> [priority]
+        if (args.length > 0 && args[0].equalsIgnoreCase("badges")) {
+            io.github.jiggy4413.prisoncore.chat.RankBadges.command(sender, args);
+            return true;
+        }
+
         // /prisoncore debug totems
         if (args.length > 0 && args[0].equalsIgnoreCase("debug")) {
             totemDebug.command(sender, args);
@@ -628,12 +634,21 @@ public final class PrisonCore extends JavaPlugin {
         if (args.length == 2 && args[0].equalsIgnoreCase("debug") && sender.hasPermission("prisoncore.admin")) {
             return "totems".startsWith(args[1].toLowerCase()) ? Collections.singletonList("totems") : Collections.<String>emptyList();
         }
+        if (args.length == 2 && args[0].equalsIgnoreCase("badges") && sender.hasPermission("prisoncore.admin")) {
+            List<String> subs = new ArrayList<String>();
+            for (String s : Arrays.asList("test", "setup", "set")) {
+                if (s.startsWith(args[1].toLowerCase())) {
+                    subs.add(s);
+                }
+            }
+            return subs;
+        }
         if (args.length != 1) {
             return Collections.emptyList();
         }
         List<String> options = command.getName().equalsIgnoreCase("prisonranks")
                 ? Arrays.asList("ranks", "prestiges")
-                : (sender.hasPermission("prisoncore.admin") ? Arrays.asList("reload", "give", "items", "sellall", "cosmetic", "soulbound", "blackmarket", "debug") : Collections.<String>emptyList());
+                : (sender.hasPermission("prisoncore.admin") ? Arrays.asList("reload", "give", "items", "sellall", "cosmetic", "soulbound", "blackmarket", "badges", "debug") : Collections.<String>emptyList());
         List<String> out = new ArrayList<String>();
         for (String o : options) {
             if (o.startsWith(args[0].toLowerCase())) {
