@@ -49,6 +49,11 @@ the "Latest build" release. See README.md for commands and setup.
   faster clicks are ignored silently. Shift-click still buys up to 10 levels in that one purchase.
   2.23.3: ranks menu page arrows and Ranks/Prestiges tabs (each rebuilds + reopens the menu) at most one per 0.5 s
   per player (`Feedback.page`).
+- Rank badges (Dec 2026): donor ranks show as small pictures instead of coloured text. Order low -> high: VIP (&b aqua),
+  Elite (&d pink), Ultra (&e yellow), Kingpin (&c red). Owner's pick: style "B" (rounded, light top edge, dark bottom
+  edge, white 3x5 pixel letters, 9 px tall like a chat line). Art + concept sheet: `concepts/ranks/badges.py` ->
+  `concepts/rank-badges.png`. In the pack they are bitmap glyphs in minecraft:default (fonts merge across packs, so
+  only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103. Used as LuckPerms prefixes.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

@@ -934,6 +934,23 @@ FW = importlib.util.module_from_spec(_fws); _fws.loader.exec_module(FW)
 # for _face in ('ochre_froglight_side', 'ochre_froglight_top'):
 #     FW.window().save(p('assets', 'minecraft', 'textures', 'block', _face + '.png'))
 
+# ---------------------------------------------------------------- rank badges (chat / tab prefixes)
+# Each donor rank is a small picture in the default font, on its own private-use character, so a LuckPerms
+# prefix can show it: /lp group <rank> meta setprefix <weight> "<char> ". Style "B" (owner's pick, Dec 2026):
+# rounded, light top edge, dark bottom edge, white letters. Art: concepts/ranks/badges.py.
+# Fonts from all packs are merged, so this only ADDS these characters to the vanilla font.
+_rbs = importlib.util.spec_from_file_location('rank_badges', os.path.join(CONCEPTS, 'ranks', 'badges.py'))
+RB = importlib.util.module_from_spec(_rbs); _rbs.loader.exec_module(RB)
+BADGE_CHARS = {'VIP': '', 'ELITE': '', 'ULTRA': '', 'KINGPIN': ''}
+_providers = []
+for _name, _col, _ in RB.RANKS:
+    _file = 'badge_' + _name.lower()
+    RB.badge(_name, _col, 'bevel').save(p('assets', NS, 'textures', 'font', _file + '.png'))
+    # 9 px tall like a chat line; ascent 8 puts it 1 px above and below the letters, centred on the text
+    _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 8, 'height': 9,
+                       'chars': [BADGE_CHARS[_name]]})
+write_json({'providers': _providers}, 'assets', 'minecraft', 'font', 'default.json')
+
 # ---------------------------------------------------------------- pack.mcmeta, icon, zip
 # One pack for 1.21.4 (format 46) through 26.3 (format 97; 1.21.11 = 75, 26.1 = 84, 26.2 = 88). 1.21.9+ reads
 # min_format/max_format; older clients read pack_format/supported_formats, which must cover the same range.
