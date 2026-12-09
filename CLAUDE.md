@@ -51,7 +51,7 @@ the "Latest build" release. See README.md for commands and setup.
   per player (`Feedback.page`).
 - Rank badges (Dec 2026): donor ranks show as small pictures instead of coloured text. Order low -> high: VIP (&b aqua),
   Elite (&d pink), Ultra (&e yellow), Kingpin (&c red). Owner's pick (final): style "square" (S1: sharp corners, light top edge, dark bottom
-  edge, white 3x5 pixel letters, 8 px tall / ascent 7 = exactly one text line; 9 px overlapped the row above in Tab). Art + concept sheet: `concepts/ranks/badges.py` ->
+  edge, white 3x5 pixel letters, 7 px tall / ascent 7 = a capital letter; 9 px overlapped the row above in Tab, 8 px the row below). Art + concept sheet: `concepts/ranks/badges.py` ->
   `concepts/rank-badges.png`. In the pack they are bitmap glyphs in minecraft:default (fonts merge across packs, so
   only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103; staff (2.25.0): Owner U+E104
   (&6 gold), Developer U+E105 (&e yellow), Moderator U+E106 (&9 blue), Helper U+E107 (&a green). `badges set ... prefix`

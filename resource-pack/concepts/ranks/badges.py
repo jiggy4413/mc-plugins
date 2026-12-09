@@ -1,6 +1,6 @@
 """Rank badges: a coloured box with the rank name in small white pixel letters.
 
-Each badge is drawn at Minecraft's own pixel scale (8 px tall, exactly one text line) so it can go straight into the
+Each badge is drawn at Minecraft's own pixel scale (7 px tall, the height of a capital letter) so it can go straight into the
 pack as a font glyph. Run this file to make the concept sheet (concepts/rank-badges.png).
 """
 import os
@@ -29,8 +29,8 @@ GLYPHS = {
     "V": ["101", "101", "101", "101", "010"],
 }
 
-HEIGHT = 8      # exactly one text line (vanilla letters are 8 px with spacing), so rows in Tab don't overlap
-TEXT_Y = 1      # letters on rows 1..5: light top edge, letters, 1 px gap, dark bottom edge
+HEIGHT = 7      # same as a capital letter (7 px), so it never touches the rows above/below in Tab or chat
+TEXT_Y = 1      # letters on rows 1..5: light top edge, letters, dark bottom edge
 
 
 def hexc(h):

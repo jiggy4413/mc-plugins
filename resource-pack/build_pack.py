@@ -947,9 +947,9 @@ _providers = []
 for _name, _col, _ in RB.RANKS + RB.STAFF:
     _file = 'badge_' + _name.lower()
     RB.badge(_name, _col, 'square').save(p('assets', NS, 'textures', 'font', _file + '.png'))
-    # 8 px tall with ascent 7 = exactly the vanilla text cell. (9 px / ascent 8 poked 1 px into the row above
-    # in the Tab list, so two badges on neighbouring rows touched.)
-    _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 7, 'height': 8,
+    # 7 px tall with ascent 7 = exactly a capital letter. (9 px / ascent 8 poked into the row above in Tab,
+    # 8 px / ascent 7 into the row below; 7 px leaves the normal gap on both sides.)
+    _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 7, 'height': 7,
                        'chars': [BADGE_CHARS[_name]]})
 write_json({'providers': _providers}, 'assets', 'minecraft', 'font', 'default.json')
 
