@@ -34,7 +34,7 @@ public final class RanksMenu implements InventoryHolder {
 
     private enum Action {
         RANKUP, PRESTIGE, PRESTIGE_NOT_ELIGIBLE, LOCKED, COMPLETED, CURRENT,
-        PREVIOUS_PAGE, NEXT_PAGE, RANKS_TAB, PRESTIGES_TAB, CLOSE
+        PREVIOUS_PAGE, NEXT_PAGE, RANKS_TAB, PRESTIGES_TAB, CLOSE, MENU
     }
 
     private static final DecimalFormat NUMBER = new DecimalFormat("#,##0.##");
@@ -122,6 +122,9 @@ public final class RanksMenu implements InventoryHolder {
         placeTab(c.getConfigurationSection("buttons.ranks-tab"), size, !prestigeTab, Action.RANKS_TAB);
         placeTab(c.getConfigurationSection("buttons.prestiges-tab"), size, prestigeTab, Action.PRESTIGES_TAB);
         place(c.getConfigurationSection("buttons.close"), size, null, Action.CLOSE);
+        // back to the server menu (buttons.menu, default left of the close button)
+        place(io.github.jiggy4413.prisoncore.util.MenuBack.section(c.getConfigurationSection("buttons.menu"), size - 6),
+                size, null, Action.MENU);
 
         // filler for every empty slot
         ConfigurationSection fillerSection = c.getConfigurationSection("filler");
@@ -273,6 +276,9 @@ public final class RanksMenu implements InventoryHolder {
                 break;
             case PRESTIGES_TAB:
                 switchTab(Tab.PRESTIGES);
+                break;
+            case MENU:
+                io.github.jiggy4413.prisoncore.util.MenuBack.open(plugin, player);
                 break;
             case CLOSE:
                 Bukkit.getScheduler().runTask(plugin, new Runnable() {

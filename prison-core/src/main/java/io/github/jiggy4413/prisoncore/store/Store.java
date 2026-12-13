@@ -352,6 +352,19 @@ public final class Store implements Listener, CommandExecutor {
 
             if (!"main".equals(page)) {
                 button(player, "back", size);
+            } else {
+                ConfigurationSection mb = io.github.jiggy4413.prisoncore.util.MenuBack.section(
+                        config.getConfigurationSection("buttons.menu"), size - 9);
+                if (mb != null) {
+                    int slot = mb.getInt("slot", size - 9);
+                    if (slot < 0) {
+                        slot = size + slot;
+                    }
+                    if (slot >= 0 && slot < size) {
+                        inventory.setItem(slot, ItemTemplate.of(mb).build(player, null, null));
+                        buttons.put(slot, "menu");
+                    }
+                }
             }
             button(player, "close", size);
         }
@@ -375,6 +388,10 @@ public final class Store implements Listener, CommandExecutor {
             String button = buttons.get(slot);
             if ("close".equals(button)) {
                 player.closeInventory();
+                return;
+            }
+            if ("menu".equals(button)) {
+                io.github.jiggy4413.prisoncore.util.MenuBack.open(plugin, player);
                 return;
             }
             if ("back".equals(button)) {

@@ -22,6 +22,7 @@ public final class WarpsMenu implements InventoryHolder {
 
     private static final String CLOSE = "\u0000close";
     private static final String BACK = "\u0000back";
+    private static final String MENU = "\u0000menu";
 
     private final Warps warps;
     private final Player player;
@@ -103,6 +104,20 @@ public final class WarpsMenu implements InventoryHolder {
         button(page, c, "close", CLOSE, items, size);
         if (warps.backPage(pageId) != null) {
             button(page, c, "back", BACK, items, size);
+        } else {
+            // first page: back to the server menu (buttons.menu, default bottom left)
+            ConfigurationSection mb = page.getConfigurationSection("buttons.menu");
+            if (mb == null) {
+                mb = c.getConfigurationSection("buttons.menu");
+            }
+            mb = io.github.jiggy4413.prisoncore.util.MenuBack.section(mb, size - 9);
+            if (mb != null) {
+                int ms = mb.getInt("slot", size - 9);
+                if (ms >= 0 && ms < size && !items.containsKey(ms)) {
+                    items.put(ms, ItemTemplate.of(mb).build(player, null, null));
+                    actions.put(ms, MENU);
+                }
+            }
         }
 
         ConfigurationSection fillerSection = page.getConfigurationSection("filler");
@@ -176,6 +191,10 @@ public final class WarpsMenu implements InventoryHolder {
         }
         if (key.equals(BACK)) {
             openLater(warps.backPage(pageId));
+            return;
+        }
+        if (key.equals(MENU)) {
+            io.github.jiggy4413.prisoncore.util.MenuBack.open(warps.plugin(), player);
             return;
         }
         long now = System.currentTimeMillis();
