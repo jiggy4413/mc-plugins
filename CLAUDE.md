@@ -60,6 +60,14 @@ the "Latest build" release. See README.md for commands and setup.
   copy/paste from chat apps drop these characters, so PrisonCore 2.24.0 has `/prisoncore badges test | setup [priority] |
   set <group> <badge> [priority]` (`chat/RankBadges.java`, chars must match BADGE_CHARS in build_pack.py), which runs
   `lp group <g> meta setsuffix ...` from the console with the right characters.
+- Server menu (PrisonCore 2.26.0, `menu/ServerMenu.java`, `server-menu.yml`): a NETHER_STAR in the last hotbar slot
+  (item.slot 8, tagged with PDC key prisoncore:server_menu), given on join/respawn/world change, can't be dropped, moved,
+  swapped or lost on death (creative clicks are left alone). Right-click (or click it in your own inventory) opens a
+  3-row menu; buttons run a command AS THE PLAYER or `open: kits`. Owner's list: Mines (`prisonwarps mines`), Kits,
+  Donate (`prisonstore`), Cosmetics, Vaults (`vault`, AxVaults), plus our picks Ranks and Vote. NO Enchanter button
+  (owner's rule). Kits menu: built live from EssentialsX kits.yml; locked = no essentials.kits.<name>; cooldown from
+  Essentials' User#getKitTimestamp (reflection, userdata file as fallback); click runs `kit <name>`. `/kits` with no
+  args opens it; `/menu` (= /servermenu) opens the main menu and gives the item back.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

@@ -87,6 +87,10 @@ commands:
     usage: /blackmarket
     aliases: [bm]
     permission: prisoncore.blackmarket.use
+  servermenu:
+    description: Opens the server menu (also the item in the last hotbar slot)
+    usage: /menu
+    aliases: [menu]
   prisonranks:
     description: Opens the ranks menu.
     usage: /prisonranks [prestiges]

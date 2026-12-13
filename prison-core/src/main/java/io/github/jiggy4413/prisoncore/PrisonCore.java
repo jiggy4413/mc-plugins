@@ -59,6 +59,7 @@ public final class PrisonCore extends JavaPlugin {
     private io.github.jiggy4413.prisoncore.enchants.EnchantEffects enchantEffects;
     private io.github.jiggy4413.prisoncore.enchants.SpecialItems specialItems;
     private Store store;
+    private io.github.jiggy4413.prisoncore.menu.ServerMenu serverMenu;
     private io.github.jiggy4413.prisoncore.debug.TotemDebug totemDebug;
     private io.github.jiggy4413.prisoncore.npc.NpcCommandPass npcCommands;
     private io.github.jiggy4413.prisoncore.auto.AutoMine autoMine;
@@ -231,6 +232,14 @@ public final class PrisonCore extends JavaPlugin {
         npcCommands = new io.github.jiggy4413.prisoncore.npc.NpcCommandPass(this);
         npcCommands.load();
         getServer().getPluginManager().registerEvents(npcCommands, this);
+
+        serverMenu = new io.github.jiggy4413.prisoncore.menu.ServerMenu(this);
+        String smProblem = serverMenu.load();
+        if (smProblem != null) {
+            getLogger().warning(smProblem);
+        }
+        getServer().getPluginManager().registerEvents(serverMenu, this);
+        getCommand("servermenu").setExecutor(serverMenu);
 
         store = new Store(this);
         store.load();
@@ -594,6 +603,10 @@ public final class PrisonCore extends JavaPlugin {
                 if (enchantsProblem != null) {
                     sender.sendMessage(ChatColor.RED + enchantsProblem);
                 }
+                String smProblem = serverMenu.load();
+                if (smProblem != null) {
+                    sender.sendMessage(ChatColor.RED + smProblem);
+                }
                 npcCommands.load();
                 autoMine.load();
                 String boardProblem = board.load();
@@ -606,7 +619,7 @@ public final class PrisonCore extends JavaPlugin {
                     sender.sendMessage(Text.color("&cranks-menu.yml has a mistake, so nothing changed:"));
                     sender.sendMessage(ChatColor.GRAY + problem);
                 } else {
-                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml, chat.yml, blackmarket.yml). No new jar found."));
+                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml, chat.yml, blackmarket.yml, server-menu.yml). No new jar found."));
                 }
             } catch (Exception e) {
                 sender.sendMessage(Text.color("&cReload failed: " + e.getMessage() + " &7(check ranks-menu.yml for a YAML mistake)"));
