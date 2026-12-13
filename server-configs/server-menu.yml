@@ -180,7 +180,7 @@ vaults-menu:
   permission-mode: highest
   # Show vaults the player doesn't have yet (as locked icons), so they know more exist.
   show-locked: true
-  command: "axvault {number}"
+  command: "vault {number}"
   locked-message: "&cYou don't have this vault yet. &7Higher ranks get more vaults: &e/buy"
   back-slot: 31
   filler:
