@@ -1,0 +1,163 @@
+# ==============================================================================
+#  PrisonCore server menu  (the item in the last hotbar slot, /menu)
+#  Apply changes with /prisoncore reload.
+#
+#  Every player gets the menu item in their last hotbar slot when they join, respawn or change
+#  world. Right-clicking it (or clicking it in the inventory) opens the menu below. The item can't
+#  be dropped, moved, swapped to the off hand or lost on death.
+#
+#  Each button under "menu.buttons" can use:
+#    slot:        where it goes. 3 rows = slots 0-26, left to right, top to bottom
+#    command:     run this command AS THE PLAYER (no slash), so their own permissions apply
+#    open:        "kits" opens the kits menu (below)
+#    permission:  only players with this permission see the button
+#    material, name, lore, glow, item-model, texture ...  the look (same fields as the other menus)
+#  Formatting: & codes, &#RRGGBB, <gradient:#FF0000:#FFD700>text</gradient>, PlaceholderAPI
+# ==============================================================================
+
+item:
+  enabled: true
+  # 0-8, left to right. 8 = the far right hotbar slot.
+  slot: 8
+  material: NETHER_STAR
+  name: "<gradient:#FFAA00:#FFFF55>&lServer Menu</gradient> &7(Right Click)"
+  lore:
+    - "&7Mines, kits, cosmetics, vaults"
+    - "&7and more, all in one place."
+    - ""
+    - "&eRight click to open!"
+  # Worlds where players don't get the item (it's taken away there).
+  disabled-worlds: []
+
+menu:
+  title: "<gradient:#FFAA00:#FFFF55>&lClassic Prison</gradient>"
+  rows: 3
+  # Fills the empty slots. Remove this section for an empty background.
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    warps:
+      slot: 10
+      command: "prisonwarps"
+      material: ENDER_PEARL
+      name: "&3&lWarps"
+      lore:
+        - "&7The mines, spawn, the"
+        - "&7Black Market and more."
+        - ""
+        - "&eClick to open!"
+    kits:
+      slot: 12
+      open: kits
+      material: NETHERITE CHESTPLATE
+      name: "&6&lKits"
+      lore:
+        - "&7Claim your kits."
+        - ""
+        - "&eClick to open!"
+    donate:
+      slot: 15
+      command: "prisonstore"
+      material: EMERALD
+      name: "&a&lDonate"
+      lore:
+        - "&7Ranks, crate keys and more."
+        - "&7Every purchase supports the server!"
+        - ""
+        - "&eClick to open!"
+    cosmetics:
+      slot: 13
+      command: "cosmetics"
+      material: ELYTRA
+      name: "&d&lCosmetics"
+      lore:
+        - "&7Show off your back blings."
+        - ""
+        - "&eClick to open!"
+    vaults:
+      slot: 14
+      # AxVaults' player command. Change it if your vault plugin uses another one.
+      command: "vault"
+      material: CHEST
+      name: "&5&lVaults"
+      lore:
+        - "&7Your private storage."
+        - ""
+        - "&eClick to open!"
+    ranks:
+      slot: 11
+      command: "prisonranks"
+      material: EXPERIENCE_BOTTLE
+      name: "&e&lRanks"
+      lore:
+        - "&7Rank up and prestige."
+        - ""
+        - "&eClick to open!"
+    vote:
+      slot: 16
+      command: "vote"
+      material: PAPER
+      name: "&f&lVote"
+      lore:
+        - "&7Vote every day for"
+        - "&7crate keys and rewards!"
+        - ""
+        - "&eClick to open!"
+
+# ==============================================================================
+#  Kits menu  (from the Kits button, or /kits)
+#  The kits come straight from EssentialsX (plugins/Essentials/kits.yml). Only the kits listed under
+#  "show:" appear, in that order, so crate kits (fighter, legends) and kits you add later stay out of
+#  the menu until you add them to the list. Clicking one runs "/kit <name>" as the player, so
+#  Essentials still gives it and applies its own permission (essentials.kits.<name>) and cooldown.
+#  Under "kits.<kit name>" you can change one kit's look or position: slot, material, name, lore,
+#  glow ... and "hidden: true" to leave it out.
+#  Placeholders in name/lore: {kit} {status} {cooldown} {items}
+# ==============================================================================
+kits-menu:
+  title: "<gradient:#FFAA00:#FFFF55>&lKits</gradient>"
+  rows: 4
+  # The kits shown, in this order (Essentials kit names). Leave the list empty to show every kit.
+  show: [starter, food, vip, elite, ultra, kingpin]
+  # Commands that open this menu instead of Essentials' text list (only with no kit name after it).
+  open-commands: [kits]
+  # Slots the kits fill, in order (kits with their own slot go there instead).
+  slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  back-slot: 31
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  # How every kit looks unless it has its own entry under kits:
+  # (material defaults to the kit's first item)
+  ready:
+    name: "&a&l{kit}"
+    lore:
+      - "&7{items} items"
+      - ""
+      - "&aReady to claim!"
+      - "&eClick to claim."
+    glow: true
+  cooldown:
+    name: "&e&l{kit}"
+    lore:
+      - "&7{items} items"
+      - ""
+      - "&cAvailable in &f{cooldown}"
+  claimed:
+    name: "&7&l{kit}"
+    lore:
+      - "&7{items} items"
+      - ""
+      - "&cAlready claimed &7(one time only)"
+  locked:
+    material: GRAY_DYE
+    name: "&8&l{kit}"
+    lore:
+      - "&7{items} items"
+      - ""
+      - "&cLocked"
+  back:
+    material: ARROW
+    name: "&7Back"
+kits: {}
