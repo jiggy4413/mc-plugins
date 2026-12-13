@@ -107,9 +107,10 @@ menu:
 
 # ==============================================================================
 #  Kits menu  (from the Kits button, or /kits)
-#  The kits come straight from EssentialsX (plugins/Essentials/kits.yml), so a new kit shows up
-#  here by itself. Clicking one runs "/kit <name>" as the player, so Essentials still gives it and
-#  applies its own permission (essentials.kits.<name>) and cooldown.
+#  The kits come straight from EssentialsX (plugins/Essentials/kits.yml). Only the kits listed under
+#  "show:" appear, in that order, so crate kits (fighter, legends) and kits you add later stay out of
+#  the menu until you add them to the list. Clicking one runs "/kit <name>" as the player, so
+#  Essentials still gives it and applies its own permission (essentials.kits.<name>) and cooldown.
 #  Under "kits.<kit name>" you can change one kit's look or position: slot, material, name, lore,
 #  glow ... and "hidden: true" to leave it out.
 #  Placeholders in name/lore: {kit} {status} {cooldown} {items}
@@ -117,6 +118,8 @@ menu:
 kits-menu:
   title: "<gradient:#FFAA00:#FFFF55>&lKits</gradient>"
   rows: 4
+  # The kits shown, in this order (Essentials kit names). Leave the list empty to show every kit.
+  show: [starter, food, vip, elite, ultra, kingpin]
   # Commands that open this menu instead of Essentials' text list (only with no kit name after it).
   open-commands: [kits]
   # Slots the kits fill, in order (kits with their own slot go there instead).

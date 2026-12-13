@@ -80,6 +80,8 @@ the "Latest build" release. See README.md for commands and setup.
   Vaults (AxVaults) and Vote (VotingPlugin) are other plugins' menus: no back button possible there.
   2.27.1: kits menu shows each kit once when kits.yml has case duplicates (the server had old VIP/Elite/Ultra/Kingpin
   next to /createkit's vip/elite/ultra/kingpin; Essentials only uses the lower-case ones). Owner got a cleaned kits.yml.
+  2.27.2 (owner's rule): kits menu is an ALLOW LIST, `kits-menu.show: [starter, food, vip, elite, ultra, kingpin]`
+  (shown in that order). Crate kits (fighter, legends) and any future kit stay out unless added to the list.
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

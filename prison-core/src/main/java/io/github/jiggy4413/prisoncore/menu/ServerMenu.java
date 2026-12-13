@@ -334,7 +334,7 @@ public final class ServerMenu implements Listener, CommandExecutor {
                 Text.color(p, km == null ? "Kits" : km.getString("title", "Kits")));
         holder.inventory = inv;
 
-        Map<String, ConfigurationSection> kits = essentialsKits();
+        Map<String, ConfigurationSection> kits = shownKits(km, essentialsKits());
         List<Integer> free = new ArrayList<Integer>(km == null ? Collections.<Integer>emptyList() : km.getIntegerList("slots"));
         ConfigurationSection overrides = config.getConfigurationSection("kits");
         // kits with their own slot first, so the auto slots skip them
@@ -552,6 +552,27 @@ public final class ServerMenu implements Listener, CommandExecutor {
             ConfigurationSection s = kits.getConfigurationSection(name);
             if (s != null) {
                 out.put(name, s);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * kits-menu.show: only these kits, in this order (owner's rule: donor kits, food and starter; crate kits like
+     * fighter/legends and any kit added later stay out until they're added to the list). Empty = every kit.
+     */
+    private static Map<String, ConfigurationSection> shownKits(ConfigurationSection km, Map<String, ConfigurationSection> all) {
+        List<String> show = km == null ? Collections.<String>emptyList() : km.getStringList("show");
+        if (show.isEmpty()) {
+            return all;
+        }
+        Map<String, ConfigurationSection> out = new LinkedHashMap<String, ConfigurationSection>();
+        for (String want : show) {
+            for (Map.Entry<String, ConfigurationSection> e : all.entrySet()) {
+                if (e.getKey().equalsIgnoreCase(want.trim()) && !out.containsKey(e.getKey())) {
+                    out.put(e.getKey(), e.getValue());
+                    break;
+                }
             }
         }
         return out;
