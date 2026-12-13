@@ -7,7 +7,7 @@
 #  be dropped, moved, swapped to the off hand or lost on death.
 #
 #  Each button under "menu.buttons" can use:
-#    slot:        where it goes. 3 rows = slots 0-26, left to right, top to bottom
+#    slot:        where it goes. 4 rows = slots 0-35, left to right, top to bottom
 #    command:     run this command AS THE PLAYER (no slash), so their own permissions apply
 #    open:        "kits" opens the kits menu (below)
 #    permission:  only players with this permission see the button
@@ -31,11 +31,12 @@ item:
 
 menu:
   title: "<gradient:#FFAA00:#FFFF55>&lClassic Prison</gradient>"
-  rows: 3
+  rows: 4
   # Fills the empty slots. Remove this section for an empty background.
   filler:
     material: GRAY_STAINED_GLASS_PANE
     name: " "
+  # Two rows of four: Mines, Warps, Kits, Ranks / Cosmetics, Vaults, Vote, Donate
   buttons:
     mines:
       slot: 10
@@ -47,8 +48,18 @@ menu:
         - "&7you've unlocked."
         - ""
         - "&eClick to open!"
+    warps:
+      slot: 12
+      command: "warps"
+      material: COMPASS
+      name: "&3&lWarps"
+      lore:
+        - "&7Spawn, the Black Market"
+        - "&7and every other warp."
+        - ""
+        - "&eClick to open!"
     kits:
-      slot: 11
+      slot: 14
       open: kits
       material: CHEST
       name: "&6&lKits"
@@ -56,18 +67,17 @@ menu:
         - "&7Claim your kits."
         - ""
         - "&eClick to open!"
-    donate:
-      slot: 12
-      command: "prisonstore"
-      material: EMERALD
-      name: "&a&lDonate"
+    ranks:
+      slot: 16
+      command: "ranks"
+      material: EXPERIENCE_BOTTLE
+      name: "&e&lRanks"
       lore:
-        - "&7Ranks, crate keys and more."
-        - "&7Every purchase supports the server!"
+        - "&7Rank up and prestige."
         - ""
         - "&eClick to open!"
     cosmetics:
-      slot: 13
+      slot: 19
       command: "cosmetics"
       material: ELYTRA
       name: "&d&lCosmetics"
@@ -76,7 +86,7 @@ menu:
         - ""
         - "&eClick to open!"
     vaults:
-      slot: 14
+      slot: 21
       # AxVaults' player command. Change it if your vault plugin uses another one.
       command: "vault"
       material: ENDER_CHEST
@@ -85,23 +95,24 @@ menu:
         - "&7Your private storage."
         - ""
         - "&eClick to open!"
-    ranks:
-      slot: 15
-      command: "ranks"
-      material: EXPERIENCE_BOTTLE
-      name: "&e&lRanks"
-      lore:
-        - "&7Rank up and prestige."
-        - ""
-        - "&eClick to open!"
     vote:
-      slot: 16
+      slot: 23
       command: "vote"
       material: PAPER
       name: "&f&lVote"
       lore:
         - "&7Vote every day for"
         - "&7crate keys and rewards!"
+        - ""
+        - "&eClick to open!"
+    donate:
+      slot: 25
+      command: "prisonstore"
+      material: EMERALD
+      name: "&a&lDonate"
+      lore:
+        - "&7Ranks, crate keys and more."
+        - "&7Every purchase supports the server!"
         - ""
         - "&eClick to open!"
 

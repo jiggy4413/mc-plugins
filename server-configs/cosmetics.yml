@@ -21,6 +21,12 @@ menu:
   mystery-lore:
     - "&7A mystery back bling."
     - "&7Find it in a crate to see what it is."
+  # Back button (bottom left corner). By default it opens the server menu (/menu).
+  back:
+    enabled: true
+    material: ARROW
+    name: "&7Back"
+    command: "menu"
 
 back-blings:
   # ---- WINTER ---- #

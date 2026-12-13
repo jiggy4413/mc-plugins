@@ -68,6 +68,8 @@ the "Latest build" release. See README.md for commands and setup.
   (owner's rule). Kits menu: built live from EssentialsX kits.yml; locked = no essentials.kits.<name>; cooldown from
   Essentials' User#getKitTimestamp (reflection, userdata file as fallback); click runs `kit <name>`. `/kits` with no
   args opens it; `/menu` (= /servermenu) opens the main menu and gives the item back.
+  2.26.1: 4 rows, two rows of four (slots 10/12/14/16, 19/21/23/25): Mines, Warps (`warps`, owner asked), Kits, Ranks /
+  Cosmetics, Vaults, Vote, Donate. Cosmetics menu got a back button (bottom left, cosmetics.yml menu.back, runs `menu`).
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar
   (his pick "B3"), drawn from scratch in `concepts/blocks/froglight_window.py` (not an edit of Mojang's texture).

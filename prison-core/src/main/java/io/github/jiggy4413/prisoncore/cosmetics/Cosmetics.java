@@ -536,6 +536,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
     private static final class Holder implements InventoryHolder {
         Inventory inventory;
         int removeSlot;
+        int backSlot = -1;
         final List<String> slots = new ArrayList<String>();
 
         @Override
@@ -561,6 +562,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
         int rows = Math.max(1, Math.min(4, (shown + 6) / 7));
         int size = 9 * (rows + 2);
         h.removeSlot = size - 5;
+        // back button (bottom left): goes to the server menu by default (cosmetics.yml menu.back)
+        h.backSlot = config.getBoolean("menu.back.enabled", true) ? size - 9 : -1;
         Inventory inv = Bukkit.createInventory(h, size, Text.color(p, config.getString("menu.title", "&8Cosmetics")));
         h.inventory = inv;
         fill(p, h);
@@ -622,6 +625,14 @@ public final class Cosmetics implements Listener, CommandExecutor {
         nm.setDisplayName(Text.color("&cRemove back bling"));
         none.setItemMeta(nm);
         inv.setItem(h.removeSlot, none);
+        if (h.backSlot >= 0) {
+            Material bm = Material.matchMaterial(config.getString("menu.back.material", "ARROW"));
+            ItemStack back = new ItemStack(bm == null ? Material.ARROW : bm);
+            ItemMeta bmeta = back.getItemMeta();
+            bmeta.setDisplayName(Text.color(p, config.getString("menu.back.name", "&7Back")));
+            back.setItemMeta(bmeta);
+            inv.setItem(h.backSlot, back);
+        }
     }
 
     /** menu.locked: "hide" = locked back blings aren't in the menu at all. */
@@ -679,6 +690,20 @@ public final class Cosmetics implements Listener, CommandExecutor {
         Player p = (Player) event.getWhoClicked();
         Holder h = (Holder) event.getView().getTopInventory().getHolder();
         int slot = event.getRawSlot();
+        if (slot == h.backSlot) {
+            final String cmd = config.getString("menu.back.command", "menu").trim().replaceFirst("^/", "");
+            final Player who = p;
+            p.closeInventory();
+            if (!cmd.isEmpty()) {
+                Bukkit.getScheduler().runTask(plugin, new Runnable() {
+                    @Override
+                    public void run() {
+                        who.performCommand(cmd);
+                    }
+                });
+            }
+            return;
+        }
         if (slot == h.removeSlot) {
             if (worn(p) != null) {
                 wear(p, null);
