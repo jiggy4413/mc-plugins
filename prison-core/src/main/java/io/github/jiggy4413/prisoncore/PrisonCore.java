@@ -540,15 +540,13 @@ public final class PrisonCore extends JavaPlugin {
                 sender.sendMessage(Text.color("&cYou don't have permission to do that."));
                 return true;
             }
-            // a newer PrisonCore jar was dropped in: swap to it live
+            // A newer jar was dropped in. Live swapping is OFF: on Paper 1.21.11 the old copy wasn't fully unloaded,
+            // so every swap left another PrisonCore running (6 in /pl) and commands/menus stopped working.
+            // Only the configs reload; the new jar needs a restart.
             File update = hotSwap.findUpdate();
             if (update != null) {
-                sender.sendMessage(Text.color("&eNew PrisonCore jar found (&f" + update.getName() + "&e), updating..."));
-                String error = hotSwap.start(update, sender);
-                if (error != null) {
-                    sender.sendMessage(Text.color("&c" + error));
-                }
-                return true;
+                sender.sendMessage(Text.color("&eNew PrisonCore jar found (&f" + update.getName()
+                        + "&e). &cRestart the server to load it &7(delete the old PrisonCore jar first). Reloading configs only."));
             }
 
             // otherwise just reload the config

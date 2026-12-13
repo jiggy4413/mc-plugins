@@ -60,6 +60,9 @@ the "Latest build" release. See README.md for commands and setup.
   copy/paste from chat apps drop these characters, so PrisonCore 2.24.0 has `/prisoncore badges test | setup [priority] |
   set <group> <badge> [priority]` (`chat/RankBadges.java`, chars must match BADGE_CHARS in build_pack.py), which runs
   `lp group <g> meta setsuffix ...` from the console with the right characters.
+- Live jar swap DISABLED (2.28.2): `/prisoncore reload` used to hot-swap a newly dropped jar (update/HotSwap.java). On
+  Paper 1.21.11 the old copy wasn't fully unloaded, so after several updates /pl showed PrisonCore 6 times and no
+  commands/menus worked until a restart. Reload now only reloads configs and says to restart for a new jar.
 - Server menu (PrisonCore 2.26.0, `menu/ServerMenu.java`, `server-menu.yml`): a NETHER_STAR in the last hotbar slot
   (item.slot 8, tagged with PDC key prisoncore:server_menu), given on join/respawn/world change, can't be dropped, moved,
   swapped or lost on death (creative clicks are left alone). Right-click (or click it in your own inventory) opens a
