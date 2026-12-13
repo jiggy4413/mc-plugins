@@ -538,7 +538,17 @@ public final class ServerMenu implements Listener, CommandExecutor {
         if (kits == null) {
             return out;
         }
+        // Essentials looks kits up in lower case, so "VIP" and "vip" are the same kit and only "vip" is ever given.
+        // Show each kit once: the lower-case entry when both exist.
+        Map<String, String> byLower = new LinkedHashMap<String, String>();
         for (String name : kits.getKeys(false)) {
+            String lower = name.toLowerCase(Locale.ROOT);
+            String seen = byLower.get(lower);
+            if (seen == null || name.equals(lower)) {
+                byLower.put(lower, name);
+            }
+        }
+        for (String name : byLower.values()) {
             ConfigurationSection s = kits.getConfigurationSection(name);
             if (s != null) {
                 out.put(name, s);
