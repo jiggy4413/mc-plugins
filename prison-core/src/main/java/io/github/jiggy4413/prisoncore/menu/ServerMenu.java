@@ -256,12 +256,12 @@ public final class ServerMenu implements Listener, CommandExecutor {
 
     /** Our menus. "kits" = the kits page, otherwise the main page. Slot -> button/kit id. */
     static final class MenuHolder implements InventoryHolder {
-        final boolean kits;
+        final String page;
         final Map<Integer, String> actions = new HashMap<Integer, String>();
         Inventory inventory;
 
-        MenuHolder(boolean kits) {
-            this.kits = kits;
+        MenuHolder(String page) {
+            this.page = page;
         }
 
         @Override
@@ -279,6 +279,8 @@ public final class ServerMenu implements Listener, CommandExecutor {
                 }
                 if ("kits".equals(page)) {
                     openKits(p);
+                } else if ("vaults".equals(page)) {
+                    openVaults(p);
                 } else {
                     openMain(p);
                 }
@@ -300,7 +302,7 @@ public final class ServerMenu implements Listener, CommandExecutor {
 
     public void openMain(Player p) {
         int rows = Math.max(1, Math.min(6, config.getInt("menu.rows", 3)));
-        MenuHolder holder = new MenuHolder(false);
+        MenuHolder holder = new MenuHolder("main");
         Inventory inv = Bukkit.createInventory(holder, rows * 9, Text.color(p, config.getString("menu.title", "Menu")));
         holder.inventory = inv;
         ConfigurationSection buttons = config.getConfigurationSection("menu.buttons");
@@ -329,7 +331,7 @@ public final class ServerMenu implements Listener, CommandExecutor {
     public void openKits(Player p) {
         ConfigurationSection km = config.getConfigurationSection("kits-menu");
         int rows = Math.max(1, Math.min(6, km == null ? 4 : km.getInt("rows", 4)));
-        MenuHolder holder = new MenuHolder(true);
+        MenuHolder holder = new MenuHolder("kits");
         Inventory inv = Bukkit.createInventory(holder, rows * 9,
                 Text.color(p, km == null ? "Kits" : km.getString("title", "Kits")));
         holder.inventory = inv;
@@ -373,6 +375,51 @@ public final class ServerMenu implements Listener, CommandExecutor {
             }
         }
         fill(inv, p, km == null ? null : km.getConfigurationSection("filler"));
+        p.openInventory(inv);
+    }
+
+    /**
+     * The vaults page: one icon per AxVaults vault the player has (axvaults.vault.<n>), plus locked ones up to
+     * vaults-menu.max. Clicking runs vaults-menu.command ("axvault {number}") so AxVaults opens the vault itself.
+     */
+    public void openVaults(Player p) {
+        ConfigurationSection vm = config.getConfigurationSection("vaults-menu");
+        int rows = Math.max(2, Math.min(6, vm == null ? 4 : vm.getInt("rows", 4)));
+        MenuHolder holder = new MenuHolder("vaults");
+        Inventory inv = Bukkit.createInventory(holder, rows * 9,
+                Text.color(p, vm == null ? "Vaults" : vm.getString("title", "Vaults")));
+        holder.inventory = inv;
+        List<Integer> slots = vm == null ? Collections.<Integer>emptyList() : vm.getIntegerList("slots");
+        int max = Math.min(slots.size(), vm == null ? 0 : vm.getInt("max", 14));
+        boolean showLocked = vm == null || vm.getBoolean("show-locked", true);
+        int placed = 0;
+        for (int n = 1; n <= max; n++) {
+            boolean have = p.hasPermission("axvaults.vault." + n);
+            if (!have && !showLocked) {
+                continue;
+            }
+            int slot = slots.get(placed++);
+            if (slot < 0 || slot >= inv.getSize()) {
+                continue;
+            }
+            Map<String, String> ph = Collections.singletonMap("{number}", String.valueOf(n));
+            ConfigurationSection look = vm == null ? null : vm.getConfigurationSection(have ? "vault" : "locked");
+            ItemStack icon = ItemTemplate.of(look).build(p, ph, null);
+            if (have) {
+                icon.setAmount(Math.min(64, n));
+            }
+            inv.setItem(slot, icon);
+            holder.actions.put(slot, have ? "vault:" + n : "locked");
+        }
+        if (vm != null && vm.isConfigurationSection("back")) {
+            int back = vm.getInt("back-slot", -1);
+            if (back >= 0 && back < inv.getSize()) {
+                inv.setItem(back, ItemTemplate.of(vm.getConfigurationSection("back"))
+                        .build(p, Collections.<String, String>emptyMap(), null));
+                holder.actions.put(back, "back");
+            }
+        }
+        fill(inv, p, vm == null ? null : vm.getConfigurationSection("filler"));
         p.openInventory(inv);
     }
 
@@ -434,6 +481,28 @@ public final class ServerMenu implements Listener, CommandExecutor {
             openLater(p, null);
             return;
         }
+        if (action.startsWith("vault:")) {
+            final String number = action.substring(6);
+            final String template = config.getString("vaults-menu.command", "axvault {number}");
+            p.closeInventory();
+            Bukkit.getScheduler().runTask(plugin, new Runnable() {
+                @Override
+                public void run() {
+                    p.chat("/" + template.trim().replaceFirst("^/", "").replace("{number}", number));
+                }
+            });
+            return;
+        }
+        if (action.equals("locked")) {
+            if (Feedback.deny(p)) {
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.6f, 1f);
+                String msg = config.getString("vaults-menu.locked-message", "");
+                if (!msg.isEmpty()) {
+                    p.sendMessage(Text.color(p, msg));
+                }
+            }
+            return;
+        }
         if (action.startsWith("kit:")) {
             final String kit = action.substring(4);
             p.closeInventory();
@@ -450,8 +519,9 @@ public final class ServerMenu implements Listener, CommandExecutor {
             return;
         }
         p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.2f);
-        if ("kits".equalsIgnoreCase(b.getString("open", ""))) {
-            openLater(p, "kits");
+        String open = b.getString("open", "");
+        if ("kits".equalsIgnoreCase(open) || "vaults".equalsIgnoreCase(open)) {
+            openLater(p, open.toLowerCase(Locale.ROOT));
             return;
         }
         final String cmd = b.getString("command", "").trim().replaceFirst("^/", "");

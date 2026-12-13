@@ -9,7 +9,7 @@
 #  Each button under "menu.buttons" can use:
 #    slot:        where it goes. 3 rows = slots 0-26, left to right, top to bottom
 #    command:     run this command AS THE PLAYER (no slash), so their own permissions apply
-#    open:        "kits" opens the kits menu (below)
+#    open:        "kits" or "vaults" opens that menu (below)
 #    permission:  only players with this permission see the button
 #    material, name, lore, glow, item-model, texture ...  the look (same fields as the other menus)
 #  Formatting: & codes, &#RRGGBB, <gradient:#FF0000:#FFD700>text</gradient>, PlaceholderAPI
@@ -77,8 +77,7 @@ menu:
         - "&eClick to open!"
     vaults:
       slot: 14
-      # AxVaults' player command. Change it if your vault plugin uses another one.
-      command: "vault"
+      open: vaults
       material: ENDER_CHEST
       name: "&5&lVaults"
       lore:
@@ -161,3 +160,40 @@ kits-menu:
     material: ARROW
     name: "&7Back"
 kits: {}
+
+# ==============================================================================
+#  Vaults menu  (the Vaults button with "open: vaults")
+#  One icon per AxVaults vault the player can use (permission axvaults.vault.<number>), with locked
+#  ones after it up to "max". Clicking a vault runs the command below as the player, so AxVaults
+#  opens the vault itself (players need axvaults.openremote to open a vault by number).
+#  Placeholder in name/lore: {number}
+# ==============================================================================
+vaults-menu:
+  title: "<gradient:#FFAA00:#FFFF55>&lVaults</gradient>"
+  rows: 4
+  # How many vaults to show (owned + locked), filling these slots in order.
+  max: 14
+  slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  # Show vaults the player doesn't have yet (as locked icons), so they know more exist.
+  show-locked: true
+  command: "axvault {number}"
+  locked-message: "&cYou don't have this vault yet. &7Higher ranks get more vaults: &e/buy"
+  back-slot: 31
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  vault:
+    material: CHEST
+    name: "&5&lVault #{number}"
+    lore:
+      - ""
+      - "&eClick to open."
+  locked:
+    material: GRAY_DYE
+    name: "&8&lVault #{number}"
+    lore:
+      - ""
+      - "&cLocked"
+  back:
+    material: ARROW
+    name: "&7Back"
