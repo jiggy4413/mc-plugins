@@ -84,7 +84,8 @@ the "Latest build" release. See README.md for commands and setup.
   (shown in that order). Crate kits (fighter, legends) and any future kit stay out unless added to the list.
   2.28.0: Vaults button is `open: vaults`: PrisonCore's own vault page (AxVaults' selector can't take a Back button):
   vaults 1..max (14), owned = axvaults.vault.<n>, locked ones after; click runs `axvault {number}` (players need
-  axvaults.openremote), Back to the server menu. Settings: server-menu.yml vaults-menu. server-configs/server-menu.yml
+  axvaults.openremote), Back to the server menu. 2.28.1: vaults-menu.permission-mode: highest (default; the server's
+  AxVaults setup: axvaults.vault.10 = vaults 1-10) or exact. Settings: server-menu.yml vaults-menu. server-configs/server-menu.yml
   is the owner's own copy (his slots/icons).
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar

@@ -392,9 +392,21 @@ public final class ServerMenu implements Listener, CommandExecutor {
         List<Integer> slots = vm == null ? Collections.<Integer>emptyList() : vm.getIntegerList("slots");
         int max = Math.min(slots.size(), vm == null ? 0 : vm.getInt("max", 14));
         boolean showLocked = vm == null || vm.getBoolean("show-locked", true);
+        // "highest": axvaults.vault.10 = vaults 1-10 (AxVaults' permission-mode the server uses);
+        // "exact": each axvaults.vault.<n> opens only vault n.
+        boolean highestMode = !"exact".equalsIgnoreCase(vm == null ? "highest" : vm.getString("permission-mode", "highest"));
+        int highest = 0;
+        if (highestMode) {
+            for (int n = Math.max(max, 100); n >= 1; n--) {
+                if (p.hasPermission("axvaults.vault." + n)) {
+                    highest = n;
+                    break;
+                }
+            }
+        }
         int placed = 0;
         for (int n = 1; n <= max; n++) {
-            boolean have = p.hasPermission("axvaults.vault." + n);
+            boolean have = highestMode ? n <= highest : p.hasPermission("axvaults.vault." + n);
             if (!have && !showLocked) {
                 continue;
             }
