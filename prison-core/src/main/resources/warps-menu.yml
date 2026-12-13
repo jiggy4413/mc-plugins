@@ -109,7 +109,7 @@ menus:
       free:
         slot: 16
         display: "&6&lFree"
-        icon: CHEST
+        icon: GRASS_BLOCK
       spawn:
         slot: 13
         command: spawn
@@ -118,7 +118,7 @@ menus:
       blackmarket:
         slot: 14
         display: "&8&lBlack Market"
-        icon: ENDER_CHEST
+        icon: VAULT
       fishing:
         slot: 15
         display: "&b&lFishing"
