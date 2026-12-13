@@ -88,7 +88,8 @@ the "Latest build" release. See README.md for commands and setup.
   2.28.0: Vaults button is `open: vaults`: PrisonCore's own vault page (AxVaults' selector can't take a Back button):
   vaults 1..max (14), owned = axvaults.vault.<n>, locked ones after; click runs `axvault {number}` (players need
   axvaults.openremote), Back to the server menu. 2.28.1: vaults-menu.permission-mode: highest (default; the server's
-  AxVaults setup: axvaults.vault.10 = vaults 1-10) or exact. Settings: server-menu.yml vaults-menu. server-configs/server-menu.yml
+  AxVaults setup: axvaults.vault.10 = vaults 1-10) or exact. REVERTED by the owner (Dec 12): the Vaults button is back to
+  `command: "vault"` (AxVaults' own menu, no Back button); the vaults-menu page code/config stays but is unused. Settings: server-menu.yml vaults-menu. server-configs/server-menu.yml
   is the owner's own copy (his slots/icons).
 - Barred window froglight (Nov 2026): the owner uses ochre froglights as lit windows. The pack retextures
   minecraft:block/ochre_froglight_side + _top with yellow light behind 3 thin (1px) iron bars and 1 crossbar

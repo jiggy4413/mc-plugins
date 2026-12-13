@@ -77,7 +77,8 @@ menu:
         - "&eClick to open!"
     vaults:
       slot: 14
-      open: vaults
+      # Opens AxVaults' own vault menu.
+      command: "vault"
       material: CHEST
       name: "&5&lVaults"
       lore:
