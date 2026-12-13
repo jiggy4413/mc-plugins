@@ -462,7 +462,9 @@ public final class ServerMenu implements Listener, CommandExecutor {
         Bukkit.getScheduler().runTask(plugin, new Runnable() {
             @Override
             public void run() {
-                p.performCommand(cmd.replace("{player}", p.getName()));
+                // chat("/...") instead of performCommand: it goes through the normal command path, so commands
+                // other plugins take over (PrisonCore's /warps and /ranks menus) open those menus too
+                p.chat("/" + cmd.replace("{player}", p.getName()));
             }
         });
     }
