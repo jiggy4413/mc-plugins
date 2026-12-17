@@ -44,13 +44,25 @@ def icon(img, size, at, flip=False, rot=0):
     im.alpha_composite(outline(i, (11, 12, 14, 255), 5), P(*at))
 
 
-icon(cr.sword("#7FE3F2", "#D9FBFF", "#3D3A46", "#6B4423"), 230, (330, 120))     # sword sticking up, back
-icon(cr.coin(), 120, (470, 280))                                                  # coin right
-icon(cr.gem(), 170, (150, 220))                                                   # diamond left
-icon(cr.money_bag(), 210, (270, 205))                                             # money bag centre
-icon(cr.coin(), 100, (195, 330))                                                  # coin front left
-icon(cr.gem(), 110, (430, 330))                                                   # small diamond front right
+# back of the pile, inside the chest (everything stays between the lid's sides, x 110-640)
+icon(cr.sword("#7FE3F2", "#D9FBFF", "#3D3A46", "#6B4423"), 230, (390, 95))       # sword standing up at the back
+icon(cr.money_bag(), 150, (455, 205))                                              # second money bag, right
+icon(cr.gem("#7CFFA8", "#22B35A"), 120, (500, 250))                                # emerald
+icon(cr.gem(), 150, (120, 215))                                                    # diamond, left
+icon(cr.gem("#FF9AAA", "#D42A3C"), 110, (230, 235))                                # ruby
+icon(cr.money_bag(), 200, (285, 175))                                              # big money bag, centre top
+# a heap of coins filling the top of the chest
+for (x, y, s) in [(115, 320, 85), (175, 300, 90), (245, 300, 85), (320, 315, 80), (395, 300, 90),
+                  (470, 300, 85), (540, 315, 90), (580, 325, 75), (210, 340, 75), (440, 345, 75),
+                  (140, 355, 70), (520, 355, 70), (300, 350, 70), (370, 355, 70)]:
+    icon(cr.coin(), s, (x, y))
 im.alpha_composite(front, (0, OY + 415))
+# spilling over the front edge and onto the ground (drawn over the front, never over the lock)
+for (x, y, s) in [(150, 385, 70), (225, 395, 60), (470, 390, 65), (555, 385, 70), (-5, 610, 75), (60, 650, 55),
+                  (680, 620, 70), (640, 655, 55)]:
+    icon(cr.coin(), s, (x, y))
+icon(cr.gem(), 80, (610, 560))
+icon(cr.gem("#7CFFA8", "#22B35A"), 70, (25, 560))
 
 out = os.path.join(BR, "crates", "loot-chest-logo.png")
 im.save(out)
