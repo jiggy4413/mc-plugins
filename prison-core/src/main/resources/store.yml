@@ -85,7 +85,7 @@ menus:
         glow: true
         name: "&b&lRanks"
         lore:
-          - "&7VIP, Ultra, Elite and Kingpin."
+          - "&7VIP, Elite, Ultra and Kingpin."
           - ""
           - "&eClick to view"
         open: ranks
@@ -95,7 +95,7 @@ menus:
         glow: true
         name: "&d&lCrate Keys"
         lore:
-          - "&7Classic, Mega and Legendary keys."
+          - "&7Classic, Mega, Legendary and Winter keys."
           - ""
           - "&eClick to view"
         open: keys
@@ -130,7 +130,7 @@ menus:
           - "&eClick to buy"
         link: ""
       ultra:
-        slot: 21
+        slot: 23
         material: DIAMOND
         glow: true
         name: "&b&lULTRA"
@@ -144,7 +144,7 @@ menus:
           - "&eClick to buy"
         link: ""
       elite:
-        slot: 23
+        slot: 21
         material: EMERALD
         glow: true
         name: "&a&lELITE"
@@ -178,45 +178,259 @@ menus:
     back: main
     items:
       classic:
+        slot: 19
+        material: TRIPWIRE_HOOK
+        glow: true
+        name: "&e&lClassic Keys"
+        lore:
+          - "&7Opens the &eClassic Crate&7."
+          - ""
+          - "&7Buy &f1&7, &f5 &7or &f10 &a+1 free&7."
+          - ""
+          - "&eClick to choose"
+        open: keys-classic
+      mega:
+        slot: 21
+        material: TRIPWIRE_HOOK
+        glow: true
+        name: "&b&lMega Keys"
+        lore:
+          - "&7Opens the &bMega Crate&7."
+          - ""
+          - "&7Buy &f1&7, &f5 &7or &f10 &a+1 free&7."
+          - ""
+          - "&eClick to choose"
+        open: keys-mega
+      legendary:
+        slot: 23
+        material: TRIPWIRE_HOOK
+        glow: true
+        name: "&c&lLegendary Keys"
+        lore:
+          - "&7Opens the &cLegendary Crate&7."
+          - ""
+          - "&7Buy &f1&7, &f5 &7or &f10 &a+1 free&7."
+          - ""
+          - "&eClick to choose"
+        open: keys-legendary
+      winter:
+        slot: 25
+        material: TRIPWIRE_HOOK
+        glow: true
+        name: "&f&lWinter Keys"
+        lore:
+          - "&7Opens the &fWinter Crate&7."
+          - ""
+          - "&7Buy &f1&7, &f5 &7or &f10 &a+1 free&7."
+          - ""
+          - "&eClick to choose"
+        open: keys-winter
+
+  # Classic keys: 1, 5, or 10 + 1 free. Put each Tebex package ID in "package:".
+  keys-classic:
+    title: "<gradient:#FFAA00:#FFFF55>&lClassic Keys</gradient>"
+    rows: 5
+    back: keys
+    items:
+      one:
         slot: 20
         material: TRIPWIRE_HOOK
-        glow: true
-        name: "&7&lClassic Key"
+        amount: 1
+        name: "&e&l1 Classic Key"
         package: 0
         price: "See store"
         lore:
-          - "&7Opens the Classic Crate."
+          - "&7One key for the &eClassic Crate&7."
           - ""
           - "&7Price: &a{price}"
           - ""
           - "&eClick to buy"
         link: ""
-      mega:
+      five:
         slot: 22
         material: TRIPWIRE_HOOK
-        glow: true
-        name: "&d&lMega Key"
+        amount: 5
+        name: "&e&l5 Classic Keys"
         package: 0
         price: "See store"
         lore:
-          - "&7Opens the Mega Crate."
+          - "&7Five keys for the &eClassic Crate&7."
           - ""
           - "&7Price: &a{price}"
           - ""
           - "&eClick to buy"
         link: ""
-      legendary:
+      eleven:
         slot: 24
         material: TRIPWIRE_HOOK
+        amount: 11
         glow: true
-        name: "&6&lLegendary Key"
+        name: "&e&l10 Classic Keys &a&l+1 FREE"
         package: 0
         price: "See store"
         lore:
-          - "&7Opens the Legendary Crate."
+          - "&7Eleven keys for the &eClassic Crate&7:"
+          - "&710 keys plus &a1 free&7."
           - ""
           - "&7Price: &a{price}"
           - ""
+          - "&6&lBEST VALUE"
+          - "&eClick to buy"
+        link: ""
+
+  # Mega keys: 1, 5, or 10 + 1 free. Put each Tebex package ID in "package:".
+  keys-mega:
+    title: "<gradient:#FFAA00:#FFFF55>&lMega Keys</gradient>"
+    rows: 5
+    back: keys
+    items:
+      one:
+        slot: 20
+        material: TRIPWIRE_HOOK
+        amount: 1
+        name: "&b&l1 Mega Key"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7One key for the &bMega Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      five:
+        slot: 22
+        material: TRIPWIRE_HOOK
+        amount: 5
+        name: "&b&l5 Mega Keys"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Five keys for the &bMega Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      eleven:
+        slot: 24
+        material: TRIPWIRE_HOOK
+        amount: 11
+        glow: true
+        name: "&b&l10 Mega Keys &a&l+1 FREE"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Eleven keys for the &bMega Crate&7:"
+          - "&710 keys plus &a1 free&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&6&lBEST VALUE"
+          - "&eClick to buy"
+        link: ""
+
+  # Legendary keys: 1, 5, or 10 + 1 free. Put each Tebex package ID in "package:".
+  keys-legendary:
+    title: "<gradient:#FFAA00:#FFFF55>&lLegendary Keys</gradient>"
+    rows: 5
+    back: keys
+    items:
+      one:
+        slot: 20
+        material: TRIPWIRE_HOOK
+        amount: 1
+        name: "&c&l1 Legendary Key"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7One key for the &cLegendary Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      five:
+        slot: 22
+        material: TRIPWIRE_HOOK
+        amount: 5
+        name: "&c&l5 Legendary Keys"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Five keys for the &cLegendary Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      eleven:
+        slot: 24
+        material: TRIPWIRE_HOOK
+        amount: 11
+        glow: true
+        name: "&c&l10 Legendary Keys &a&l+1 FREE"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Eleven keys for the &cLegendary Crate&7:"
+          - "&710 keys plus &a1 free&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&6&lBEST VALUE"
+          - "&eClick to buy"
+        link: ""
+
+  # Winter keys: 1, 5, or 10 + 1 free. Put each Tebex package ID in "package:".
+  keys-winter:
+    title: "<gradient:#FFAA00:#FFFF55>&lWinter Keys</gradient>"
+    rows: 5
+    back: keys
+    items:
+      one:
+        slot: 20
+        material: TRIPWIRE_HOOK
+        amount: 1
+        name: "&f&l1 Winter Key"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7One key for the &fWinter Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      five:
+        slot: 22
+        material: TRIPWIRE_HOOK
+        amount: 5
+        name: "&f&l5 Winter Keys"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Five keys for the &fWinter Crate&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&eClick to buy"
+        link: ""
+      eleven:
+        slot: 24
+        material: TRIPWIRE_HOOK
+        amount: 11
+        glow: true
+        name: "&f&l10 Winter Keys &a&l+1 FREE"
+        package: 0
+        price: "See store"
+        lore:
+          - "&7Eleven keys for the &fWinter Crate&7:"
+          - "&710 keys plus &a1 free&7."
+          - ""
+          - "&7Price: &a{price}"
+          - ""
+          - "&6&lBEST VALUE"
           - "&eClick to buy"
         link: ""
 
