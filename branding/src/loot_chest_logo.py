@@ -36,25 +36,31 @@ for y in range(350, 415):
 front = im.crop((0, OY + 415, im.width, im.height))   # the chest's front, pasted back over the loot
 
 # 2. vanilla-style 16x16 items
-DIAMOND = [
-    "................",
-    "................",
-    "................",
-    "....oooooooo....",
-    "...owwllllmmo...",
-    "..owllwllllmdo..",
-    ".owllllwllllmdo.",
-    ".oddmmmmmmmmddo.",
-    "..odmlllllmmdo..",
-    "...odmlllmmdo...",
-    "....odmllmdo....",
-    ".....odmmdo.....",
-    "......oddo......",
-    ".......oo.......",
-    "................",
-    "................",
-]
-SWORD = [
+O=(10,42,40,255)
+def outlined(fill, col=O, diag=False):
+    s=Image.new("RGBA",(16,16))
+    for (x,y),c in fill.items(): s.putpixel((x,y),c)
+    out=s.copy()
+    for y in range(16):
+        for x in range(16):
+            if (x,y) in fill: continue
+            nb=[(1,0),(-1,0),(0,1),(0,-1)]+([(1,1),(-1,-1),(1,-1),(-1,1)] if diag else [])
+            if any((x+dx,y+dy) in fill for dx,dy in nb): out.putpixel((x,y),col)
+    return out
+W=(230,255,250,255); L=(161,251,232,255); M=(74,237,217,255); C=(44,205,177,255); D=(26,170,167,255); DD=(19,120,118,255)
+def diamond():
+    f={}
+    # rhombus with flat top: rows (y, x0, x1)
+    rows=[(3,6,9),(4,5,10),(5,4,11),(6,3,12),(7,2,13),(8,2,13),(9,3,12),(10,4,11),(11,5,10),(12,6,9),(13,7,8)]
+    for y,a,b in rows:
+        for x in range(a,b+1):
+            d=(x-7.5)+(y-6.5)*0.9   # light up-left, dark down-right
+            c = L if d<-4 else M if d<-1 else C if d<2.5 else D if d<5 else DD
+            f[(x,y)]=c
+    for p in [(5,5),(6,4),(4,6),(9,9)]: pass
+    f[(5,5)]=W; f[(6,4)]=W; f[(7,4)]=W; f[(4,6)]=L; f[(10,8)]=L
+    return outlined(f)
+SW = [
     ".............ooo",
     "............owwo",
     "...........owlmo",
@@ -62,41 +68,37 @@ SWORD = [
     ".........owlmo..",
     "........owlmo...",
     ".......owlmo....",
-    "..oo..owlmo.....",
-    "..ogooowlmo.....",
-    "...ogowlmo......",
-    "....oggmo.......",
-    "....ohggo.......",
-    "...ohoogo.......",
-    "..ohoo.oo.......",
-    "oppoo...........",
-    "ooo.............",
+    "......owlmo.....",
+    ".oo..owlmo......",
+    ".odoowlmo.......",
+    "..oddlmo........",
+    "...oddo.........",
+    "...ohdgo........",
+    "..oho.ogo.......",
+    ".oho...oo.......",
+    "opo.............",
 ]
-PAL = {"o": (14, 40, 40), "w": (224, 255, 250), "l": (96, 236, 219), "m": (40, 196, 178), "d": (20, 130, 125),
-       "g": (24, 150, 140), "h": (104, 74, 40), "p": (24, 150, 140)}
-
-
-def sprite(rows):
+def sword():
+    HB=(137,103,39,255); HD=(73,54,27,255)
+    pal = {"o": O, "w": W, "l": M, "m": C, "d": D, "g": DD, "h": HB, "p": D}
     s = Image.new("RGBA", (16, 16))
-    for y, r in enumerate(rows):
+    for y, r in enumerate(SW):
         for x, c in enumerate(r):
-            if c != ".":
-                s.putpixel((x, y), PAL[c] + (255,))
+            if c != ".": s.putpixel((x, y), pal[c])
     return s
-
 
 def icon(img, size, at):
     i = img.resize((size, size), Image.NEAREST)
     im.alpha_composite(outline(i, (11, 12, 14, 255), 5), P(*at))
 
 
-D, S, T, B = sprite(DIAMOND), sprite(SWORD), cr.coin(), cr.money_bag()
+D, S, T, B = diamond(), sword(), cr.coin(), cr.money_bag()
 
 # 3. the pile, back to front (every item stays between the chest's sides, x 100-640)
-icon(S, 256, (215, 0))                       # diamond sword standing in the pile
 icon(B, 200, (115, 150))                      # money bag, left
 icon(B, 200, (425, 150))                      # money bag, right
-for (img, x, y, s) in [(D, 335, 175, 125), (T, 250, 235, 100),
+icon(S, 224, (205, 0))                        # diamond sword standing in the pile, hilt showing
+for (img, x, y, s) in [(D, 335, 175, 125), (T, 290, 225, 95),
                        (D, 120, 285, 120), (T, 205, 280, 100), (D, 285, 265, 120), (T, 400, 285, 100),
                        (D, 470, 270, 120), (T, 545, 290, 95),
                        (T, 105, 340, 100), (D, 185, 325, 120), (T, 285, 345, 95), (D, 365, 320, 120),
