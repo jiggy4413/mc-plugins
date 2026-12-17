@@ -1,5 +1,7 @@
-"""Crates logo, owner's idea (Dec 2026): the open chest from the Misc logo, with loot spilling out instead of the
-top hat (diamond, money bag, coins, a sword). Run: python3 loot_chest_logo.py -> branding/crates/loot-chest-logo.png"""
+"""Crates logo, owner's idea (Dec 2026): the open chest from the Misc logo, seen straight from the front, with a
+pile of loot on top instead of the top hat: diamonds and tokens (same number, mixed), two money bags and a
+diamond sword. Nothing outside the chest. Diamonds and the sword are drawn in the vanilla 16x16 item style.
+Run: python3 loot_chest_logo.py -> branding/crates/loot-chest-logo.png"""
 import os
 import sys
 from PIL import Image
@@ -7,7 +9,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 BR = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(BR, "..", "resource-pack", "concepts", "store"))
-import crate_rewards as cr          # noqa: E402  (pixel icons: gem, money_bag, coin, sword)
+import crate_rewards as cr          # noqa: E402  (pixel icons: money_bag, coin)
 from crate_art3 import outline      # noqa: E402
 
 src = Image.open(os.path.join(BR, "misc-logo.png")).convert("RGBA")
@@ -20,7 +22,7 @@ def P(x, y):
     return OX + x, OY + y
 
 
-# 1. take the hat away: rebuild the lid behind it from the wood next to it, and the dark inside of the chest
+# 1. take the hat away (rebuild the lid behind it) and drop the dark inside of the chest: straight front view
 for y in range(40, 415):
     for x in range(262, 488):
         X, Y = P(x, y)
@@ -29,40 +31,78 @@ for y in range(40, 415):
         elif y < 350:
             px[X, Y] = px[P(230, y)]
 for y in range(350, 415):
-    for x in range(186, 556):
-        X, Y = P(x, y)
-        px[X, Y] = px[P(100, y)]
+    for x in range(-60, 700):
+        px[P(x, y)] = (0, 0, 0, 0)
 front = im.crop((0, OY + 415, im.width, im.height))   # the chest's front, pasted back over the loot
 
-# 2. loot (same 32x32 pixel icons as the store pictures, outlined like the rest of the logo)
-def icon(img, size, at, flip=False, rot=0):
+# 2. vanilla-style 16x16 items
+DIAMOND = [
+    "................",
+    "................",
+    "................",
+    "....oooooooo....",
+    "...owwllllmmo...",
+    "..owllwllllmdo..",
+    ".owllllwllllmdo.",
+    ".oddmmmmmmmmddo.",
+    "..odmlllllmmdo..",
+    "...odmlllmmdo...",
+    "....odmllmdo....",
+    ".....odmmdo.....",
+    "......oddo......",
+    ".......oo.......",
+    "................",
+    "................",
+]
+SWORD = [
+    ".............ooo",
+    "............owwo",
+    "...........owlmo",
+    "..........owlmo.",
+    ".........owlmo..",
+    "........owlmo...",
+    ".......owlmo....",
+    "..oo..owlmo.....",
+    "..ogooowlmo.....",
+    "...ogowlmo......",
+    "....oggmo.......",
+    "....ohggo.......",
+    "...ohoogo.......",
+    "..ohoo.oo.......",
+    "oppoo...........",
+    "ooo.............",
+]
+PAL = {"o": (14, 40, 40), "w": (224, 255, 250), "l": (96, 236, 219), "m": (40, 196, 178), "d": (20, 130, 125),
+       "g": (24, 150, 140), "h": (104, 74, 40), "p": (24, 150, 140)}
+
+
+def sprite(rows):
+    s = Image.new("RGBA", (16, 16))
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != ".":
+                s.putpixel((x, y), PAL[c] + (255,))
+    return s
+
+
+def icon(img, size, at):
     i = img.resize((size, size), Image.NEAREST)
-    if flip:
-        i = i.transpose(Image.FLIP_LEFT_RIGHT)
-    if rot:
-        i = i.rotate(rot, resample=Image.NEAREST, expand=True)
     im.alpha_composite(outline(i, (11, 12, 14, 255), 5), P(*at))
 
 
-# back of the pile, inside the chest (everything stays between the lid's sides, x 110-640)
-icon(cr.sword("#7FE3F2", "#D9FBFF", "#3D3A46", "#6B4423"), 230, (390, 95))       # sword standing up at the back
-icon(cr.money_bag(), 150, (455, 205))                                              # second money bag, right
-icon(cr.gem("#7CFFA8", "#22B35A"), 120, (500, 250))                                # emerald
-icon(cr.gem(), 150, (120, 215))                                                    # diamond, left
-icon(cr.gem("#FF9AAA", "#D42A3C"), 110, (230, 235))                                # ruby
-icon(cr.money_bag(), 200, (285, 175))                                              # big money bag, centre top
-# a heap of coins filling the top of the chest
-for (x, y, s) in [(115, 320, 85), (175, 300, 90), (245, 300, 85), (320, 315, 80), (395, 300, 90),
-                  (470, 300, 85), (540, 315, 90), (580, 325, 75), (210, 340, 75), (440, 345, 75),
-                  (140, 355, 70), (520, 355, 70), (300, 350, 70), (370, 355, 70)]:
-    icon(cr.coin(), s, (x, y))
+D, S, T, B = sprite(DIAMOND), sprite(SWORD), cr.coin(), cr.money_bag()
+
+# 3. the pile, back to front (every item stays between the chest's sides, x 100-640)
+icon(S, 256, (215, 0))                       # diamond sword standing in the pile
+icon(B, 200, (115, 150))                      # money bag, left
+icon(B, 200, (425, 150))                      # money bag, right
+for (img, x, y, s) in [(D, 335, 175, 125), (T, 250, 235, 100),
+                       (D, 120, 285, 120), (T, 205, 280, 100), (D, 285, 265, 120), (T, 400, 285, 100),
+                       (D, 470, 270, 120), (T, 545, 290, 95),
+                       (T, 105, 340, 100), (D, 185, 325, 120), (T, 285, 345, 95), (D, 365, 320, 120),
+                       (T, 455, 345, 95), (D, 525, 320, 120)]:
+    icon(img, s, (x, y))
 im.alpha_composite(front, (0, OY + 415))
-# spilling over the front edge and onto the ground (drawn over the front, never over the lock)
-for (x, y, s) in [(150, 385, 70), (225, 395, 60), (470, 390, 65), (555, 385, 70), (-5, 610, 75), (60, 650, 55),
-                  (680, 620, 70), (640, 655, 55)]:
-    icon(cr.coin(), s, (x, y))
-icon(cr.gem(), 80, (610, 560))
-icon(cr.gem("#7CFFA8", "#22B35A"), 70, (25, 560))
 
 out = os.path.join(BR, "crates", "loot-chest-logo.png")
 im.save(out)
