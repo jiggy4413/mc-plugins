@@ -220,3 +220,8 @@ the "Latest build" release. See README.md for commands and setup.
   `hide`, or `show` (real look + LOCKED); the owner wanted players curious about what's still out there.
   `server-configs/items.yml` and `server-configs/enchants.yml` are the latest server copies we handed over
   (edit those, not old attachments, when he asks for changes).
+- Classic Network plan (decided Dec 17 2026): the server becomes **Classic Network** (classic game modes + a couple of
+  modern ones) behind a Velocity proxy with a hub; prison is the first mode. Factions is REMOVED from prison (the owner
+  doesn't see it working once players prestige); the old factions world stays as an open survival world for prison
+  players (wind charge / totem farms, pearls from endermen with Looting III; no End). No plots. Factions may come back
+  later as its own seasonal server; anarchy and an unbordered SMP were ruled out (disk space).
