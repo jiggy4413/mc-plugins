@@ -1,7 +1,7 @@
-"""Crates logo, owner's idea (Dec 2026): the open chest from the Misc logo, seen straight from the front, with a
-pile of loot on top instead of the top hat: diamonds and tokens (same number, mixed), two money bags and a
-diamond sword. Nothing outside the chest. Diamonds and the sword are drawn in the vanilla 16x16 item style.
-Run: python3 loot_chest_logo.py -> branding/crates/loot-chest-logo.png"""
+"""Crates logo, owner's idea (Dec 2026): the /hat chest from the Misc logo, with the hat swapped for a chest full
+of real crate rewards from the resource pack (frost/aurora weapons, Winter Nova + Aurora chestplates, tokens).
+Needs the built pack (python3 resource-pack/build_pack.py). Run: python3 loot_chest_logo.py
+-> branding/crates/loot-chest-logo.png"""
 import os
 import sys
 from PIL import Image
@@ -22,7 +22,7 @@ def P(x, y):
     return OX + x, OY + y
 
 
-# 1. take the hat away (rebuild the lid behind it) and drop the dark inside of the chest: straight front view
+# 1. take the hat away: rebuild the lid behind it from the wood next to it, and the dark inside of the chest
 for y in range(40, 415):
     for x in range(262, 488):
         X, Y = P(x, y)
@@ -31,79 +31,42 @@ for y in range(40, 415):
         elif y < 350:
             px[X, Y] = px[P(230, y)]
 for y in range(350, 415):
-    for x in range(-60, 700):
-        px[P(x, y)] = (0, 0, 0, 0)
+    for x in range(186, 556):
+        px[P(x, y)] = px[P(100, y)]
 front = im.crop((0, OY + 415, im.width, im.height))   # the chest's front, pasted back over the loot
 
-# 2. vanilla-style 16x16 items
-O=(10,42,40,255)
-def outlined(fill, col=O, diag=False):
-    s=Image.new("RGBA",(16,16))
-    for (x,y),c in fill.items(): s.putpixel((x,y),c)
-    out=s.copy()
-    for y in range(16):
-        for x in range(16):
-            if (x,y) in fill: continue
-            nb=[(1,0),(-1,0),(0,1),(0,-1)]+([(1,1),(-1,-1),(1,-1),(-1,1)] if diag else [])
-            if any((x+dx,y+dy) in fill for dx,dy in nb): out.putpixel((x,y),col)
-    return out
-W=(230,255,250,255); L=(161,251,232,255); M=(74,237,217,255); C=(44,205,177,255); D=(26,170,167,255); DD=(19,120,118,255)
-def diamond():
-    f={}
-    # rhombus with flat top: rows (y, x0, x1)
-    rows=[(3,6,9),(4,5,10),(5,4,11),(6,3,12),(7,2,13),(8,2,13),(9,3,12),(10,4,11),(11,5,10),(12,6,9),(13,7,8)]
-    for y,a,b in rows:
-        for x in range(a,b+1):
-            d=(x-7.5)+(y-6.5)*0.9   # light up-left, dark down-right
-            c = L if d<-4 else M if d<-1 else C if d<2.5 else D if d<5 else DD
-            f[(x,y)]=c
-    for p in [(5,5),(6,4),(4,6),(9,9)]: pass
-    f[(5,5)]=W; f[(6,4)]=W; f[(7,4)]=W; f[(4,6)]=L; f[(10,8)]=L
-    return outlined(f)
-SW = [
-    ".............ooo",
-    "............owwo",
-    "...........owlmo",
-    "..........owlmo.",
-    ".........owlmo..",
-    "........owlmo...",
-    ".......owlmo....",
-    "......owlmo.....",
-    ".oo..owlmo......",
-    ".odoowlmo.......",
-    "..oddlmo........",
-    "...oddo.........",
-    "...ohdgo........",
-    "..oho.ogo.......",
-    ".oho...oo.......",
-    "opo.............",
-]
-def sword():
-    HB=(137,103,39,255); HD=(73,54,27,255)
-    pal = {"o": O, "w": W, "l": M, "m": C, "d": D, "g": DD, "h": HB, "p": D}
-    s = Image.new("RGBA", (16, 16))
-    for y, r in enumerate(SW):
-        for x, c in enumerate(r):
-            if c != ".": s.putpixel((x, y), pal[c])
-    return s
+# 2. real crate rewards, from the server's resource pack (32x32 item textures)
+PACK = os.path.join(BR, "..", "resource-pack", "dist", "ClassicPrison-1.21.4", "assets", "classicprison", "textures", "item")
 
-def icon(img, size, at):
+
+def tex(name):
+    import glob
+    p = glob.glob(os.path.join(BR, "..", "resource-pack", "dist", "ClassicPrison-1.21.4", "**", "item", name + ".png"),
+                  recursive=True)[0]
+    return Image.open(p).convert("RGBA")
+
+
+def icon(img, size, at, flip=False):
     i = img.resize((size, size), Image.NEAREST)
+    if flip:
+        i = i.transpose(Image.FLIP_LEFT_RIGHT)
     im.alpha_composite(outline(i, (11, 12, 14, 255), 5), P(*at))
 
 
-D, S, T, B = diamond(), sword(), cr.coin(), cr.money_bag()
-
-# 3. the pile, back to front (every item stays between the chest's sides, x 100-640)
-icon(B, 200, (115, 150))                      # money bag, left
-icon(B, 200, (425, 150))                      # money bag, right
-icon(S, 224, (205, 0))                        # diamond sword standing in the pile, hilt showing
-for (img, x, y, s) in [(D, 335, 175, 125), (T, 290, 225, 95),
-                       (D, 120, 285, 120), (T, 205, 280, 100), (D, 285, 265, 120), (T, 400, 285, 100),
-                       (D, 470, 270, 120), (T, 545, 290, 95),
-                       (T, 105, 340, 100), (D, 185, 325, 120), (T, 285, 345, 95), (D, 365, 320, 120),
-                       (T, 455, 345, 95), (D, 525, 320, 120)]:
-    icon(img, s, (x, y))
+# back to front; everything stays between the chest's sides (x 100-640) and sits in the chest
+PILE = [
+    ("winter/aurorasword", 240, (125, 20), True),       # crossed swords behind the middle
+    ("frost/frost_sword", 240, (375, 20), False),
+    ("winter/frostpickaxe", 170, (95, 95), True),       # pickaxes on both sides, heads above the armour
+    ("winter/goldfrostpickaxe", 170, (475, 95), False),
+    ("aurora_chestplate", 190, (110, 210), False),
+    ("winter_chestplate", 190, (440, 210), False),
+    ("goldwinter_chestplate", 220, (260, 180), False),
+]
+for name, size, at, flip in PILE:
+    icon(tex(name), size, at, flip)
+for (x, y, s) in [(120, 330, 80), (205, 345, 70), (480, 345, 70), (560, 330, 80)]:
+    icon(cr.coin(), s, (x, y))
 im.alpha_composite(front, (0, OY + 415))
 
 out = os.path.join(BR, "crates", "loot-chest-logo.png")
