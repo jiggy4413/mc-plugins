@@ -246,6 +246,8 @@ public final class PrisonCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(store, this);
         getCommand("prisonstore").setExecutor(store);
 
+        getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.world.UnbreakableAnvils(), this);
+
         board = new Board(this, tokens);
         board.load();
         getServer().getPluginManager().registerEvents(board, this);

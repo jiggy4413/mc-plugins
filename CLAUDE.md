@@ -225,3 +225,5 @@ the "Latest build" release. See README.md for commands and setup.
   doesn't see it working once players prestige); the old factions world stays as an open survival world for prison
   players (wind charge / totem farms, pearls from endermen with Looting III; no End). No plots. Factions may come back
   later as its own seasonal server; anarchy and an unbordered SMP were ruled out (disk space).
+- Unbreakable anvils (PrisonCore 2.28.3, `world/UnbreakableAnvils.java`): cancels Paper's AnvilDamagedEvent, so anvils
+  never get chipped/damaged/broken from use. Always on.
