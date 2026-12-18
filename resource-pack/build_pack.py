@@ -942,7 +942,8 @@ FW = importlib.util.module_from_spec(_fws); _fws.loader.exec_module(FW)
 _rbs = importlib.util.spec_from_file_location('rank_badges', os.path.join(CONCEPTS, 'ranks', 'badges.py'))
 RB = importlib.util.module_from_spec(_rbs); _rbs.loader.exec_module(RB)
 BADGE_CHARS = {'VIP': '\ue100', 'ELITE': '\ue101', 'ULTRA': '\ue102', 'KINGPIN': '\ue103',
-               'OWNER': '\ue104', 'DEVELOPER': '\ue105', 'MODERATOR': '\ue106', 'HELPER': '\ue107'}
+               'OWNER': '\ue104', 'DEVELOPER': '\ue105', 'MODERATOR': '\ue106', 'HELPER': '\ue107',
+               'ADMIN': '\ue108'}
 _providers = []
 for _name, _col, _ in RB.RANKS + RB.STAFF:
     _file = 'badge_' + _name.lower()

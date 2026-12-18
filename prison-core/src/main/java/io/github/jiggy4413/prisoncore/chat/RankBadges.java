@@ -31,6 +31,7 @@ public final class RankBadges {
         BADGES.put("developer", "\ue105");
         BADGES.put("moderator", "\ue106");
         BADGES.put("helper", "\ue107");
+        BADGES.put("admin", "\ue108");
     }
 
     /** The donor ranks that "setup" gives a suffix. Staff badges are set one by one with "set". */

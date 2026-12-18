@@ -92,12 +92,14 @@ RANKS = [
     ("KINGPIN", "#DD3333", None),
 ]
 
-# Staff badges (chat colours: Owner &6 gold, Developer &e yellow, Moderator &9 blue, Helper &a green).
+# Staff badges (chat colours: Owner &6 gold, Developer &e yellow, Admin &4 dark red, Moderator &9 blue,
+# Helper &a green). Staff ladder (Dec 2026): Helper -> Moderator -> Admin.
 STAFF = [
     ("OWNER", "#E8890C", None),
     ("DEVELOPER", "#E0B419", None),
-    ("MODERATOR", "#3B5BDB", None),
+    ("MODERATOR", "#4A55E8", None),
     ("HELPER", "#2FB84A", None),
+    ("ADMIN", "#A61C1C", None),
 ]
 
 
