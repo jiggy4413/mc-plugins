@@ -996,7 +996,7 @@ public final class Crews implements Listener, TabExecutor {
                 }
                 Player p = Bukkit.getPlayer(m.getKey());
                 if (p != null) {
-                    run(p, cmds);
+                    runRewards(p, cmds);
                     tell(p, "weekly-reward", "&6Weekly crew reward! &eYour crew is level &6{level}&e, enjoy your keys.",
                             "{level}", String.valueOf(lvl));
                 } else {
@@ -1014,7 +1014,7 @@ public final class Crews implements Listener, TabExecutor {
         return given;
     }
 
-    private void run(Player p, List<String> cmds) {
+    private void runRewards(Player p, List<String> cmds) {
         for (String cmd : cmds) {
             String c = cmd.startsWith("/") ? cmd.substring(1) : cmd;
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), c.replace("{player}", p.getName()));
@@ -1033,7 +1033,7 @@ public final class Crews implements Listener, TabExecutor {
             @Override
             public void run() {
                 if (p.isOnline()) {
-                    run(p, q);
+                    runRewards(p, q);
                     tell(p, "weekly-reward-late", "&6You got your weekly crew reward while you were away!");
                 } else {
                     pending.put(p.getUniqueId(), q);
