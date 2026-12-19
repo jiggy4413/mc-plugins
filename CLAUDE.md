@@ -56,7 +56,7 @@ the "Latest build" release. See README.md for commands and setup.
   only these chars are added): VIP U+E100, Elite U+E101, Ultra U+E102, Kingpin U+E103; staff (2.25.0): Owner U+E104
   (&6 gold), Developer U+E105 (&e yellow), Moderator U+E106 (&9 blue), Helper U+E107 (&a green). `badges set ... prefix`
   sets a PREFIX ("&f<char> ") instead of a suffix; `setup` only does the 4 donor ranks. Used as LuckPerms SUFFIXES
-  (the owner's ranks are suffixes): " &f<char>" (&f so the font doesn't tint the picture). The CloudNord web console and
+  (the owner's ranks are suffixes): "&f<char>" (no leading space since 2.28.5, owner) (&f so the font doesn't tint the picture). The CloudNord web console and
   copy/paste from chat apps drop these characters, so PrisonCore 2.24.0 has `/prisoncore badges test | setup [priority] |
   set <group> <badge> [priority]` (`chat/RankBadges.java`, chars must match BADGE_CHARS in build_pack.py), which runs
   `lp group <g> meta setsuffix ...` from the console with the right characters.

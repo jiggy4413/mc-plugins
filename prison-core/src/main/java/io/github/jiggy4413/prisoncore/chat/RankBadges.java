@@ -83,7 +83,7 @@ public final class RankBadges {
      * (Chat formats may still need their own spaces: some setups drop the leading space.)
      */
     private static void set(CommandSender sender, String group, String badge, int priority, boolean prefix) {
-        String value = prefix ? "&f" + BADGES.get(badge) + " " : " &f" + BADGES.get(badge);
+        String value = prefix ? "&f" + BADGES.get(badge) + " " : "&f" + BADGES.get(badge);   // no space before a suffix (owner)
         String cmd = "lp group " + group + " meta set" + (prefix ? "prefix " : "suffix ") + priority + " \"" + value + "\"";
         boolean ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
         sender.sendMessage(Text.color((ok ? "&aSet the &f" : "&cCouldn't run LuckPerms for &f") + badge
