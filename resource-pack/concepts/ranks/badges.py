@@ -82,6 +82,55 @@ def badge(text, colour, style="bevel", colour2=None, ink=(255, 255, 255, 255)):
     return img
 
 
+# ---------------------------------------------------------------- style "hires" (owner's pick, Dec 18 2026)
+# Same 7 px tall box in game, but the picture is drawn at double resolution (14 px tall, the font shows it at 7), so
+# the edges are half a game pixel thick and the letters (10 px = 5 game px, bold) fill the box. Every letter follows
+# the same rules: vertical strokes 3 px, horizontal strokes 2 px, 10 px tall, 2 px between letters.
+# Looks right at GUI scale 2+ (at GUI scale 1 the half pixels can't all be drawn).
+# Letters drawn natively at double resolution: 10 px tall, every vertical stroke 3 px, every horizontal 2 px.
+F = {}
+def g(ch, *rows): F[ch] = [r.replace('.', '0').replace('#', '1') for r in rows]
+B8 = "###..###"
+g("O", ".######.", "########", *[B8]*6, "########", ".######.")
+g("D", "#######.", "########", *[B8]*6, "########", "#######.")
+g("E", "#######", "#######", "###....", "###....", "######.", "######.", "###....", "###....", "#######", "#######")
+g("L", *["###...."]*8, "#######", "#######")
+g("P", "#######.", "########", B8, B8, "########", "#######.", *["###....."]*4)
+g("R", "#######.", "########", B8, B8, "########", "#######.", "###.###.", B8, B8, B8)
+g("H", *[B8]*4, "########", "########", *[B8]*4)
+g("U", *[B8]*8, "########", ".######.")
+g("V", *[B8]*7, ".######.", ".######.", "..####..")
+g("T", "#########", "#########", *["...###..."]*8)
+g("I", *["###"]*10)
+g("A", ".######.", "########", B8, B8, "########", "########", *[B8]*4)
+g("N", "###...###", "####..###", "#####.###", "#########", "###.#####", "###..####", *["###...###"]*4)
+M = ["###.....###", "####...####", "#####.#####", "###########", "###.###.###", "###..#..###", *["###.....###"]*4]
+g("M", *M)
+g("W", *reversed(M))
+g("K", B8, B8, "###.###.", "######..", "#####...", "#####...", "######..", "###.###.", B8, B8)
+g("G", ".#######", "########", "###.....", "###.....", "###.####", "###.####", B8, B8, "########", ".######.")
+
+
+def badge_hires(text, colour):
+    lw = sum(len(F[c][0]) for c in text) + 2 * (len(text) - 1)
+    w = lw + 8
+    w += w % 2                      # even width = whole game pixels
+    img = Image.new("RGBA", (w, 14), (0, 0, 0, 0))
+    px = img.load()
+    c = hexc(colour)
+    for x in range(w):
+        for y in range(14):
+            px[x, y] = shade(c, 1.25) if y == 0 else shade(c, 0.6) if y == 13 else c
+    x0 = (w - lw) // 2
+    for ch in text:
+        for gy, row in enumerate(F[ch]):
+            for gx, bit in enumerate(row):
+                if bit == "1":
+                    px[x0 + gx, 2 + gy] = (255, 255, 255, 255)
+        x0 += len(F[ch][0]) + 2
+    return img
+
+
 # Colours follow the server's chat colours (VIP &b, Elite &d, Ultra &e, Kingpin &c), a little deeper than the
 # chat shades so white letters stay readable.
 # Lowest to highest: VIP, Elite, Ultra, Kingpin. Each has its own font character (see build_pack.py).
@@ -96,7 +145,7 @@ RANKS = [
 # Helper &a green). Staff ladder (Dec 2026): Helper -> Moderator -> Admin.
 STAFF = [
     ("OWNER", "#E8890C", None),
-    ("DEVELOPER", "#E0B419", None),
+    ("DEVELOPER", "#E8D20F", None),    # lemon yellow, lighter than Ultra's gold
     ("MODERATOR", "#4A55E8", None),
     ("HELPER", "#2FB84A", None),
     ("ADMIN", "#A61C1C", None),

@@ -230,3 +230,7 @@ the "Latest build" release. See README.md for commands and setup.
 - Staff ladder (Dec 2026): Helper -> Moderator -> Admin (LuckPerms groups helper, moderator, admin). Badges (square
   style): Helper green, Moderator &9 blue (#4A55E8), Admin &4 dark red (#A61C1C, U+E108, PrisonCore 2.28.4). Badge
   suffix priorities rise with rank: vip 100, elite 110, ultra 120, kingpin 130, helper 200, moderator 210, admin 220.
+- Badge style "hires" (Dec 18 2026, owner's pick, ALL badges): same 7 px box in game, picture drawn at 14 px
+  (`badge_hires()` + font F in concepts/ranks/badges.py): half-pixel edges, bold letters with fixed rules (vertical
+  strokes 3 px, horizontal 2 px, 10 px tall, 2 px gaps; W = upside-down M). Owner &6 gold, Developer lemon yellow
+  #E8D20F (owner: lighter than Ultra's gold is enough). Needs GUI scale 2+ to look exact.

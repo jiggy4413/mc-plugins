@@ -936,8 +936,8 @@ FW = importlib.util.module_from_spec(_fws); _fws.loader.exec_module(FW)
 
 # ---------------------------------------------------------------- rank badges (chat / tab prefixes)
 # Each donor rank is a small picture in the default font, on its own private-use character, so a LuckPerms
-# prefix/suffix can show it (/prisoncore badges ...). Style "square" (owner's pick, Dec 2026): sharp corners, light
-# top edge, dark bottom edge, white letters. Donor ranks + staff ranks. Art: concepts/ranks/badges.py.
+# prefix/suffix can show it (/prisoncore badges ...). Style "hires" (owner's pick, Dec 18 2026): the square box with
+# bigger letters, drawn at double resolution (14 px picture shown 7 px tall). Donor ranks + staff ranks. Art: concepts/ranks/badges.py.
 # Fonts from all packs are merged, so this only ADDS these characters to the vanilla font.
 _rbs = importlib.util.spec_from_file_location('rank_badges', os.path.join(CONCEPTS, 'ranks', 'badges.py'))
 RB = importlib.util.module_from_spec(_rbs); _rbs.loader.exec_module(RB)
@@ -947,7 +947,7 @@ BADGE_CHARS = {'VIP': '\ue100', 'ELITE': '\ue101', 'ULTRA': '\ue102', 'KINGPIN':
 _providers = []
 for _name, _col, _ in RB.RANKS + RB.STAFF:
     _file = 'badge_' + _name.lower()
-    RB.badge(_name, _col, 'square').save(p('assets', NS, 'textures', 'font', _file + '.png'))
+    RB.badge_hires(_name, _col).save(p('assets', NS, 'textures', 'font', _file + '.png'))
     # 7 px tall with ascent 7 = exactly a capital letter. (9 px / ascent 8 poked into the row above in Tab,
     # 8 px / ascent 7 into the row below; 7 px leaves the normal gap on both sides.)
     _providers.append({'type': 'bitmap', 'file': f'{NS}:font/{_file}.png', 'ascent': 7, 'height': 7,
