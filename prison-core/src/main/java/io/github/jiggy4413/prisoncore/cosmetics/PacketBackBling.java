@@ -86,7 +86,10 @@ final class PacketBackBling {
         data.add(new EntityData(ITEM, EntityDataTypes.ITEMSTACK, SpigotConversionUtil.fromBukkitItemStack(item)));
         data.add(new EntityData(DISPLAY_TYPE, EntityDataTypes.BYTE, FIXED));
         send(viewer, new WrapperPlayServerEntityMetadata(entityId, data));
-        send(viewer, new WrapperPlayServerSetPassengers(wearer.getEntityId(), new int[] {entityId}));
+        // the full rider list (back bling + crew name tag), or one would knock the other off
+        io.github.jiggy4413.prisoncore.util.ClientPassengers.put(wearer.getUniqueId(), "backbling", entityId);
+        send(viewer, new WrapperPlayServerSetPassengers(wearer.getEntityId(),
+                io.github.jiggy4413.prisoncore.util.ClientPassengers.ids(wearer.getUniqueId())));
         send(viewer, new WrapperPlayServerEntityRotation(entityId, yaw, 0f, false));
     }
 

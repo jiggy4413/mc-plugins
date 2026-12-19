@@ -1,0 +1,100 @@
+# ------------------------------------------------------------------ Crews (PrisonCore 2.29.0)
+# /crew opens the crew menu. Players: create, invite, accept/deny, leave, kick, disband, transfer, deposit, info, tag.
+# Staff: /crew admin weekly (give this week's rewards now) | delete <crew> | setbank <crew> <amount>
+# Crew data (crews, members, banks) is saved in crews-data.yml. Reload this file with /prisoncore reload.
+
+prefix: "&8[&bCrew&8] &7"
+
+# Money to start a crew (0 = free)
+create-cost: 0
+max-members: 8
+# How long an invite lasts
+invite-expire-seconds: 300
+# Crew names: letters and numbers only (no spaces), checked against the chat filter's bad words
+name:
+  min-length: 3
+  max-length: 12
+
+# false = crew members can't hurt each other (melee, arrows, tridents...)
+friendly-fire: false
+
+bank:
+  # Smallest deposit
+  min-deposit: 1000
+  # false = money in the crew bank stays there (it's what levels the crew up, and stops people
+  # depositing right before the weekly giveaway and taking it back out after)
+  allow-withdraw: false
+
+# Crew level = the highest level whose amount the crew bank has reached.
+levels:
+  1: 0
+  2: 10000000        # $10M
+  3: 25000000        # $25M
+  4: 50000000        # $50M
+  5: 100000000       # $100M
+  6: 200000000       # $200M
+  7: 400000000       # $400M
+  8: 750000000       # $750M
+  9: 1250000000      # $1.25B
+  10: 2000000000     # $2B
+
+# The crew name above members' heads (other players see it above the name tag and rank). Needs PacketEvents.
+# Players can turn their own off in the crew menu or with /crew tag off.
+nametag:
+  enabled: true
+  # {name} = crew name, {level} = crew level
+  format: "&b&l{name}"
+  # How far above the head (raise it if it overlaps the name tag, lower it if it floats too high)
+  height: 0.55
+  # true = dark see-through box behind the text like the vanilla name tag, false = text with a shadow
+  background: true
+
+# Every week each crew member gets the reward for their crew's level (offline members get it when they join).
+# A level without its own entry uses the nearest lower level's reward; level 1 gets nothing.
+weekly-rewards:
+  enabled: true
+  day: SUNDAY
+  time: "18:00"
+  timezone: America/Chicago
+  # Members who joined the crew less than this many days ago skip that week (stops crew hopping for keys)
+  min-days-in-crew: 3
+  # Console commands, {player} = the member
+  levels:
+    2:
+      - "scrates givekey {player} ClassicCrate 1"
+    3:
+      - "scrates givekey {player} ClassicCrate 2"
+    4:
+      - "scrates givekey {player} MegaCrate 1"
+    5:
+      - "scrates givekey {player} MegaCrate 2"
+    6:
+      - "scrates givekey {player} LegendaryCrate 1"
+    7:
+      - "scrates givekey {player} LegendaryCrate 1"
+      - "scrates givekey {player} MegaCrate 1"
+    8:
+      - "scrates givekey {player} LegendaryCrate 2"
+    9:
+      - "scrates givekey {player} LegendaryCrate 2"
+      - "scrates givekey {player} MegaCrate 2"
+    10:
+      - "scrates givekey {player} LegendaryCrate 3"
+  # What the menu says each level gives (shown under Weekly Crate Keys)
+  describe:
+    2: "1 Classic Key"
+    3: "2 Classic Keys"
+    4: "1 Mega Key"
+    5: "2 Mega Keys"
+    6: "1 Legendary Key"
+    7: "1 Legendary + 1 Mega Key"
+    8: "2 Legendary Keys"
+    9: "2 Legendary + 2 Mega Keys"
+    10: "3 Legendary Keys"
+
+menu:
+  title: "&8Crew"
+  # Back button to the server menu (bottom left)
+  back: true
+  # Crew Bank button: left-click, right-click, shift-click deposit these amounts
+  deposit-buttons: [100000, 1000000, 10000000]

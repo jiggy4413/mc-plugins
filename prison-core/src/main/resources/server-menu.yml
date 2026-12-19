@@ -94,14 +94,15 @@ menu:
         - "&7Rank up and prestige."
         - ""
         - "&eClick to open!"
-    vote:
+    crew:
       slot: 16
-      command: "vote"
-      material: PAPER
-      name: "&f&lVote"
+      command: "crew"
+      material: NAME_TAG
+      name: "&b&lCrew"
       lore:
-        - "&7Vote every day for"
-        - "&7crate keys and rewards!"
+        - "&7Team up with friends, grow"
+        - "&7your crew bank and earn"
+        - "&7weekly crate keys!"
         - ""
         - "&eClick to open!"
 

@@ -95,10 +95,21 @@ commands:
     description: Opens the ranks menu.
     usage: /prisonranks [prestiges]
     permission: prisoncore.ranks
+  crew:
+    description: Crews - create, invite, kick, crew bank and weekly crate keys.
+    usage: /crew [create|invite|accept|deny|leave|kick|disband|transfer|deposit|info|tag]
+    aliases: [crews]
+    permission: prisoncore.crew
 
 permissions:
   prisoncore.mines.admin:
     description: Use /pmine to set up and reset mines.
+    default: op
+  prisoncore.crew:
+    description: Use crews (/crew).
+    default: true
+  prisoncore.crew.admin:
+    description: /crew admin weekly | delete | setbank.
     default: op
   prisoncore.admin:
     description: Use /prisoncore reload.

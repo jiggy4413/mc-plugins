@@ -163,6 +163,11 @@ public final class ChatGuard implements Listener, TabExecutor {
      * The message with bad words starred out, or null if it's clean. Catches whole words, words split up by dots or
      * dashes ("f.u.c.k", "sh-it") and words spelled out letter by letter with spaces ("f u c k").
      */
+    /** True when the text has no bad words (used for crew names). */
+    public boolean isClean(String text) {
+        return starBadWords(text) == null;
+    }
+
     String starBadWords(String message) {
         if (badWords.isEmpty()) {
             return null;

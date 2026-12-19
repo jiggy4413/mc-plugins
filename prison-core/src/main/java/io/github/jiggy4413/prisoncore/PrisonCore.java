@@ -70,6 +70,7 @@ public final class PrisonCore extends JavaPlugin {
     private io.github.jiggy4413.prisoncore.chat.ChatGuard chatGuard;
     private io.github.jiggy4413.prisoncore.blackmarket.BlackMarket blackMarket;
     private io.github.jiggy4413.prisoncore.enchants.ItemsMenu itemsMenu;
+    private io.github.jiggy4413.prisoncore.crew.Crews crews;
     /** The PlaceholderAPI expansion, kept as Object so this class never needs PlaceholderAPI. */
     private Object placeholders;
 
@@ -248,6 +249,16 @@ public final class PrisonCore extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new io.github.jiggy4413.prisoncore.world.UnbreakableAnvils(), this);
 
+        crews = new io.github.jiggy4413.prisoncore.crew.Crews(this, chatGuard);
+        String crewProblem = crews.load();
+        if (crewProblem != null) {
+            getLogger().warning(crewProblem);
+        }
+        getServer().getPluginManager().registerEvents(crews, this);
+        getCommand("crew").setExecutor(crews);
+        getCommand("crew").setTabCompleter(crews);
+        crews.start();
+
         board = new Board(this, tokens);
         board.load();
         getServer().getPluginManager().registerEvents(board, this);
@@ -309,6 +320,9 @@ public final class PrisonCore extends JavaPlugin {
         }
         if (blackMarket != null) {
             blackMarket.stop();
+        }
+        if (crews != null) {
+            crews.stop(); // take the crew names off everyone's screens
         }
         if (cosmetics != null) {
             cosmetics.stop(); // remove the back bling displays
@@ -590,6 +604,10 @@ public final class PrisonCore extends JavaPlugin {
                 if (chatProblem != null) {
                     sender.sendMessage(ChatColor.RED + chatProblem);
                 }
+                String crewProblem = crews.load();
+                if (crewProblem != null) {
+                    sender.sendMessage(ChatColor.RED + crewProblem);
+                }
                 String bmProblem = blackMarket.load();
                 if (bmProblem != null) {
                     sender.sendMessage(ChatColor.RED + bmProblem);
@@ -619,7 +637,7 @@ public final class PrisonCore extends JavaPlugin {
                     sender.sendMessage(Text.color("&cranks-menu.yml has a mistake, so nothing changed:"));
                     sender.sendMessage(ChatColor.GRAY + problem);
                 } else {
-                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml, chat.yml, blackmarket.yml, server-menu.yml). No new jar found."));
+                    sender.sendMessage(Text.color("&aPrisonCore reloaded &7(ranks-menu.yml, mines.yml, warps-menu.yml, help.yml, tokens.yml, scoreboard.yml, enchants.yml, store.yml, items.yml, npc-commands.yml, autominer.yml, soulbound.yml, chat.yml, blackmarket.yml, server-menu.yml, crews.yml). No new jar found."));
                 }
             } catch (Exception e) {
                 sender.sendMessage(Text.color("&cReload failed: " + e.getMessage() + " &7(check ranks-menu.yml for a YAML mistake)"));
