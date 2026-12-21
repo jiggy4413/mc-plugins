@@ -25,7 +25,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.bukkit.Bukkit;
@@ -66,8 +65,9 @@ import org.bukkit.scheduler.BukkitTask;
 /**
  * Crews (PrisonCore 2.29.0, owner's design, Dec 2026): small teams of players.
  * - /crew create, invite, accept, kick, leave, disband, transfer
- * - a crew bank (money, deposit only by default); the bank balance decides the crew level
- * - every week each crew's level gives its members crate keys (commands in crews.yml)
+ * - a crew bank (money, deposit only by default)
+ * - every week the 5 richest crews (by bank) win crate keys for their members (2.29.1, owner: no levels,
+ *   so crews don't all end up at the top level getting rewards)
  * - no friendly fire between crew members
  * - the crew name floats above members' heads (fake text display, PacketEvents), can be turned off
  * Data lives in crews-data.yml; settings in crews.yml.
@@ -263,39 +263,43 @@ public final class Crews implements Listener, TabExecutor {
         return "$" + NumberFormat.getIntegerInstance(Locale.US).format(Math.floor(v));
     }
 
-    /** Level thresholds from crews.yml: level -> bank balance needed. */
-    private TreeMap<Integer, Double> levels() {
-        TreeMap<Integer, Double> out = new TreeMap<Integer, Double>();
-        ConfigurationSection s = config.getConfigurationSection("levels");
+    /** Crews with money in the bank, richest first (ties: the older crew first). */
+    private List<Crew> ranking() {
+        List<Crew> out = new ArrayList<Crew>();
+        for (Crew c : crews.values()) {
+            if (c.bank > 0) {
+                out.add(c);
+            }
+        }
+        Collections.sort(out, new java.util.Comparator<Crew>() {
+            @Override
+            public int compare(Crew a, Crew b) {
+                int byBank = Double.compare(b.bank, a.bank);
+                return byBank != 0 ? byBank : Long.compare(a.created, b.created);
+            }
+        });
+        return out;
+    }
+
+    /** 1 = richest crew, 0 = not ranked (empty bank). */
+    int place(Crew c) {
+        return ranking().indexOf(c) + 1;
+    }
+
+    /** How many places win keys (the highest number under weekly-rewards.places). */
+    private int winningPlaces() {
+        int n = 0;
+        ConfigurationSection s = config.getConfigurationSection("weekly-rewards.places");
         if (s != null) {
             for (String k : s.getKeys(false)) {
                 try {
-                    out.put(Integer.parseInt(k), s.getDouble(k));
+                    n = Math.max(n, Integer.parseInt(k));
                 } catch (NumberFormatException ignored) {
                     // skip
                 }
             }
         }
-        if (out.isEmpty()) {
-            out.put(1, 0d);
-        }
-        return out;
-    }
-
-    int level(Crew c) {
-        int lvl = 1;
-        for (Map.Entry<Integer, Double> e : levels().entrySet()) {
-            if (c.bank >= e.getValue()) {
-                lvl = Math.max(lvl, e.getKey());
-            }
-        }
-        return lvl;
-    }
-
-    /** Bank balance needed for the next level, or -1 at the top level. */
-    private double nextLevelAt(Crew c) {
-        Map.Entry<Integer, Double> next = levels().higherEntry(level(c));
-        return next == null ? -1 : next.getValue();
+        return n;
     }
 
     private static String name(UUID u) {
@@ -427,7 +431,7 @@ public final class Crews implements Listener, TabExecutor {
                 "&b/crew accept [crew] &7/ &b/crew deny &7- answer an invite",
                 "&b/crew kick <player> &7- remove a member (leader)",
                 "&b/crew deposit <amount> &7- put money in the crew bank",
-                "&b/crew info [crew] &7- crew level, bank and members",
+                "&b/crew info [crew] &7- crew bank, ranking and members",
                 "&b/crew tag [on|off] &7- your crew name above your head",
                 "&b/crew leave &7/ &b/crew transfer <player> &7/ &b/crew disband"}) {
             p.sendMessage(Text.color(line));
@@ -698,20 +702,15 @@ public final class Crews implements Listener, TabExecutor {
             tell(p, "too-poor", "&cYou don't have {amount}.", "{amount}", money(amount));
             return;
         }
-        int before = level(c);
         c.bank += amount;
         save();
         broadcast(c, msg("deposited", "&b{player} &7put &a{amount} &7in the crew bank. &8(Bank: {bank})")
                 .replace("{player}", p.getName()).replace("{amount}", money(amount)).replace("{bank}", money(c.bank)));
-        int after = level(c);
-        if (after > before) {
-            broadcast(c, msg("level-up", "&6&lLEVEL UP! &eYour crew is now level &6{level}&e!").replace("{level}", String.valueOf(after)));
-        }
     }
 
     private void withdraw(Player p, String[] args) {
         if (!config.getBoolean("bank.allow-withdraw", false)) {
-            tell(p, "no-withdraw", "&cMoney in the crew bank stays there: it's what levels your crew up.");
+            tell(p, "no-withdraw", "&cMoney in the crew bank stays there: it's what ranks your crew for the weekly keys.");
             return;
         }
         Crew c = leaderCrew(p);
@@ -765,10 +764,10 @@ public final class Crews implements Listener, TabExecutor {
                     args.length > 1 ? "&cThere's no crew with that name." : "&cYou're not in a crew.");
             return;
         }
-        p.sendMessage(Text.color("&b&l" + c.name + " &7(Level &e" + level(c) + "&7)"));
+        int pl = place(c);
+        p.sendMessage(Text.color("&b&l" + c.name + (pl > 0 ? " &7(#&e" + pl + " &7richest crew)" : "")));
         p.sendMessage(Text.color("&7Leader: &f" + name(c.leader)));
-        p.sendMessage(Text.color("&7Bank: &a" + money(c.bank)
-                + (nextLevelAt(c) < 0 ? " &7(top level)" : " &7(next level at &a" + money(nextLevelAt(c)) + "&7)")));
+        p.sendMessage(Text.color("&7Bank: &a" + money(c.bank)));
         List<String> names = new ArrayList<String>();
         for (UUID u : c.members.keySet()) {
             names.add((Bukkit.getPlayer(u) != null ? "&a" : "&7") + name(u));
@@ -823,7 +822,7 @@ public final class Crews implements Listener, TabExecutor {
             } else if (args.length > 3) {
                 c.bank = Math.max(0, parseAmount(args[3]));
                 save();
-                sender.sendMessage(Text.color("&a" + c.name + "'s bank is now " + money(c.bank) + " (level " + level(c) + ")."));
+                sender.sendMessage(Text.color("&a" + c.name + "'s bank is now " + money(c.bank) + " (#" + place(c) + ")."));
             }
             return;
         }
@@ -958,35 +957,22 @@ public final class Crews implements Listener, TabExecutor {
         }
     }
 
-    /** The reward commands for a crew level (the highest configured level at or below it). */
-    private List<String> rewardsFor(int level) {
-        ConfigurationSection s = config.getConfigurationSection("weekly-rewards.levels");
-        List<String> best = Collections.emptyList();
-        int bestLvl = 0;
-        if (s != null) {
-            for (String k : s.getKeys(false)) {
-                try {
-                    int l = Integer.parseInt(k);
-                    if (l <= level && l > bestLvl) {
-                        bestLvl = l;
-                        best = s.getStringList(k);
-                    }
-                } catch (NumberFormatException ignored) {
-                    // skip
-                }
-            }
-        }
-        return best;
+    /** The reward commands for a place (1 = richest crew). */
+    private List<String> rewardsFor(int place) {
+        return config.getStringList("weekly-rewards.places." + place);
     }
 
-    /** Gives every crew member their crew level's reward. Offline members get it when they next join. */
+    /** Gives the members of the richest crews their place's reward. Offline members get it when they next join. */
     private int giveWeekly() {
         long minMs = config.getLong("weekly-rewards.min-days-in-crew", 3) * 86_400_000L;
         long now = System.currentTimeMillis();
         int given = 0;
-        for (Crew c : crews.values()) {
-            int lvl = level(c);
-            List<String> cmds = rewardsFor(lvl);
+        List<Crew> top = ranking();
+        int places = Math.min(winningPlaces(), top.size());
+        for (int i = 0; i < places; i++) {
+            Crew c = top.get(i);
+            int place = i + 1;
+            List<String> cmds = rewardsFor(place);
             if (cmds.isEmpty()) {
                 continue;
             }
@@ -997,8 +983,8 @@ public final class Crews implements Listener, TabExecutor {
                 Player p = Bukkit.getPlayer(m.getKey());
                 if (p != null) {
                     runRewards(p, cmds);
-                    tell(p, "weekly-reward", "&6Weekly crew reward! &eYour crew is level &6{level}&e, enjoy your keys.",
-                            "{level}", String.valueOf(lvl));
+                    tell(p, "weekly-reward", "&6Weekly crew reward! &eYour crew finished &6#{place} &ethis week, enjoy your keys.",
+                            "{place}", String.valueOf(place));
                 } else {
                     List<String> q = pending.get(m.getKey());
                     if (q == null) {
@@ -1074,7 +1060,7 @@ public final class Crews implements Listener, TabExecutor {
             }
             CrewTag t = (CrewTag) tags.get(p.getUniqueId());
             String text = Text.color(config.getString("nametag.format", "&b&l{name}")
-                    .replace("{name}", c.name).replace("{level}", String.valueOf(level(c))));
+                    .replace("{name}", c.name));
             if (t == null) {
                 t = new CrewTag((float) config.getDouble("nametag.height", 0.55),
                         config.getBoolean("nametag.background", true) ? 0x40000000 : 0);
@@ -1242,19 +1228,32 @@ public final class Crews implements Listener, TabExecutor {
             if (mine.isEmpty()) {
                 menu.inv.setItem(15, item(Material.PAPER, "&7No invites", Arrays.asList("&7Ask a crew leader to", "&7&o/crew invite &7you.")));
             } else {
-                Crew from = crews.get(mine.get(mine.size() - 1));
-                menu.inv.setItem(15, item(Material.LIME_DYE, "&a&lJoin " + from.name, Arrays.asList(
-                        "&7Level &e" + level(from) + " &7- " + from.members.size() + " members", "", "&aClick to join!")));
-                menu.actions.put(15, "join:" + from.id);
+                // every open invite gets its own button, newest first (row 2 right of the book, then row 3)
+                int[] slots = {13, 14, 15, 16, 21, 22, 23};
+                for (int i = 0; i < Math.min(slots.length, mine.size()); i++) {
+                    Crew from = crews.get(mine.get(mine.size() - 1 - i));
+                    int pl = place(from);
+                    menu.inv.setItem(slots[i], item(Material.LIME_DYE, "&a&lJoin " + from.name, Arrays.asList(
+                            "&7Leader: &f" + name(from.leader),
+                            "&7Members: &f" + from.members.size() + "/" + config.getInt("max-members", 8),
+                            pl > 0 ? "&7Ranked &e#" + pl + " &7richest crew" : "&7Not ranked yet",
+                            "", "&aClick to join!")));
+                    menu.actions.put(slots[i], "join:" + from.id);
+                }
             }
         } else {
-            int lvl = level(c);
-            double next = nextLevelAt(c);
+            int pl = place(c);
+            String rank = pl > 0 ? "&e#" + pl + " &7richest crew" : "&7Not ranked (empty bank)";
             menu.inv.setItem(10, item(Material.NAME_TAG, "&b&l" + c.name, Arrays.asList(
-                    "&7Level: &e" + lvl, "&7Leader: &f" + name(c.leader),
+                    "&7Ranking: " + rank, "&7Leader: &f" + name(c.leader),
                     "&7Members: &f" + c.members.size() + "/" + config.getInt("max-members", 8))));
             List<String> bank = new ArrayList<String>(Arrays.asList("&7Balance: &a" + money(c.bank),
-                    next < 0 ? "&6Top level reached!" : "&7Level " + (lvl + 1) + " at &a" + money(next), ""));
+                    "&7Ranking: " + rank, ""));
+            List<Crew> top = ranking();
+            int win = winningPlaces();
+            if (pl > win && win > 0 && top.size() >= win) {
+                bank.add(1, "&7#" + win + " has &a" + money(top.get(win - 1).bank));
+            }
             List<Double> steps = config.getDoubleList("menu.deposit-buttons");
             if (steps.isEmpty()) {
                 steps = Arrays.asList(100_000d, 1_000_000d, 10_000_000d);
@@ -1284,11 +1283,10 @@ public final class Crews implements Listener, TabExecutor {
             head.setItemMeta(sm);
             menu.inv.setItem(14, head);
             List<String> reward = new ArrayList<String>();
-            List<String> now = rewardsFor(lvl);
-            reward.add(now.isEmpty() ? "&7Your level doesn't give keys yet." : "&7Your level gives keys every week.");
-            String about = config.getString("weekly-rewards.describe." + lvl, "");
-            if (!about.isEmpty()) {
-                reward.add("&f" + about);
+            reward.add("&7The &e" + win + " &7richest crews each week win:");
+            for (int i = 1; i <= win; i++) {
+                String about = config.getString("weekly-rewards.describe." + i, "");
+                reward.add((i == pl ? "&a> " : "&8- ") + "&7#" + i + " &f" + about);
             }
             reward.add("");
             reward.add("&7Next giveaway: &e" + nextGiveaway());

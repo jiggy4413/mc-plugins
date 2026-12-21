@@ -236,10 +236,10 @@ the "Latest build" release. See README.md for commands and setup.
   #E8D20F (owner: lighter than Ultra's gold is enough). Needs GUI scale 2+ to look exact.
 - Crews (PrisonCore 2.29.0, owner's design, `crew/Crews.java` + `crew/CrewTag.java`, crews.yml, data in crews-data.yml):
   /crew (menu) create/invite/accept/deny/leave/kick/disband/transfer/deposit/info/tag; leader-only invite/kick/transfer.
-  Crew bank = money (Vault), deposit-only by default (bank.allow-withdraw false); crew LEVEL comes from the bank balance
-  (levels: thresholds, $10M = L2 ... $2B = L10, owner will tinker). Weekly rewards (Sunday 18:00 America/Chicago):
-  each member gets their crew level's commands (scrates givekey ...); offline members get them on join; members with
-  < min-days-in-crew (3) skip. No friendly fire between members. Crew name ABOVE the head (owner: not in TAB): fake
+  Crew bank = money (Vault), deposit-only by default (bank.allow-withdraw false). NO levels (2.29.1, owner: levels let
+  every crew reach L10 and get rewards): weekly rewards (Sunday 18:00 America/Chicago) go to the TOP 5 crews by bank
+  balance (weekly-rewards.places 1-5, scrates givekey ...); offline members get them on join; members with
+  < min-days-in-crew (3) skip. Crew menu without a crew lists every open invite (up to 7, newest first). No friendly fire between members. Crew name ABOVE the head (owner: not in TAB): fake
   TextDisplay rider via PacketEvents, not shown to the wearer, hidden when invisible/spectator; per-player /crew tag
   off, config nametag.enabled. Fake riders share `util/ClientPassengers` (back bling + crew tag: set-passengers
   sends the full list). Server menu: Crew button replaced Vote (slot 16, `crew`). Players need "crew" in PlHide.
