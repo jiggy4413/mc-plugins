@@ -1,0 +1,189 @@
+"""Cosmetics Crate, round 3 (owner's reference pictures, Dec 21 2026):
+- Angelic Wings: tall wings that hang down (arched shoulders, a patch of small scale-like feathers at the top,
+  long feathers hanging almost to the knees), soft white/grey.
+- Phoenix Wings: wings spread up and out like flames: a fan of long crimson feathers with dark shadows and
+  orange/yellow tips, shorter layers over the arm.
+- Battle Axe (3D model concept, replaces the ringed planet): an axe slung diagonally across the back.
+- Lightning Bolt with no dark border.
+Run: python3 cosmetics3.py -> ../cosmetics-round3.png"""
+import math
+import os
+from PIL import Image, ImageDraw, ImageFont
+from px import Sprite
+from cosmetics2 import feather, OUT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def mirror_ang(ang, side):
+    return ang if side > 0 else math.pi - ang
+
+
+def ramp_pair(s, name, base, steps=(0, 22, 60)):
+    for i, b in enumerate((base, tuple(max(0, c - 10) for c in base))):
+        s.ramp(f'{name}{i}', tuple(max(0, c - steps[0]) for c in b), tuple(max(0, c - steps[1]) for c in b),
+               tuple(max(0, c - steps[2]) for c in b))
+
+
+def arm(C, side, pts, steps=40):
+    """Smooth curve through control points (Catmull-Rom), right-wing coordinates mirrored for the left."""
+    P = [(C + side * x, y) for x, y in pts]
+    P = [P[0]] + P + [P[-1]]
+    out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(steps):
+            u = k / steps
+            out.append(tuple(.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u * u
+                                  + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u ** 3) for j in range(2)))
+    out.append(P[-2])
+    return out
+
+
+def at(curve, t):
+    return curve[min(len(curve) - 1, int(t * (len(curve) - 1)))]
+
+
+def angelic():
+    """Tall hanging angel wings like the owner's reference: an arched shoulder, rows of small scale-like
+    feathers along the arch, a middle layer, and long feathers hanging down almost to the bottom."""
+    s = Sprite(OUT, 128)
+    ramp_pair(s, 'p', (232, 234, 242), (0, 30, 76))
+    ramp_pair(s, 'q', (244, 245, 250), (0, 26, 68))
+    ramp_pair(s, 'c', (255, 255, 255), (0, 22, 64))
+    C = 64
+    for side in (-1, 1):
+        A = arm(C, side, [(9, 42), (12, 20), (20, 9), (29, 12), (34, 24)])
+        ang = lambda deg: mirror_ang(math.radians(deg), side)
+        for i in range(10):                                         # long feathers, outer ones longest
+            u = i / 9
+            x, y = at(A, .45 + .55 * u)
+            feather(s, (x, y), ang(97 - 6 * u), 62 + 26 * u, 4.2, f'p{i % 2}')
+        for i in range(11):                                         # middle layer
+            u = i / 10
+            x, y = at(A, .02 + .8 * u)
+            feather(s, (x, y + 3), ang(100 - 6 * u), 36 + 14 * u, 3.8, f'q{i % 2}')
+        for row in range(5, -1, -1):                                # scale feathers, lower rows first
+            n = 11 - row
+            for i in range(n):
+                u = (i + .5 * (row % 2)) / n
+                x, y = at(A, .03 + .9 * u)
+                feather(s, (x - side * row * .6, y + 1 + row * 4.2), ang(96), 7.5, 2.8, f'c{(i + row) % 2}')
+    return s
+
+
+def phoenix():
+    """Phoenix wings like the owner's reference: wings raised up and out, a spray of long crimson feathers
+    from the hand pointing up and out, secondaries sweeping down, layers of shorter feathers over the arm,
+    every feather fading from dark red at the base to orange and yellow at the tip."""
+    s = Sprite(OUT, 128)
+    for i, (hi, mid, lo) in enumerate((((232, 66, 50), (196, 36, 34), (122, 14, 22)),
+                                       ((220, 56, 46), (178, 28, 30), (106, 10, 18)))):
+        s.ramp(f'r{i}', hi, mid, lo)
+    for i, (hi, mid, lo) in enumerate((((150, 28, 34), (112, 16, 26), (72, 8, 16)),
+                                       ((140, 24, 30), (100, 12, 22), (64, 6, 14)))):
+        s.ramp(f'd{i}', hi, mid, lo)
+    for i, (hi, mid, lo) in enumerate((((255, 186, 90), (246, 134, 56), (214, 84, 38)),
+                                       ((255, 204, 110), (250, 154, 64), (224, 100, 42)))):
+        s.ramp(f'o{i}', hi, mid, lo)
+    s.ramp('y', (255, 244, 170), (255, 220, 110), (250, 180, 70))
+    C = 64
+
+    def flame_feather(base, d, L, w, k, dark=False, tips=True):
+        feather(s, base, d, L, w, f'{"d" if dark else "r"}{k % 2}')
+        if tips:
+            feather(s, (base[0] + math.cos(d) * L * .62, base[1] + math.sin(d) * L * .62), d, L * .38, w * .85, f'o{k % 2}')
+            feather(s, (base[0] + math.cos(d) * L * .86, base[1] + math.sin(d) * L * .86), d, L * .16, w * .6, 'y')
+
+    for side in (-1, 1):
+        A = arm(C, side, [(6, 82), (14, 72), (22, 60), (29, 48)])
+        ang = lambda deg: mirror_ang(math.radians(deg), side)
+        for i in range(9):                                          # secondaries sweeping down and out
+            u = i / 8
+            x, y = at(A, .05 + .5 * u)
+            flame_feather((x, y), ang(98 - 52 * u), 30 + 6 * u, 3.2, i)
+        for i in range(10):                                         # primaries spraying up and out from the hand
+            u = i / 9
+            x, y = at(A, .5 + .5 * u)
+            flame_feather((x, y), ang(22 - 86 * u), 34 + 14 * u, 3.4, i)
+        for i in range(14):                                         # shorter layer over the arm (darker)
+            u = i / 13
+            x, y = at(A, .02 + .96 * u)
+            flame_feather((x, y), ang(85 - 125 * u ** 1.2), 18, 3.0, i, dark=True, tips=False)
+        for i in range(12):                                         # small top layer
+            u = i / 11
+            x, y = at(A, .04 + .92 * u)
+            flame_feather((x, y), ang(80 - 115 * u ** 1.2), 10, 2.6, i + 1, tips=False)
+        s.path(A, 1.6, 'd0')
+    return s
+
+
+def axe():
+    """Battle axe slung diagonally on the back (concept for a 3D model): wrapped wooden haft from bottom-left to
+    top-right, a broad steel head with a bright edge, a spike on the back and a pommel."""
+    s = Sprite(OUT, 48)
+    s.ramp('wood', (164, 112, 64), (128, 84, 46), (90, 58, 30))
+    s.ramp('wrap', (110, 70, 44), (80, 50, 30), (54, 32, 20))
+    s.ramp('steel', (214, 222, 232), (160, 170, 186), (104, 114, 132))
+    s.ramp('edge', (250, 252, 255), (226, 232, 242), (190, 198, 214))
+    T = (33, 14)                                           # top of the haft
+    d = (.66, -.75); n = (.75, .66)                         # along the haft / across it (blade side)
+    P = lambda a, b: (T[0] + d[0] * a + n[0] * b, T[1] + d[1] * a + n[1] * b)
+    s.line((7, 44), P(3, 0), 1.4, 'wood')
+    for k in (.12, .2, .28):                                # leather grip wraps
+        x, y = 7 + 26 * k, 44 - 30 * k
+        s.line((x - 1.1, y - 1.0), (x + 1.1, y + 1.0), 1.0, 'wrap')
+    s.disc((6, 45), 2.0, 'steel')                           # pommel
+    s.poly([P(-4, 1), P(4, 1), P(8, 12), P(0, 14), P(-8, 12)], 'steel')    # broad blade
+    s.path([P(8, 12), P(4, 13.6), P(0, 14), P(-4, 13.6), P(-8, 12)], .7, 'edge')
+    s.poly([P(-2, -1), P(2, -1), P(0, -7)], 'steel')        # back spike
+    s.disc(P(0, 0), 2.2, 'wrap')                            # binding
+    return s
+
+
+def bolt():
+    s = Sprite(OUT, 48)
+    s.ramp('bolt', (255, 250, 170), (255, 220, 60), (220, 160, 20))
+    s.ramp('core', (255, 255, 240), (255, 252, 210), (255, 236, 150))
+    s.poly([(20, 1), (34, 1), (27, 17), (36, 17), (15, 47), (21, 26), (12, 26)], 'bolt')
+    s.poly([(24, 4), (29, 4), (24, 19), (30, 19), (19, 37), (22, 24), (17, 24)], 'core')
+    return s
+
+
+def no_border(img):
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            if px[x, y][:3] == OUT:
+                px[x, y] = (0, 0, 0, 0)
+    return img
+
+
+ITEMS = [("Angelic Wings", lambda: angelic().image(), "128px"),
+         ("Phoenix Wings", lambda: phoenix().image(), "128px"),
+         ("Battle Axe (3D model, new)", lambda: axe().image(), "48px, diagonal on the back"),
+         ("Lightning Bolt (no border)", lambda: no_border(bolt().image()), "48px")]
+
+
+def sheet(path):
+    S = 3
+    cell = 128 * S
+    cw, ch = cell + 40, cell + 80
+    out = Image.new('RGBA', (2 * cw + 40, 2 * ch + 110), (28, 30, 40, 255))
+    d = ImageDraw.Draw(out)
+    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 28)
+    f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 21)
+    d.text((40, 30), "Cosmetics Crate - round 3", font=f, fill='white')
+    for i, (name, fn, note) in enumerate(ITEMS):
+        im = fn()
+        big = im.resize((im.width * S, im.height * S), Image.NEAREST)
+        x0, y0 = 40 + (i % 2) * cw, 100 + (i // 2) * ch
+        d.rectangle((x0, y0, x0 + cell, y0 + cell), fill=(38, 40, 52))
+        out.alpha_composite(big, (x0 + (cell - big.width) // 2, y0 + (cell - big.height) // 2))
+        d.text((x0, y0 + cell + 10), name, font=f2, fill='white')
+        d.text((x0, y0 + cell + 38), note, font=f2, fill=(160, 166, 186))
+    out.save(path)
+
+
+if __name__ == '__main__':
+    sheet(os.path.join(HERE, '..', 'cosmetics-round3.png'))
