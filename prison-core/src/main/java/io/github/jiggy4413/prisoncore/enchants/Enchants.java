@@ -532,6 +532,7 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                         s.setAmount(randomRound(s.getAmount() * multiplier));
                         items.add(s);
                     }
+                    io.github.jiggy4413.prisoncore.util.MinedBlocks.extra(p, b.getType());   // mining quests
                     b.setType(Material.AIR, false);
                     broken++;
                 }
@@ -594,6 +595,7 @@ public final class Enchants implements Listener, CommandExecutor, org.bukkit.com
                 }
                 b.getWorld().spawnParticle(org.bukkit.Particle.BLOCK, b.getLocation().add(0.5, 0.5, 0.5), 6, 0.3, 0.3, 0.3,
                         Material.OAK_LEAVES.createBlockData());
+                io.github.jiggy4413.prisoncore.util.MinedBlocks.extra(p, b.getType());   // mining quests
                 b.setType(Material.AIR, false);
                 broken++;
                 cur = b;

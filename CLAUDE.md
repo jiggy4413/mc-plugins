@@ -255,3 +255,10 @@ the "Latest build" release. See README.md for commands and setup.
   cosmetics.yml `menu.tabs` (order = buttons; default special + cosmetics) and per back bling `tab:` (missing = first
   tab). Special = limited crates (Winter, Valentines, Mythological...), Cosmetics = the year-round Cosmetics Crate.
   2.30.1: `/prisoncore cosmetic unlock|lock <player> all` (every back bling) or `<tab>` (e.g. cosmetics, special).
+- Mining quests (PrisonCore 2.31.0, owner, `quest/Quests.java`, quests.yml, progress in quests-data.yml): `/quest` +
+  `/quests` (taken over via PlayerCommandPreprocessEvent; the NPC quest plugin's NPCs use no commands). SAME quests for
+  everyone: daily.count / weekly.count picked from daily.pool / weekly.pool with a seed from the date (+ `seed:`), so
+  picks survive restarts. Daily = quick goals, less money; weekly = long goals, money + tokens + a crate key. Counts
+  blocks mined inside mines (BlockBreakEvent + `util/MinedBlocks.extra()` called by Explosive and Creeping Vines,
+  which set blocks to air without an event). Menu: daily row 2, weekly row 4, progress bar, click to claim (money via
+  Vault, tokens, console commands). Resets 00:00 America/Chicago, weekly on Sunday. Players need "quest" in PlHide.
