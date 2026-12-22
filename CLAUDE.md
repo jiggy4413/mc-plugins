@@ -272,3 +272,9 @@ the "Latest build" release. See README.md for commands and setup.
   (CRLF). Build every future quests.yml / cosmetics.yml from them; the bundled defaults are copies of them. His
   values: angelic 2.6, phoenix 2.6 + raise 0.2, crystal 3.0; quest rewards in the tens of millions. 2.31.3: a quest
   whose block names are ALL invalid is skipped (it used to count every block like [ANY]).
+- Shadow Cape take 4 (Dec 21 2026, owner's knight reference; take 3's flat top pointed the right way, +z = toward the
+  body is CONFIRMED in game): `concepts/weapons/cape_model.py` builds it in BODY coordinates (size 1.0, back-offset 0,
+  raise -0.32 -> model x 8 = body centre, y 16 = shoulder top): small steel pauldrons on each arm (top plate, edge down
+  the outside, a lower layered plate, front/back lips, gold rivets), NOTHING over the neck/torso, and a purple cape
+  x 3..13 (torso 4..12) with gold side trim, gold top band + embroidered dots, folds and a pointed gold hem, held by
+  gold clasps. Preview renderer with a depth buffer: `cape_preview.py` -> concepts/shadowcape-preview.png.

@@ -239,12 +239,13 @@ back-blings:
   shadowcape:
     name: "&5&lShadow Cape"
     item-model: "classicprison:shadowcape_backbling"
-    lore: ["&7A tattered cloak fading into smoke.", "", "&7A Cosmetics Crate exclusive."]
+    lore: ["&7A royal purple cape with steel pauldrons.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 1.1
-    # a thin layer lies on the shoulders and the cape hangs from it, close to the back
-    raise: -0.34
-    back-offset: 0.2
+    # built around the body: steel pauldrons sit on the shoulders, the cape hangs behind
+    # (keep size 1.0 and back-offset 0; use raise to move it up or down)
+    size: 1.0
+    raise: -0.32
+    back-offset: 0.0
     # flip: true   # only if the shoulder layer ever points away from the body instead of over the shoulders
   lightningbolt:
     name: "&e&lLightning Bolt"
