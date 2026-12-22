@@ -952,13 +952,15 @@ for bid, im in (('angelicwings', CO3.angelic().image()), ('demonicwings', CO2.de
                 ('vinewings', CO2.vine().image()), ('cloudwings', CO2.cloud().image()),
                 ('phoenixwings', CO3.phoenix().image()), ('crystalwings', CO1.crystal().image()),
                 ('butterflywings', CO2.butterfly().image()), ('haloring', CO1.halo().image()),
-                ('shadowcape', CO1.cape().image()), ('lightningbolt', CO3.no_border(CO3.bolt().image()))):
+                ('lightningbolt', CO3.no_border(CO3.bolt().image()))):
     flat_backbling(bid, im)
 COSMETIC_3D = {
     'battleaxe': (CO3.axe(), {'wood': 1.2, 'wrap': 1.6, 'steel': 1.0, 'edge': .8}),
     'explorerbackpack': (CO1.backpack(), {'leather': 3.6, 'dark': 4.0, 'roll': 4.2, 'metal': 1.4, 'lamp': 2.0}),
     'treasurechest': (CO1.chest(), {'wood': 3.8, 'iron': 4.1, 'gold': 3.4}),
     'jetpack': (CO1.jetpack(), {'tank': 3.8, 'red': 3.9, 'dark': 3.0, 'fire': 1.0}),
+    # Shadow Cape (owner): a thick 3D mantle over the shoulders, the cape itself hangs flat below it
+    'shadowcape': (CO3.cape3d(), {'mantle': 4.5, 'trim': 4.8, 'clasp': 5.4, 'cloth': .3}),
 }
 for bid, (spr, depth) in COSMETIC_3D.items():
     print(f'  3D back bling {bid}: {extruded_backbling(bid, spr, depth)} boxes')

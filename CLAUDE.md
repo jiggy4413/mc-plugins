@@ -262,3 +262,7 @@ the "Latest build" release. See README.md for commands and setup.
   blocks mined inside mines (BlockBreakEvent + `util/MinedBlocks.extra()` called by Explosive and Creeping Vines,
   which set blocks to air without an event). Menu: daily row 2, weekly row 4, progress bar, click to claim (money via
   Vault, tokens, console commands). Resets 00:00 America/Chicago, weekly on Sunday. Players need "quest" in PlHide.
+- Back bling `raise:` (PrisonCore 2.31.1): per back bling in cosmetics.yml, blocks up (+) / down (-) on top of
+  back-height / rider-up. Phoenix Wings raise 0.3 (owner: sat too low). Shadow Cape is 3D now (owner): `cape3d()` in
+  cosmetics3.py, a padded mantle arching over the shoulders (4.5-5.4 units thick) with the cape hanging flat (0.3)
+  below; size 1.4, raise -0.35 so the mantle sits on the shoulders.

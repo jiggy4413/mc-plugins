@@ -366,7 +366,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
             }
             b = new PacketBackBling(Bukkit.getUnsafe().nextEntityId(), id, icon(c, false),
                     (float) c.getDouble("size", 1.2),
-                    (float) config.getDouble("rider-up", -0.5),
+                    (float) (config.getDouble("rider-up", -0.5) + c.getDouble("raise", 0)),   // per back bling `raise:`
                     (float) -config.getDouble("back-offset", 0.32));
             packets.put(p.getUniqueId(), b);
             b.lastYaw = bodyYaw(p);
@@ -506,6 +506,11 @@ public final class Cosmetics implements Listener, CommandExecutor {
         double fx = -Math.sin(rad), fz = Math.cos(rad);          // the way the body faces
         double back = config.getDouble("back-offset", 0.32);
         double up = config.getDouble("back-height", 1.32) - (p.isSneaking() ? config.getDouble("sneak-drop", 0.18) : 0);
+        String wornId = worn(p);
+        ConfigurationSection wc = wornId == null ? null : backBlings.get(wornId);
+        if (wc != null) {
+            up += wc.getDouble("raise", 0);   // per back bling `raise:` (blocks, + = higher)
+        }
         Location at = l.clone().add(-fx * back, up, -fz * back);
         at.setYaw(yaw);
         at.setPitch(0);

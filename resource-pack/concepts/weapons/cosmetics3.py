@@ -188,3 +188,38 @@ def sheet(path):
 
 if __name__ == '__main__':
     sheet(os.path.join(HERE, '..', 'cosmetics-round3.png'))
+
+
+def cape3d():
+    """Shadow Cape with a 3D mantle (owner, Dec 21 2026): a thick padded mantle across the shoulders (3D in the
+    pack) with a silver trim and a violet clasp, and the flat tattered cape hanging down from under it."""
+    import random
+    s = Sprite(OUT, 48)
+    s.ramp('cloth', (70, 56, 96), (44, 34, 66), (24, 18, 40))
+    s.ramp('mantle', (96, 78, 130), (70, 54, 100), (44, 32, 70))
+    s.ramp('trim', (186, 180, 206), (140, 132, 166), (96, 90, 120))
+    s.ramp('clasp', (210, 160, 255), (160, 100, 240), (110, 60, 190))
+    random.seed(3)
+    cut = [random.choice((0, 2, 4, 1, 3)) for _ in range(48)]
+    s.where(lambda x, y: 11 <= y <= 45 - cut[x] and abs(x + .5 - 24) <= 9 + (y - 11) * .36, 'cloth')
+    for x in range(12, 37, 4):                                     # folds
+        for y in range(16, 42, 2):
+            xx = int(x + (x - 24) * (.1 + .35 * (y - 16) / 26))
+            if 0 <= xx < 48 and s.mat[y][xx] == 'cloth':
+                s.color(xx, y, (30, 24, 48))
+    # the mantle: a padded band over both shoulders with rounded ends
+    top = lambda dx: 4 + .03 * dx * dx                            # arches down over each shoulder
+    s.where(lambda x, y: abs(x + .5 - 24) <= 16.5 and top(x + .5 - 24) <= y + .5 <= top(x + .5 - 24) + 8.5, 'mantle')
+    s.where(lambda x, y: s.mat[y][x] == 'mantle' and y + .5 > top(x + .5 - 24) + 6.5, 'trim')
+    for side in (-1, 1):                                           # stitched seams on the shoulder pads
+        for k in range(3):
+            x = 24 + side * (8 + 3 * k)
+            yy = int(top(x + .5 - 24)) + 2
+            for j in range(4):
+                if s.mat[yy + j][x] == 'mantle':
+                    s.color(x, yy + j, (54, 40, 82))
+    s.disc((24, 8.5), 2.4, 'clasp'); s.color(24, 8, (240, 220, 255))
+    for x in range(4, 44):                                         # smoke wisps at the hem
+        if random.random() < .35:
+            s.color(x, 45 - cut[x] + 1 + random.randint(0, 1), (90, 84, 110) if random.random() < .5 else (60, 56, 78))
+    return s

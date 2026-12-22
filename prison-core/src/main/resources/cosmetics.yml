@@ -215,6 +215,7 @@ back-blings:
     lore: ["&7Blazing wings of a phoenix.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
     size: 3.0
+    raise: 0.3
   crystalwings:
     name: "&d&lCrystal Wings"
     item-model: "classicprison:crystalwings_backbling"
@@ -238,7 +239,9 @@ back-blings:
     item-model: "classicprison:shadowcape_backbling"
     lore: ["&7A tattered cloak fading into smoke.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 1.0
+    size: 1.4
+    # sit lower so the mantle rests on the shoulders
+    raise: -0.35
   lightningbolt:
     name: "&e&lLightning Bolt"
     item-model: "classicprison:lightningbolt_backbling"
