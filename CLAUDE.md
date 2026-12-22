@@ -268,3 +268,7 @@ the "Latest build" release. See README.md for commands and setup.
   top of the shoulders (0.5 units thick, reaching 5.2 units forward = toward the body, model +z) and the cape hanging
   flat from its back edge, edge to edge; size 1.1, raise -0.34, back-offset 0.2. 2.31.2: per back bling
   `back-offset:` and `flip: true` (turns the model 180 degrees, in case +z isn't toward the body in game).
+- BASELINES (owner, Dec 21 2026): `server-configs/quests.yml` and `server-configs/cosmetics.yml` are his own copies
+  (CRLF). Build every future quests.yml / cosmetics.yml from them; the bundled defaults are copies of them. His
+  values: angelic 2.6, phoenix 2.6 + raise 0.2, crystal 3.0; quest rewards in the tens of millions. 2.31.3: a quest
+  whose block names are ALL invalid is skipped (it used to count every block like [ANY]).

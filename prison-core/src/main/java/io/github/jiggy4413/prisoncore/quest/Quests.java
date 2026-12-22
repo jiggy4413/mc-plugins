@@ -138,6 +138,12 @@ public final class Quests implements Listener {
                         x.blocks.add(m);
                     }
                 }
+                if (x.blocks.isEmpty() && !q.getStringList("blocks").isEmpty()
+                        && !q.getStringList("blocks").get(0).equalsIgnoreCase("ANY")) {
+                    // every block name was wrong: skip it, or it would count every block like [ANY]
+                    plugin.getLogger().warning("quests.yml " + name + "." + id + ": no valid blocks, quest skipped");
+                    continue;
+                }
                 x.amount = Math.max(1, q.getLong("amount", 1000));
                 Material icon = Material.matchMaterial(q.getString("icon", x.blocks.isEmpty() ? "DIAMOND_PICKAXE"
                         : x.blocks.iterator().next().name()));

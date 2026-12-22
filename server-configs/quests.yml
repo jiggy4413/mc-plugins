@@ -1,0 +1,170 @@
+# ------------------------------------------------------------------ Mining Quests (PrisonCore 2.31.0)
+# /quest and /quests open the quest menu (PrisonCore takes these commands over; the NPC quest plugin's NPCs
+# don't use them). Everyone gets the SAME quests: each day/week a few are picked at random from the pools below
+# (the same picks all day/week, even after a restart). Progress counts every block mined inside a mine, including
+# blocks broken by Explosive and Creeping Vines. Finished quests are claimed by clicking them in the menu.
+# Reload with /prisoncore reload. Progress is saved in quests-data.yml.
+
+enabled: true
+# The commands that open the menu
+commands: [quest, quests]
+# Only count blocks mined inside mines
+only-in-mines: true
+timezone: America/Chicago
+# Change this number to get a different set of picks (e.g. if you don't like this week's)
+seed: 0
+
+menu:
+  title: "&8Mining Quests"
+  back: true
+
+messages:
+  complete: "&a&lQUEST COMPLETE! &f{quest} &7- claim your reward with &e/quests"
+  claimed: "&aClaimed &f{quest}&a!"
+
+# Quest settings:
+#   name     - shown in the menu
+#   blocks   - which blocks count (Minecraft names), or [ANY] for every block
+#   amount   - how many to mine
+#   icon     - menu item (optional; defaults to the first block)
+#   reward   - money (Vault), tokens, and/or console commands ({player} = the player);
+#              `describe` lines are shown in the menu for the command rewards
+
+# Quick goals, less money. A new set every day.
+daily:
+  count: 3
+  reset-time: "00:00"
+  pool:
+    any:
+      name: "&e&lMine 15,000 Blocks"
+      blocks: [ANY]
+      amount: 15000
+      icon: DIAMOND_PICKAXE
+      reward:
+        money: 7000000
+        tokens: 250
+    stone:
+      name: "&7&lMine 20,000 Stone"
+      blocks: [STONE, COBBLESTONE]
+      amount: 20000
+      icon: STONE
+      reward:
+        money: 10000000
+        tokens: 250
+    coal:
+      name: "&8&lMine 4,000 Coal Ore"
+      blocks: [COAL_ORE, DEEPSLATE_COAL_ORE]
+      amount: 4000
+      icon: COAL_ORE
+      reward:
+        money: 15000000
+        tokens: 75
+    iron:
+      name: "&f&lMine 5,000 Iron Ore"
+      blocks: [IRON_ORE, DEEPSLATE_IRON_ORE]
+      amount: 5000
+      icon: IRON_ORE
+      reward:
+        money: 20000000
+        tokens: 250
+    gold:
+      name: "&6&lMine 4,000 Gold Ore"
+      blocks: [GOLD_ORE, DEEPSLATE_GOLD_ORE]
+      amount: 4000
+      icon: GOLD_ORE
+      reward:
+        money: 20000000
+        tokens: 125
+    emerald:
+      name: "&a&lMine 4,000 Iron Block"
+      blocks: [IRON_BLOCK]
+      amount: 4000
+      icon: IRON_BLOCK
+      reward:
+        money: 40000000
+        tokens: 150
+    diamond:
+      name: "&b&lMine 4,000 Gold Block"
+      blocks: [GOLD_BLOCK]
+      amount: 4000
+      icon: GOLD_BLOCK
+      reward:
+        money: 40000000
+        tokens: 150
+
+# Long goals, much bigger rewards (money, tokens and a crate key). A new set every week.
+weekly:
+  count: 3
+  reset-day: SUNDAY
+  reset-time: "00:00"
+  pool:
+    any:
+      name: "&e&lMine 150,000 Blocks"
+      blocks: [ANY]
+      amount: 150000
+      icon: NETHERITE_PICKAXE
+      reward:
+        money: 100000000
+        tokens: 1000
+        commands: ["scrates givekey {player} LegendaryCrate 1"]
+        describe: ["1 Legendary Key"]
+    stone:
+      name: "&7&lMine 200,000 Stone"
+      blocks: [STONE, COBBLESTONE]
+      amount: 200000
+      icon: STONE
+      reward:
+        money: 150000000
+        tokens: 1000
+        commands: ["scrates givekey {player} LegendaryCrate 1"]
+        describe: ["1 Legendary Key"]
+    coal:
+      name: "&8&lMine 60,000 Coal Blocks"
+      blocks: [COAL_BLOCK]
+      amount: 60000
+      icon: COAL_BLOCK
+      reward:
+        money: 75000000
+        tokens: 1000
+        commands: ["scrates givekey {player} MegaCrate 1"]
+        describe: ["1 Mega Key"]
+    iron:
+      name: "&f&lMine 50,000 Iron Blocks"
+      blocks: [IRON_BLOCK]
+      amount: 50000
+      icon: IRON_BLOCK
+      reward:
+        money: 85000000
+        tokens: 1000
+        commands: ["scrates givekey {player} MegaCrate 1"]
+        describe: ["1 Mega Key"]
+    gold:
+      name: "&6&lMine 50,000 Gold Blocks"
+      blocks: [GOLD_BLOCK]
+      amount: 50000
+      icon: GOLD_BLOCK
+      reward:
+        money: 115000000
+        tokens: 1000
+        commands: ["scrates givekey {player} MegaCrate 1"]
+        describe: ["1 Mega Key"]
+    emerald:
+      name: "&a&lMine 40,000 Emerald Blocks"
+      blocks: [EMERALD_BLOCK]
+      amount: 20000
+      icon: EMERALD_BLOCK
+      reward:
+        money: 140000000
+        tokens: 1000
+        commands: ["scrates givekey {player} LegendaryCrate 1"]
+        describe: ["1 Legendary Key"]
+    diamond:
+      name: "&b&lMine 40,000 Diamond Blocks"
+      blocks: [DIAMOND_BLOCK]
+      amount: 40000
+      icon: DIAMOND_BLOCK
+      reward:
+        money: 150000000
+        tokens: 1000
+        commands: ["scrates givekey {player} LegendaryCrate 1"]
+        describe: ["1 Legendary Key"]

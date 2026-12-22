@@ -192,7 +192,7 @@ back-blings:
     item-model: "classicprison:angelicwings_backbling"
     lore: ["&7Tall feathered wings of an angel.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 3.0
+    size: 2.6
   demonicwings:
     name: "&8&lDemonic Wings"
     item-model: "classicprison:demonicwings_backbling"
@@ -216,14 +216,14 @@ back-blings:
     item-model: "classicprison:phoenixwings_backbling"
     lore: ["&7Blazing wings of a phoenix.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 3.0
-    raise: 0.3
+    size: 2.6
+    raise: 0.2
   crystalwings:
     name: "&d&lCrystal Wings"
     item-model: "classicprison:crystalwings_backbling"
     lore: ["&7Wings of glowing amethyst shards.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 2.1
+    size: 3.0
   butterflywings:
     name: "&9&lButterfly Wings"
     item-model: "classicprison:butterflywings_backbling"
