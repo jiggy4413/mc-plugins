@@ -203,14 +203,15 @@ public final class Cosmetics implements Listener, CommandExecutor {
         }
     }
 
-    /** /prisoncore cosmetic unlock|lock <player> <id> (console / admins, for crate rewards). */
+    /** /prisoncore cosmetic unlock|lock <player> <id|all|tab> (console / admins, for crate rewards). 2.30.1: `all`
+     *  = every back bling, a tab name (special, cosmetics) = every back bling in that tab. */
     public void adminCommand(CommandSender sender, String[] args) {
         if (!sender.hasPermission("prisoncore.admin")) {
             sender.sendMessage(Text.color("&cYou don't have permission to do that."));
             return;
         }
         if (args.length < 4 || !(args[1].equalsIgnoreCase("unlock") || args[1].equalsIgnoreCase("lock"))) {
-            sender.sendMessage(Text.color("&cUsage: /prisoncore cosmetic <unlock|lock> <player> <id>  &7(ids: "
+            sender.sendMessage(Text.color("&cUsage: /prisoncore cosmetic <unlock|lock> <player> <id|all|tab>  &7(ids: "
                     + String.join(", ", backBlings.keySet()) + ")"));
             return;
         }
@@ -220,6 +221,34 @@ public final class Cosmetics implements Listener, CommandExecutor {
             return;
         }
         String id = args[3].toLowerCase(Locale.ROOT);
+        if (id.equals("all") || tabs().contains(id)) {
+            // every back bling (all), or every back bling in one tab (e.g. cosmetics, special)
+            Set<String> ids = owned(target);
+            int changed = 0;
+            for (Map.Entry<String, ConfigurationSection> e : backBlings.entrySet()) {
+                if (!id.equals("all") && !tabOf(e.getValue()).equals(id)) {
+                    continue;
+                }
+                if (args[1].equalsIgnoreCase("unlock") ? ids.add(e.getKey()) : ids.remove(e.getKey())) {
+                    changed++;
+                }
+            }
+            saveOwned(target, ids);
+            String what = id.equals("all") ? "back blings" : id + " back blings";
+            if (args[1].equalsIgnoreCase("unlock")) {
+                if (changed > 0) {
+                    target.sendMessage(Text.color("&aYou unlocked " + changed + " " + what + "! &7Wear them with &f/cosmetics&7."));
+                }
+                sender.sendMessage(Text.color("&aUnlocked " + changed + " " + what + " for " + target.getName() + "."));
+            } else {
+                String w = worn(target);
+                if (w != null && !ids.contains(w)) {
+                    wear(target, null);
+                }
+                sender.sendMessage(Text.color("&7Took " + changed + " " + what + " from " + target.getName() + "."));
+            }
+            return;
+        }
         ConfigurationSection c = backBlings.get(id);
         if (c == null) {
             sender.sendMessage(Text.color("&cNo cosmetic called " + id + ". Ids: " + String.join(", ", backBlings.keySet())));

@@ -654,7 +654,7 @@ public final class PrisonCore extends JavaPlugin {
             sender.sendMessage(Text.color("&e/prisoncore items &7- menu with every custom item and cosmetic (click to get)"));
             sender.sendMessage(Text.color("&e/prisoncore sellall <player> &7- sell a player's inventory at shop prices (sell NPCs)"));
             sender.sendMessage(Text.color("&e/prisoncore blackmarket <player|stock|reroll> &7- open the Black Market for a player (NPC), or manage its stock"));
-            sender.sendMessage(Text.color("&e/prisoncore cosmetic <unlock|lock> <player> <id> &7- give/take a cosmetic (crates)"));
+            sender.sendMessage(Text.color("&e/prisoncore cosmetic <unlock|lock> <player> <id|all|tab> &7- give/take cosmetics (crates)"));
             sender.sendMessage(Text.color("&e/prisoncore debug totems &7- find out why totems don't save players"));
         }
         return true;

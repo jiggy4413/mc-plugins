@@ -254,3 +254,4 @@ the "Latest build" release. See README.md for commands and setup.
 - Cosmetics menu tabs (PrisonCore 2.30.0, owner): bottom row = Back, tab buttons, Remove; up to 5 rows of 7 per tab.
   cosmetics.yml `menu.tabs` (order = buttons; default special + cosmetics) and per back bling `tab:` (missing = first
   tab). Special = limited crates (Winter, Valentines, Mythological...), Cosmetics = the year-round Cosmetics Crate.
+  2.30.1: `/prisoncore cosmetic unlock|lock <player> all` (every back bling) or `<tab>` (e.g. cosmetics, special).
