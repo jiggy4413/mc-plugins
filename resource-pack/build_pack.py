@@ -959,9 +959,40 @@ COSMETIC_3D = {
     'explorerbackpack': (CO1.backpack(), {'leather': 3.6, 'dark': 4.0, 'roll': 4.2, 'metal': 1.4, 'lamp': 2.0}),
     'treasurechest': (CO1.chest(), {'wood': 3.8, 'iron': 4.1, 'gold': 3.4}),
     'jetpack': (CO1.jetpack(), {'tank': 3.8, 'red': 3.9, 'dark': 3.0, 'fire': 1.0}),
-    # Shadow Cape (owner): a thick 3D mantle over the shoulders, the cape itself hangs flat below it
-    'shadowcape': (CO3.cape3d(), {'mantle': 4.5, 'trim': 4.8, 'clasp': 5.4, 'cloth': .3}),
+
 }
+def cape_backbling(bid, img, shoulder_depth):
+    """Shadow Cape (owner, take 3): a thin layer lying flat on top of the shoulders (reaching forward from the cape,
+    shoulder_depth units, toward the body) and the cape hanging flat from its back edge. Texture rows 0-1 = the
+    shoulder layer's colour, rows 2-47 = the cape. Model +z points at the wearer's body (flip: true in cosmetics.yml
+    turns it around if it ever sits the wrong way)."""
+    img.save(p('assets', NS, 'textures', 'item', 'backbling', bid + '.png'))
+    tex = f'{NS}:item/backbling/{bid}'
+    k = 16 / 48
+    x0, x1 = 2 * k, 46 * k
+    top = 16.0
+    cape_top = 16 - 2 * k
+    layer = .5
+    els = [
+        {'from': [0, 0, 8], 'to': [16, cape_top, 8],                     # the cape, flat
+         'faces': {'south': {'uv': [0, 2 * k, 16, 16], 'texture': '#0'},
+                   'north': {'uv': [16, 2 * k, 0, 16], 'texture': '#0'}}},
+        {'from': [x0, top - layer, 8], 'to': [x1, top, 8 + shoulder_depth],   # the layer on the shoulders
+         'faces': {f: {'uv': [x0, 0, x1, k * 1.5], 'texture': '#0'} for f in ('up', 'down', 'north', 'south', 'east', 'west')}},
+        {'from': [x0, cape_top, 8], 'to': [x1, top - layer, 8],          # joins the layer to the cape
+         'faces': {'south': {'uv': [x0, k, x1, 2 * k], 'texture': '#0'},
+                   'north': {'uv': [x1, k, x0, 2 * k], 'texture': '#0'}}},
+    ]
+    write_json({'textures': {'0': tex, 'particle': tex}, 'gui_light': 'front', 'elements': els,
+                'display': {'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
+                            'gui': {'rotation': [20, -35, 0], 'translation': [0, 0, 0], 'scale': [.9, .9, .9]}}},
+               'assets', NS, 'models', 'item', 'backbling', bid + '.json')
+    write_json({'model': {'type': 'minecraft:model', 'model': f'{NS}:item/backbling/{bid}'}},
+               'assets', NS, 'items', bid + '_backbling.json')
+
+# 0.355 blocks forward at size 1.1 (back-offset 0.2 + half the body + a little) = 5.2 units
+cape_backbling('shadowcape', CO3.cape_drape(), 5.2)
+
 for bid, (spr, depth) in COSMETIC_3D.items():
     print(f'  3D back bling {bid}: {extruded_backbling(bid, spr, depth)} boxes')
 

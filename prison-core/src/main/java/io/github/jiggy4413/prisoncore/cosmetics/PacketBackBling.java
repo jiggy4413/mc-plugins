@@ -35,6 +35,7 @@ final class PacketBackBling {
     private static final int POS_ROT_INTERPOLATION = 10;
     private static final int TRANSLATION = 11;
     private static final int SCALE = 12;
+    private static final int LEFT_ROTATION = 13;
     private static final int BILLBOARD = 15;
     private static final int VIEW_RANGE = 17;
     private static final int ITEM = 23;
@@ -48,11 +49,13 @@ final class PacketBackBling {
     private final float size;
     private final float up;
     private final float back;
+    private final boolean flip;
     volatile float lastYaw = Float.NaN;
     /** The rotation last sent to the wearer themselves (FastTurn updates it from the network thread). */
     volatile float selfYaw = Float.NaN;
 
-    PacketBackBling(int entityId, String cosmeticId, ItemStack item, float size, float up, float back) {
+    PacketBackBling(int entityId, String cosmeticId, ItemStack item, float size, float up, float back, boolean flip) {
+        this.flip = flip;
         this.entityId = entityId;
         this.cosmeticId = cosmeticId;
         this.item = item;
@@ -81,6 +84,10 @@ final class PacketBackBling {
         // The entity's yaw turns this offset with the body, so it always stays behind the back.
         data.add(new EntityData(TRANSLATION, EntityDataTypes.VECTOR3F, new Vector3f(0f, up, back)));
         data.add(new EntityData(SCALE, EntityDataTypes.VECTOR3F, new Vector3f(size, size, size)));
+        if (flip) {   // cosmetics.yml `flip: true`: model turned around (180 degrees)
+            data.add(new EntityData(LEFT_ROTATION, EntityDataTypes.QUATERNION,
+                    new com.github.retrooper.packetevents.util.Quaternion4f(0f, 1f, 0f, 0f)));
+        }
         data.add(new EntityData(BILLBOARD, EntityDataTypes.BYTE, (byte) 0));
         data.add(new EntityData(VIEW_RANGE, EntityDataTypes.FLOAT, 0.6f));
         data.add(new EntityData(ITEM, EntityDataTypes.ITEMSTACK, SpigotConversionUtil.fromBukkitItemStack(item)));

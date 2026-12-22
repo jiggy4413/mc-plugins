@@ -263,6 +263,8 @@ the "Latest build" release. See README.md for commands and setup.
   which set blocks to air without an event). Menu: daily row 2, weekly row 4, progress bar, click to claim (money via
   Vault, tokens, console commands). Resets 00:00 America/Chicago, weekly on Sunday. Players need "quest" in PlHide.
 - Back bling `raise:` (PrisonCore 2.31.1): per back bling in cosmetics.yml, blocks up (+) / down (-) on top of
-  back-height / rider-up. Phoenix Wings raise 0.3 (owner: sat too low). Shadow Cape is 3D now (owner): `cape3d()` in
-  cosmetics3.py, a padded mantle arching over the shoulders (4.5-5.4 units thick) with the cape hanging flat (0.3)
-  below; size 1.4, raise -0.35 so the mantle sits on the shoulders.
+  back-height / rider-up. Phoenix Wings raise 0.3 (owner: sat too low). Shadow Cape take 3 (owner: mantle was too bulky
+  and didn't rest on the shoulders): `cape_drape()` + `cape_backbling()` in build_pack.py, a THIN flat layer lying on
+  top of the shoulders (0.5 units thick, reaching 5.2 units forward = toward the body, model +z) and the cape hanging
+  flat from its back edge, edge to edge; size 1.1, raise -0.34, back-offset 0.2. 2.31.2: per back bling
+  `back-offset:` and `flip: true` (turns the model 180 degrees, in case +z isn't toward the body in game).

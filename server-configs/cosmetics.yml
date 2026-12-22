@@ -241,9 +241,11 @@ back-blings:
     item-model: "classicprison:shadowcape_backbling"
     lore: ["&7A tattered cloak fading into smoke.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
-    size: 1.4
-    # sit lower so the mantle rests on the shoulders
-    raise: -0.35
+    size: 1.1
+    # a thin layer lies on the shoulders and the cape hangs from it, close to the back
+    raise: -0.34
+    back-offset: 0.2
+    # flip: true   # only if the shoulder layer ever points away from the body instead of over the shoulders
   lightningbolt:
     name: "&e&lLightning Bolt"
     item-model: "classicprison:lightningbolt_backbling"
@@ -277,7 +279,8 @@ back-blings:
 
 
 # Where back blings sit, in blocks: how far behind the body and how high (from the feet) the centre is.
-# One back bling can sit higher or lower with its own `raise:` (blocks, + = higher, - = lower).
+# One back bling can sit higher or lower with its own `raise:` (blocks, + = higher, - = lower),
+# closer or further with its own `back-offset:`, and be turned around with `flip: true`.
 back-offset: 0.32
 back-height: 1.32
 rider-up: -0.7

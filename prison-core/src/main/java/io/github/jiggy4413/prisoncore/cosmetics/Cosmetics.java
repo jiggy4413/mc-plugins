@@ -367,7 +367,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
             b = new PacketBackBling(Bukkit.getUnsafe().nextEntityId(), id, icon(c, false),
                     (float) c.getDouble("size", 1.2),
                     (float) (config.getDouble("rider-up", -0.5) + c.getDouble("raise", 0)),   // per back bling `raise:`
-                    (float) -config.getDouble("back-offset", 0.32));
+                    (float) -c.getDouble("back-offset", config.getDouble("back-offset", 0.32)),   // or its own back-offset
+                    c.getBoolean("flip", false));
             packets.put(p.getUniqueId(), b);
             b.lastYaw = bodyYaw(p);
             for (Player v : viewers(p)) {
@@ -510,6 +511,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
         ConfigurationSection wc = wornId == null ? null : backBlings.get(wornId);
         if (wc != null) {
             up += wc.getDouble("raise", 0);   // per back bling `raise:` (blocks, + = higher)
+            back = wc.getDouble("back-offset", back);
         }
         Location at = l.clone().add(-fx * back, up, -fz * back);
         at.setYaw(yaw);
@@ -528,7 +530,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
                 d.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
                 d.setBillboard(Display.Billboard.FIXED);
                 d.setTeleportDuration(2);                         // smooth movement between ticks
-                d.setTransformation(new Transformation(new Vector3f(0, 0, 0), new Quaternionf(),
+                d.setTransformation(new Transformation(new Vector3f(0, 0, 0),
+                        c.getBoolean("flip", false) ? new Quaternionf().rotateY((float) Math.PI) : new Quaternionf(),
                         new Vector3f(size, size, size), new Quaternionf()));
                 d.setViewRange(0.6f);
             }

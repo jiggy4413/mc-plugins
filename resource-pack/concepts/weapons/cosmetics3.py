@@ -223,3 +223,33 @@ def cape3d():
         if random.random() < .35:
             s.color(x, 45 - cut[x] + 1 + random.randint(0, 1), (90, 84, 110) if random.random() < .5 else (60, 56, 78))
     return s
+
+
+def cape_drape():
+    """Shadow Cape, take 3 (owner): a thin flat layer lies square on the shoulders (rows 0-1 of this texture are
+    its colour) and the cape drapes straight down from its back edge, edge to edge, flaring a little toward a
+    tattered, smoky hem. A single thin silver line marks where it folds over."""
+    import random
+    s = Sprite(OUT, 48)
+    s.ramp('cloth', (74, 58, 102), (46, 36, 70), (26, 20, 42))
+    random.seed(5)
+    cut = [random.choice((0, 1, 2, 3, 4, 2)) for _ in range(48)]
+    s.where(lambda x, y: 2 <= y <= 46 - cut[x] and abs(x + .5 - 24) <= 21.5 + (y - 2) * .055, 'cloth')
+    for x in range(6, 43, 4):                                       # long folds
+        for y in range(6, 44, 2):
+            if s.mat[y][x] == 'cloth':
+                s.color(x, y, (32, 25, 52))
+    img = s.image()
+    px = img.load()
+    for x in range(48):                                             # the shoulder layer + the fold line
+        for y in range(48):
+            if y <= 1 and 2 <= x <= 45:
+                px[x, y] = (62, 48, 90, 255) if y == 0 else (52, 40, 78, 255)
+            elif y == 2 and px[x, y][3]:
+                px[x, y] = (176, 170, 198, 255)
+    for x in range(48):                                             # smoke wisps under the hem
+        if random.random() < .3:
+            y = 47 - cut[x] + random.randint(0, 1)
+            if 0 <= y < 48 and px[x, y][3] == 0:
+                px[x, y] = (84, 78, 104, 255)
+    return img
