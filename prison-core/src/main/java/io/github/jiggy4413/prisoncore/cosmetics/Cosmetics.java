@@ -61,7 +61,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
     private final JavaPlugin plugin;
     private final NamespacedKey ownedKey;
     private final NamespacedKey wornKey;
-    private final NamespacedKey selfKey;
     private YamlConfiguration config = new YamlConfiguration();
     private final Map<String, ConfigurationSection> backBlings = new LinkedHashMap<String, ConfigurationSection>();
     private final Map<UUID, ItemDisplay> shown = new HashMap<UUID, ItemDisplay>();
@@ -80,7 +79,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
         this.plugin = plugin;
         this.ownedKey = new NamespacedKey(plugin, "cosmetics_owned");
         this.wornKey = new NamespacedKey(plugin, "backbling");
-        this.selfKey = new NamespacedKey(plugin, "backbling_self");
     }
 
     /** Reads cosmetics.yml. Returns a problem message, or null. */
@@ -149,7 +147,7 @@ public final class Cosmetics implements Listener, CommandExecutor {
      */
     void fastTurn(Player p, float head) {
         PacketBackBling b = packets.get(p.getUniqueId());
-        if (b == null || !seesOwn(p)) {
+        if (b == null) {
             return;
         }
         float body = Float.isNaN(b.selfYaw) ? b.lastYaw : b.selfYaw;
@@ -326,9 +324,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
                 remove(p.getUniqueId());
                 d = spawn(at, c);
                 shown.put(p.getUniqueId(), d);
-                if (!seesOwn(p)) {
-                    p.hideEntity(plugin, d);
-                }
                 shownId.put(p.getUniqueId(), id);
             } else {
                 d.teleport(at);
@@ -348,40 +343,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
 
     private List<Player> viewers(Player wearer) {
         List<Player> out = new ArrayList<Player>(wearer.getTrackedBy());
-        if (seesOwn(wearer)) {
-            out.add(wearer);
-        }
+        out.add(wearer);
         return out;
-    }
-
-    // ------------------------------------------------------------------ seeing your own back bling (2.31.4)
-    // A back bling can't be glued to the body on a vanilla client: the server can only turn it after the player's
-    // turn arrives, so on fast turns it swings into the wearer's own view. Other players never see that (they get
-    // body and back bling together). Owner: hide it from the wearer by default; a menu button turns it on (F5).
-
-    boolean seesOwn(Player p) {
-        Byte v = p.getPersistentDataContainer().get(selfKey, PersistentDataType.BYTE);
-        return v == null ? config.getBoolean("show-own-default", false) : v == 1;
-    }
-
-    private void setSeesOwn(Player p, boolean on) {
-        p.getPersistentDataContainer().set(selfKey, PersistentDataType.BYTE, (byte) (on ? 1 : 0));
-        PacketBackBling b = packets.get(p.getUniqueId());
-        if (b != null) {
-            if (on) {
-                b.show(p, p);
-            } else {
-                b.hide(p);
-            }
-        }
-        ItemDisplay d = shown.get(p.getUniqueId());
-        if (d != null && d.isValid()) {
-            if (on) {
-                p.showEntity(plugin, d);
-            } else {
-                p.hideEntity(plugin, d);
-            }
-        }
     }
 
     private void tickPacket(Player p, String id, ConfigurationSection c) {
@@ -610,7 +573,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
     private static final class Holder implements InventoryHolder {
         Inventory inventory;
         int removeSlot;
-        int selfSlot = -1;
         int backSlot = -1;
         String tab;
         final Map<Integer, String> tabSlots = new java.util.HashMap<Integer, String>();
@@ -674,7 +636,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
         int rows = Math.max(1, Math.min(5, (shown + 6) / 7));
         int size = 9 * (rows + 1);
         h.removeSlot = size - 5;
-        h.selfSlot = size - 1;   // bottom right: see your own back bling on/off
         // back button (bottom left): goes to the server menu by default (cosmetics.yml menu.back)
         h.backSlot = config.getBoolean("menu.back.enabled", true) ? size - 9 : -1;
         if (tabs.size() > 1) {
@@ -742,16 +703,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
         nm.setDisplayName(Text.color("&cRemove back bling"));
         none.setItemMeta(nm);
         inv.setItem(h.removeSlot, none);
-        if (h.selfSlot >= 0) {
-            boolean own = seesOwn(p);
-            ItemStack eye = new ItemStack(own ? Material.ENDER_EYE : Material.ENDER_PEARL);
-            ItemMeta em = eye.getItemMeta();
-            em.setDisplayName(Text.color(own ? "&aSee your own back bling: ON" : "&7See your own back bling: OFF"));
-            em.setLore(java.util.Arrays.asList(Text.color("&7Others always see it. Turn this on"),
-                    Text.color("&7to see it yourself in third person (F5)."), "", Text.color("&eClick to turn " + (own ? "off" : "on"))));
-            eye.setItemMeta(em);
-            inv.setItem(h.selfSlot, eye);
-        }
         for (Map.Entry<Integer, String> ts : h.tabSlots.entrySet()) {
             String tid = ts.getValue();
             String path = "menu.tabs." + tid + ".";
@@ -867,14 +818,6 @@ public final class Cosmetics implements Listener, CommandExecutor {
             if (!tid.equals(h.tab) && Feedback.page(p)) {
                 p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.2f);
                 open(p, tid);
-            }
-            return;
-        }
-        if (slot == h.selfSlot) {
-            if (Feedback.page(p)) {
-                setSeesOwn(p, !seesOwn(p));
-                p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.0f);
-                fill(p, h);
             }
             return;
         }

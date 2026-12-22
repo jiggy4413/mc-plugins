@@ -274,9 +274,6 @@ back-blings:
 back-offset: 0.32
 back-height: 1.32
 rider-up: -0.7
-# Players don't see their OWN back bling unless they turn it on in /cosmetics (bottom right button);
-# on fast turns it can't keep up on the wearer's own screen. Others always see it.
-show-own-default: false
 # lower the back bling this much while sneaking
 sneak-drop: 0.18
 
