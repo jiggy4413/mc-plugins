@@ -27,6 +27,16 @@ menu:
     material: ARROW
     name: "&7Back"
     command: "menu"
+  # Tabs at the bottom of the menu, in this order. Each back bling picks its tab with `tab:` (no tab = the first one).
+  tabs:
+    special:
+      name: "&b&lSpecial Cosmetics"
+      icon: NETHER_STAR
+      lore: ["&7Limited back blings from", "&7special crates like the Winter Crate."]
+    cosmetics:
+      name: "&d&lCosmetics Crate"
+      icon: ARMOR_STAND
+      lore: ["&7Year-round back blings from", "&7the Cosmetics Crate."]
 
 back-blings:
   # ---- WINTER ---- #
@@ -181,71 +191,85 @@ back-blings:
     name: "&f&lAngelic Wings"
     item-model: "classicprison:angelicwings_backbling"
     lore: ["&7Tall feathered wings of an angel.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 3.0
   demonicwings:
     name: "&8&lDemonic Wings"
     item-model: "classicprison:demonicwings_backbling"
     lore: ["&7Pitch-black wings of a demon.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 2.3
   vinewings:
     name: "&a&lVine Wings"
     item-model: "classicprison:vinewings_backbling"
     lore: ["&7Living vines curling out from your back.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 2.3
   cloudwings:
     name: "&b&lCloud Wings"
     item-model: "classicprison:cloudwings_backbling"
     lore: ["&7Wings made of soft white clouds.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 2.3
   phoenixwings:
     name: "&c&lPhoenix Wings"
     item-model: "classicprison:phoenixwings_backbling"
     lore: ["&7Blazing wings of a phoenix.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 3.0
   crystalwings:
     name: "&d&lCrystal Wings"
     item-model: "classicprison:crystalwings_backbling"
     lore: ["&7Wings of glowing amethyst shards.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 2.1
   butterflywings:
     name: "&9&lButterfly Wings"
     item-model: "classicprison:butterflywings_backbling"
     lore: ["&7Bright blue butterfly wings.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.6
   haloring:
     name: "&e&lHalo Ring"
     item-model: "classicprison:haloring_backbling"
     lore: ["&7A golden halo with a soft glow.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.2
   shadowcape:
     name: "&5&lShadow Cape"
     item-model: "classicprison:shadowcape_backbling"
     lore: ["&7A tattered cloak fading into smoke.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.0
   lightningbolt:
     name: "&e&lLightning Bolt"
     item-model: "classicprison:lightningbolt_backbling"
     lore: ["&7A giant bolt of lightning.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.3
   battleaxe:
     name: "&7&lBattle Axe"
     item-model: "classicprison:battleaxe_backbling"
     lore: ["&7A double-sided battle axe slung across your back.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.6
   explorerbackpack:
     name: "&6&lExplorer Backpack"
     item-model: "classicprison:explorerbackpack_backbling"
     lore: ["&7A leather pack with a bedroll and a lantern.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.0
   treasurechest:
     name: "&6&lTreasure Chest"
     item-model: "classicprison:treasurechest_backbling"
     lore: ["&7A chest full of gold, carried on your back.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.0
   jetpack:
     name: "&c&lJetpack"
     item-model: "classicprison:jetpack_backbling"
     lore: ["&7Twin rocket tanks with flames.", "", "&7A Cosmetics Crate exclusive."]
+    tab: cosmetics
     size: 1.0
 
 

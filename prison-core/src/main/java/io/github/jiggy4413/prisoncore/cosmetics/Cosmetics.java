@@ -537,6 +537,8 @@ public final class Cosmetics implements Listener, CommandExecutor {
         Inventory inventory;
         int removeSlot;
         int backSlot = -1;
+        String tab;
+        final Map<Integer, String> tabSlots = new java.util.HashMap<Integer, String>();
         final List<String> slots = new ArrayList<String>();
 
         @Override
@@ -551,19 +553,61 @@ public final class Cosmetics implements Listener, CommandExecutor {
             sender.sendMessage("Only players can use this.");
             return true;
         }
-        open((Player) sender);
+        open((Player) sender, null);
         return true;
     }
 
-    private void open(Player p) {
+    // ------------------------------------------------------------------ tabs (2.30.0)
+    // Each back bling has `tab:` in cosmetics.yml (default "special"); menu.tabs lists the tabs in order. The owner's
+    // split: Special (limited crates like Winter) and Cosmetics (the year-round Cosmetics Crate).
+
+    private List<String> tabs() {
+        List<String> out = new ArrayList<String>();
+        ConfigurationSection s = config.getConfigurationSection("menu.tabs");
+        if (s != null) {
+            out.addAll(s.getKeys(false));
+        }
+        if (out.isEmpty()) {
+            out.add("special");
+            out.add("cosmetics");
+        }
+        return out;
+    }
+
+    private String tabOf(ConfigurationSection c) {
+        return c.getString("tab", tabs().get(0)).toLowerCase(Locale.ROOT);
+    }
+
+    /** The back blings in one tab, in cosmetics.yml order (only owned ones when menu.locked is hide). */
+    private List<String> inTab(Player p, String tab) {
+        Set<String> mine = owned(p);
+        List<String> out = new ArrayList<String>();
+        for (Map.Entry<String, ConfigurationSection> e : backBlings.entrySet()) {
+            if (tabOf(e.getValue()).equals(tab) && (!hideLocked() || mine.contains(e.getKey()))) {
+                out.add(e.getKey());
+            }
+        }
+        return out;
+    }
+
+    private void open(Player p, String tab) {
         Holder h = new Holder();
-        // one row of 7 per 7 back blings, between a border row on top and the remove button row below
-        int shown = hideLocked() ? owned(p).size() : backBlings.size();
-        int rows = Math.max(1, Math.min(4, (shown + 6) / 7));
-        int size = 9 * (rows + 2);
+        List<String> tabs = tabs();
+        h.tab = tab != null && tabs.contains(tab) ? tab : tabs.get(0);
+        // up to 5 rows of 7 back blings, then the bottom row: Back, tab buttons, Remove
+        int shown = inTab(p, h.tab).size();
+        int rows = Math.max(1, Math.min(5, (shown + 6) / 7));
+        int size = 9 * (rows + 1);
         h.removeSlot = size - 5;
         // back button (bottom left): goes to the server menu by default (cosmetics.yml menu.back)
         h.backSlot = config.getBoolean("menu.back.enabled", true) ? size - 9 : -1;
+        if (tabs.size() > 1) {
+            int[] spots = tabs.size() == 2 ? new int[] {size - 7, size - 3}
+                    : new int[] {size - 8, size - 7, size - 6, size - 4, size - 3, size - 2};
+            for (int i = 0; i < Math.min(tabs.size(), spots.length); i++) {
+                h.tabSlots.put(spots[i], tabs.get(i));
+            }
+        }
         Inventory inv = Bukkit.createInventory(h, size, Text.color(p, config.getString("menu.title", "&8Cosmetics")));
         h.inventory = inv;
         fill(p, h);
@@ -584,23 +628,20 @@ public final class Cosmetics implements Listener, CommandExecutor {
         }
         Set<String> mine = owned(p);
         String wearing = worn(p);
-        int rows = inv.getSize() / 9 - 2;
+        int rows = inv.getSize() / 9 - 1;
         int[] layout = new int[rows * 7];
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < 7; c++) {
-                layout[r * 7 + c] = 9 * (r + 1) + 1 + c;
+                layout[r * 7 + c] = 9 * r + 1 + c;
             }
         }
         int n = 0;
-        for (Map.Entry<String, ConfigurationSection> e : backBlings.entrySet()) {
+        for (String id : inTab(p, h.tab)) {
             if (n >= layout.length) {
                 break;
             }
-            String id = e.getKey();
+            Map.Entry<String, ConfigurationSection> e = new java.util.AbstractMap.SimpleEntry<String, ConfigurationSection>(id, backBlings.get(id));
             boolean have = mine.contains(id);
-            if (!have && hideLocked()) {
-                continue;                                   // locked ones aren't shown at all
-            }
             boolean mystery = !have && "mystery".equalsIgnoreCase(config.getString("menu.locked", "mystery"));
             ItemStack it = mystery ? mysteryIcon(p) : icon(e.getValue(), true);
             ItemMeta m = it.getItemMeta();
@@ -625,6 +666,37 @@ public final class Cosmetics implements Listener, CommandExecutor {
         nm.setDisplayName(Text.color("&cRemove back bling"));
         none.setItemMeta(nm);
         inv.setItem(h.removeSlot, none);
+        for (Map.Entry<Integer, String> ts : h.tabSlots.entrySet()) {
+            String tid = ts.getValue();
+            String path = "menu.tabs." + tid + ".";
+            Material tm = Material.matchMaterial(config.getString(path + "icon", tid.equals("special") ? "NETHER_STAR" : "ARMOR_STAND"));
+            ItemStack tb = new ItemStack(tm == null || !tm.isItem() ? Material.PAPER : tm);
+            ItemMeta tmeta = tb.getItemMeta();
+            tmeta.setDisplayName(Text.color(p, config.getString(path + "name", tid)));
+            List<String> tl = new ArrayList<String>();
+            for (String line : config.getStringList(path + "lore")) {
+                tl.add(Text.color(p, line));
+            }
+            int have = 0, all = 0;
+            for (Map.Entry<String, ConfigurationSection> e : backBlings.entrySet()) {
+                if (tabOf(e.getValue()).equals(tid)) {
+                    all++;
+                    if (mine.contains(e.getKey())) {
+                        have++;
+                    }
+                }
+            }
+            tl.add(Text.color("&7Unlocked: &f" + have + "/" + all));
+            tl.add("");
+            tl.add(Text.color(tid.equals(h.tab) ? "&a&lVIEWING" : "&eClick to view"));
+            tmeta.setLore(tl);
+            if (tid.equals(h.tab)) {
+                tmeta.setEnchantmentGlintOverride(true);
+            }
+            tmeta.addItemFlags(ItemFlag.values());
+            tb.setItemMeta(tmeta);
+            inv.setItem(ts.getKey(), tb);
+        }
         if (h.backSlot >= 0) {
             Material bm = Material.matchMaterial(config.getString("menu.back.material", "ARROW"));
             ItemStack back = new ItemStack(bm == null ? Material.ARROW : bm);
@@ -701,6 +773,14 @@ public final class Cosmetics implements Listener, CommandExecutor {
                         who.performCommand(cmd);
                     }
                 });
+            }
+            return;
+        }
+        if (h.tabSlots.containsKey(slot)) {
+            String tid = h.tabSlots.get(slot);
+            if (!tid.equals(h.tab) && Feedback.page(p)) {
+                p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.2f);
+                open(p, tid);
             }
             return;
         }

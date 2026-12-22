@@ -251,3 +251,6 @@ the "Latest build" release. See README.md for commands and setup.
   over 3 rounds): concepts/weapons/cosmetics.py / cosmetics2.py / cosmetics3.py, sheet concepts/cosmetics-collection-final.png.
   Owner's notes: angel wings hang tall and spread a little (reference pic), phoenix wide not tall, demonic all black,
   one big lightning bolt with no border, double-sided battle axe. Sizes in cosmetics.yml: angel/phoenix 3.0 ... 3D 1.0-1.6.
+- Cosmetics menu tabs (PrisonCore 2.30.0, owner): bottom row = Back, tab buttons, Remove; up to 5 rows of 7 per tab.
+  cosmetics.yml `menu.tabs` (order = buttons; default special + cosmetics) and per back bling `tab:` (missing = first
+  tab). Special = limited crates (Winter, Valentines, Mythological...), Cosmetics = the year-round Cosmetics Crate.
