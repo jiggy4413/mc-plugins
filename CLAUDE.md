@@ -278,3 +278,10 @@ the "Latest build" release. See README.md for commands and setup.
   the outside, a lower layered plate, front/back lips, gold rivets), NOTHING over the neck/torso, and a purple cape
   x 3..13 (torso 4..12) with gold side trim, gold top band + embroidered dots, folds and a pointed gold hem, held by
   gold clasps. Preview renderer with a depth buffer: `cape_preview.py` -> concepts/shadowcape-preview.png.
+- Shadow Cape REMOVED by the owner (Dec 21 2026): out of the pack, cosmetics.yml and CosmeticsCrate.crate (13 rewards
+  now). cape_model.py / cape_preview.py stay as concepts. build_pack.py doesn't clean dist/, so delete removed files
+  from dist/ClassicPrison-1.21.4/ by hand or they stay in the zip.
+- Own back bling hidden (PrisonCore 2.31.4, owner: on fast turns it swung into his own view; a vanilla client can't
+  glue a display to the body, the server only turns it after the turn arrives). cosmetics.yml `show-own-default: false`;
+  per player toggle in /cosmetics (bottom right, ENDER_EYE/ENDER_PEARL, PDC prisoncore:backbling_self). Others always
+  see it. Packet mode: wearer left out of viewers(); fallback mode: hideEntity.

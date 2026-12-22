@@ -991,14 +991,7 @@ def cape_backbling(bid, img, shoulder_depth):
                'assets', NS, 'items', bid + '_backbling.json')
 
 # 0.355 blocks forward at size 1.1 (back-offset 0.2 + half the body + a little) = 5.2 units
-# Shadow Cape take 4 (owner, knight reference): steel pauldrons on the shoulders + a purple cape a little wider
-# than the torso. Built in body coordinates (concepts/weapons/cape_model.py): cosmetics.yml size 1.0,
-# back-offset 0, raise -0.32.
-import cape_model as CAPE  # noqa: E402
-CAPE.texture().save(p('assets', NS, 'textures', 'item', 'backbling', 'shadowcape.png'))
-write_json(CAPE.model_json(f'{NS}:item/backbling/shadowcape'), 'assets', NS, 'models', 'item', 'backbling', 'shadowcape.json')
-write_json({'model': {'type': 'minecraft:model', 'model': f'{NS}:item/backbling/shadowcape'}},
-           'assets', NS, 'items', 'shadowcape_backbling.json')
+# (Shadow Cape removed by the owner, Dec 21 2026)
 
 for bid, (spr, depth) in COSMETIC_3D.items():
     print(f'  3D back bling {bid}: {extruded_backbling(bid, spr, depth)} boxes')

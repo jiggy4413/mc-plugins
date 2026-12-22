@@ -236,17 +236,6 @@ back-blings:
     lore: ["&7A golden halo with a soft glow.", "", "&7A Cosmetics Crate exclusive."]
     tab: cosmetics
     size: 1.2
-  shadowcape:
-    name: "&5&lShadow Cape"
-    item-model: "classicprison:shadowcape_backbling"
-    lore: ["&7A royal purple cape with steel pauldrons.", "", "&7A Cosmetics Crate exclusive."]
-    tab: cosmetics
-    # built around the body: steel pauldrons sit on the shoulders, the cape hangs behind
-    # (keep size 1.0 and back-offset 0; use raise to move it up or down)
-    size: 1.0
-    raise: -0.32
-    back-offset: 0.0
-    # flip: true   # only if the shoulder layer ever points away from the body instead of over the shoulders
   lightningbolt:
     name: "&e&lLightning Bolt"
     item-model: "classicprison:lightningbolt_backbling"
@@ -285,6 +274,9 @@ back-blings:
 back-offset: 0.32
 back-height: 1.32
 rider-up: -0.7
+# Players don't see their OWN back bling unless they turn it on in /cosmetics (bottom right button);
+# on fast turns it can't keep up on the wearer's own screen. Others always see it.
+show-own-default: false
 # lower the back bling this much while sneaking
 sneak-drop: 0.18
 
