@@ -53,18 +53,18 @@ def angelic():
     ramp_pair(s, 'c', (255, 255, 255), (0, 22, 64))
     C = 64
     for side in (-1, 1):
-        A = arm(C, side, [(9, 42), (12, 20), (20, 9), (29, 12), (34, 24)])
+        A = arm(C, side, [(9, 42), (14, 20), (24, 9), (35, 13), (42, 26)])
         ang = lambda deg: mirror_ang(math.radians(deg), side)
         for i in range(10):                                         # long feathers, outer ones longest
             u = i / 9
             x, y = at(A, .45 + .55 * u)
-            feather(s, (x, y), ang(97 - 6 * u), 62 + 26 * u, 4.2, f'p{i % 2}')
+            feather(s, (x, y), ang(92 - 16 * u), 62 + 26 * u, 4.4, f'p{i % 2}')
         for i in range(11):                                         # middle layer
             u = i / 10
             x, y = at(A, .02 + .8 * u)
-            feather(s, (x, y + 3), ang(100 - 6 * u), 36 + 14 * u, 3.8, f'q{i % 2}')
+            feather(s, (x, y + 3), ang(96 - 14 * u), 36 + 14 * u, 3.9, f'q{i % 2}')
         for row in range(5, -1, -1):                                # scale feathers, lower rows first
-            n = 11 - row
+            n = 13 - row
             for i in range(n):
                 u = (i + .5 * (row % 2)) / n
                 x, y = at(A, .03 + .9 * u)
@@ -73,10 +73,10 @@ def angelic():
 
 
 def phoenix():
-    """Phoenix wings like the owner's reference: wings raised up and out, a spray of long crimson feathers
-    from the hand pointing up and out, secondaries sweeping down, layers of shorter feathers over the arm,
-    every feather fading from dark red at the base to orange and yellow at the tip."""
-    s = Sprite(OUT, 128)
+    """Phoenix wings like the owner's reference, spread wide (owner: wider, less tall): a spray of long crimson
+    feathers from the hand pointing out and a little up, secondaries sweeping down and out, layers of shorter
+    feathers over the arm, every feather fading from dark red at the base to orange and yellow at the tip."""
+    s = Sprite(OUT, 160)
     for i, (hi, mid, lo) in enumerate((((232, 66, 50), (196, 36, 34), (122, 14, 22)),
                                        ((220, 56, 46), (178, 28, 30), (106, 10, 18)))):
         s.ramp(f'r{i}', hi, mid, lo)
@@ -87,7 +87,7 @@ def phoenix():
                                        ((255, 204, 110), (250, 154, 64), (224, 100, 42)))):
         s.ramp(f'o{i}', hi, mid, lo)
     s.ramp('y', (255, 244, 170), (255, 220, 110), (250, 180, 70))
-    C = 64
+    C = 80
 
     def flame_feather(base, d, L, w, k, dark=False, tips=True):
         feather(s, base, d, L, w, f'{"d" if dark else "r"}{k % 2}')
@@ -96,24 +96,24 @@ def phoenix():
             feather(s, (base[0] + math.cos(d) * L * .86, base[1] + math.sin(d) * L * .86), d, L * .16, w * .6, 'y')
 
     for side in (-1, 1):
-        A = arm(C, side, [(6, 82), (14, 72), (22, 60), (29, 48)])
+        A = arm(C, side, [(6, 82), (17, 76), (27, 69), (36, 63)])
         ang = lambda deg: mirror_ang(math.radians(deg), side)
         for i in range(9):                                          # secondaries sweeping down and out
             u = i / 8
             x, y = at(A, .05 + .5 * u)
-            flame_feather((x, y), ang(98 - 52 * u), 30 + 6 * u, 3.2, i)
+            flame_feather((x, y), ang(90 - 55 * u), 28 + 6 * u, 3.2, i)
         for i in range(10):                                         # primaries spraying up and out from the hand
             u = i / 9
             x, y = at(A, .5 + .5 * u)
-            flame_feather((x, y), ang(22 - 86 * u), 34 + 14 * u, 3.4, i)
+            flame_feather((x, y), ang(28 - 66 * u), 36 + 12 * u, 3.4, i)
         for i in range(14):                                         # shorter layer over the arm (darker)
             u = i / 13
             x, y = at(A, .02 + .96 * u)
-            flame_feather((x, y), ang(85 - 125 * u ** 1.2), 18, 3.0, i, dark=True, tips=False)
+            flame_feather((x, y), ang(80 - 105 * u ** 1.2), 18, 3.0, i, dark=True, tips=False)
         for i in range(12):                                         # small top layer
             u = i / 11
             x, y = at(A, .04 + .92 * u)
-            flame_feather((x, y), ang(80 - 115 * u ** 1.2), 10, 2.6, i + 1, tips=False)
+            flame_feather((x, y), ang(75 - 95 * u ** 1.2), 10, 2.6, i + 1, tips=False)
         s.path(A, 1.6, 'd0')
     return s
 
@@ -136,7 +136,8 @@ def axe():
     s.disc((6, 45), 2.0, 'steel')                           # pommel
     s.poly([P(-4, 1), P(4, 1), P(8, 12), P(0, 14), P(-8, 12)], 'steel')    # broad blade
     s.path([P(8, 12), P(4, 13.6), P(0, 14), P(-4, 13.6), P(-8, 12)], .7, 'edge')
-    s.poly([P(-2, -1), P(2, -1), P(0, -7)], 'steel')        # back spike
+    s.poly([P(-4, -1), P(4, -1), P(8, -12), P(0, -14), P(-8, -12)], 'steel')   # second blade (double-sided)
+    s.path([P(8, -12), P(4, -13.6), P(0, -14), P(-4, -13.6), P(-8, -12)], .7, 'edge')
     s.disc(P(0, 0), 2.2, 'wrap')                            # binding
     return s
 
@@ -160,14 +161,14 @@ def no_border(img):
 
 
 ITEMS = [("Angelic Wings", lambda: angelic().image(), "128px"),
-         ("Phoenix Wings", lambda: phoenix().image(), "128px"),
-         ("Battle Axe (3D model, new)", lambda: axe().image(), "48px, diagonal on the back"),
+         ("Phoenix Wings", lambda: phoenix().image(), "160px wide, same height"),
+         ("Battle Axe (3D model, double-sided)", lambda: axe().image(), "48px, diagonal on the back"),
          ("Lightning Bolt (no border)", lambda: no_border(bolt().image()), "48px")]
 
 
 def sheet(path):
     S = 3
-    cell = 128 * S
+    cell = 160 * S
     cw, ch = cell + 40, cell + 80
     out = Image.new('RGBA', (2 * cw + 40, 2 * ch + 110), (28, 30, 40, 255))
     d = ImageDraw.Draw(out)
