@@ -243,3 +243,11 @@ the "Latest build" release. See README.md for commands and setup.
   TextDisplay rider via PacketEvents, not shown to the wearer, hidden when invisible/spectator; per-player /crew tag
   off, config nametag.enabled. Fake riders share `util/ClientPassengers` (back bling + crew tag: set-passengers
   sends the full list). Server menu: Crew button replaced Vote (slot 16, `crew`). Players need "crew" in PlHide.
+- Cosmetics Crate (Dec 21 2026, year round, `server-configs/crates/CosmeticsCrate.crate`, all chances 10): 14 back blings,
+  ids angelicwings, demonicwings, vinewings, cloudwings, phoenixwings, crystalwings, butterflywings, haloring,
+  shadowcape, lightningbolt (flat) + battleaxe, explorerbackpack, treasurechest, jetpack (3D: `extruded_backbling()` in
+  build_pack.py cuts the sprite into per-row boxes with a thickness per material, centred on the flat plane, max ~4
+  units so they don't sink into the back). Rewards run `prisoncore cosmetic unlock {name} <id>`. Art (owner-approved
+  over 3 rounds): concepts/weapons/cosmetics.py / cosmetics2.py / cosmetics3.py, sheet concepts/cosmetics-collection-final.png.
+  Owner's notes: angel wings hang tall and spread a little (reference pic), phoenix wide not tall, demonic all black,
+  one big lightning bolt with no border, double-sided battle axe. Sizes in cosmetics.yml: angel/phoenix 3.0 ... 3D 1.0-1.6.

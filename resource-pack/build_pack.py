@@ -888,6 +888,81 @@ flat_backbling('goldfrostwings', FR.gold(FR.backbling_wings().image()))
 flat_backbling('aurorawings', AW.backbling_wings().image())
 flat_backbling('goldaurorawings', AW.gold(AW.backbling_wings()))
 
+# ---------------------------------------------------------------- Cosmetics Crate (year round, Dec 2026)
+# 10 flat back blings + 4 real 3D ones (Battle Axe, Explorer Backpack, Treasure Chest, Jetpack). Art:
+# concepts/weapons/cosmetics.py (round 1), cosmetics2.py (round 2), cosmetics3.py (round 3).
+import cosmetics as CO1  # noqa: E402
+import cosmetics2 as CO2  # noqa: E402
+import cosmetics3 as CO3  # noqa: E402
+
+def extruded_backbling(bid, sprite, depth):
+    """A 3D back bling: every row of the sprite is cut into runs of pixels with the same thickness
+    (depth[material], in model units, 16 = the whole picture's width) and each run becomes a box with the
+    sprite on the front and back and its edge colours on the sides. Thickness is centred on the plane the
+    flat back blings use, and kept small enough not to sink into the player's back."""
+    img = sprite.image()
+    n = img.size[0]
+    img.save(p('assets', NS, 'textures', 'item', 'backbling', bid + '.png'))
+    tex = f'{NS}:item/backbling/{bid}'
+    k = 16.0 / n
+    px_ = img.load()
+    def d_at(x, y):
+        m_ = sprite.mat[y][x]
+        if m_ is not None and m_ in depth:
+            return depth[m_]
+        if px_[x, y][3] == 0:
+            return 0
+        # outline / fixed-colour pixels take the thickest neighbour
+        best = 0
+        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            if 0 <= x + a < n and 0 <= y + b < n:
+                mm = sprite.mat[y + b][x + a]
+                if mm in depth:
+                    best = max(best, depth[mm])
+        return best or min(depth.values())
+    els = []
+    for y in range(n):
+        x = 0
+        while x < n:
+            d = d_at(x, y)
+            if d == 0:
+                x += 1
+                continue
+            x0 = x
+            while x < n and d_at(x, y) == d:
+                x += 1
+            u0, u1, v0, v1 = x0 * k, x * k, y * k, (y + 1) * k
+            els.append({'from': [round(u0, 4), round(16 - v1, 4), round(8 - d / 2, 4)],
+                        'to': [round(u1, 4), round(16 - v0, 4), round(8 + d / 2, 4)],
+                        'faces': {'south': {'uv': [u0, v0, u1, v1], 'texture': '#0'},
+                                  'north': {'uv': [u1, v0, u0, v1], 'texture': '#0'},
+                                  'up': {'uv': [u0, v0, u1, v0 + k], 'texture': '#0'},
+                                  'down': {'uv': [u0, v1 - k, u1, v1], 'texture': '#0'},
+                                  'west': {'uv': [u0, v0, u0 + k, v1], 'texture': '#0'},
+                                  'east': {'uv': [u1 - k, v0, u1, v1], 'texture': '#0'}}})
+    write_json({'textures': {'0': tex, 'particle': tex}, 'gui_light': 'front', 'elements': els,
+                'display': {'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
+                            'gui': {'rotation': [15, -25, 0], 'translation': [0, 0, 0], 'scale': [.9, .9, .9]}}},
+               'assets', NS, 'models', 'item', 'backbling', bid + '.json')
+    write_json({'model': {'type': 'minecraft:model', 'model': f'{NS}:item/backbling/{bid}'}},
+               'assets', NS, 'items', bid + '_backbling.json')
+    return len(els)
+
+for bid, im in (('angelicwings', CO3.angelic().image()), ('demonicwings', CO2.demonic().image()),
+                ('vinewings', CO2.vine().image()), ('cloudwings', CO2.cloud().image()),
+                ('phoenixwings', CO3.phoenix().image()), ('crystalwings', CO1.crystal().image()),
+                ('butterflywings', CO2.butterfly().image()), ('haloring', CO1.halo().image()),
+                ('shadowcape', CO1.cape().image()), ('lightningbolt', CO3.no_border(CO3.bolt().image()))):
+    flat_backbling(bid, im)
+COSMETIC_3D = {
+    'battleaxe': (CO3.axe(), {'wood': 1.2, 'wrap': 1.6, 'steel': 1.0, 'edge': .8}),
+    'explorerbackpack': (CO1.backpack(), {'leather': 3.6, 'dark': 4.0, 'roll': 4.2, 'metal': 1.4, 'lamp': 2.0}),
+    'treasurechest': (CO1.chest(), {'wood': 3.8, 'iron': 4.1, 'gold': 3.4}),
+    'jetpack': (CO1.jetpack(), {'tank': 3.8, 'red': 3.9, 'dark': 3.0, 'fire': 1.0}),
+}
+for bid, (spr, depth) in COSMETIC_3D.items():
+    print(f'  3D back bling {bid}: {extruded_backbling(bid, spr, depth)} boxes')
+
 # ---------------------------------------------------------------- drop-in back blings
 # Any PNG in resource-pack/backblings/ becomes a flat back bling named after the file
 # (backblings/heartballoon.png -> item-model classicprison:heartballoon_backbling).

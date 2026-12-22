@@ -1,0 +1,471 @@
+enabled: true
+cooldown: 0
+obtain-method: STATIC
+display:
+  type: BLOCK
+hologram-offset: 0.0
+auto-close: true
+key:
+  require: true
+  material: TRIPWIRE_HOOK
+  glow: true
+  amount: 1
+  name: '&f[Cosmetics] &6Crate Key'
+  lore:
+  - ''
+  - ''
+  - '&7This key is only usable'
+  - '&7on the &fCosmetics Crate'
+  nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:0b,color:"white",italic:0b,text:"[Cosmetics] "},{bold:0b,color:"gold",italic:0b,text:"Crate Key"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:lore":["","",{extra:[{bold:0b,color:"gray",italic:0b,text:"This key is only usable"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"on the "},{bold:0b,color:"white",italic:0b,text:"Cosmetics Crate"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:tripwire_hook"}'
+  damage: 0
+  commands:
+    left-click-commands: []
+    right-click-commands: []
+    shift-right-click-commands: []
+    shift-left-click-commands: []
+cost: -1
+require-key-or-economy: false
+allow-skip-animation: false
+inventory-name: ''
+open:
+  crate-animation: INV_ROULETTE
+  particles:
+    '-5307273930119402382':
+      type: SPLASH
+      range-x: 1.0
+      range-y: 1.0
+      range-z: 1.0
+      center-x: 0.0
+      center-y: 0.0
+      center-z: 0.0
+      speed: 1.0
+      amount: 5
+      animation: NONE
+      color:
+        enabled: false
+        red: 0
+        green: 0
+        blue: 0
+      redstone-size: 1.0
+  sounds:
+  - entity.experience_orb.pickup, 5.0, 5.0
+  actions:
+  - BROADCAST, &7&lCrates &3&l> &e%player% won %reward% &efrom the &d&lCosmetics Crate&e!
+crate:
+  material: PURPLE_SHULKER_BOX
+  glow: false
+  amount: 1
+  name: CosmeticsCrate
+  nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:["CosmeticsCrate"],text:""},"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers"]}},count:1,id:"minecraft:purple_shulker_box"}'
+  damage: 0
+hologram:
+  lines:
+  - '&f&k&lII &d&lCOSMETICS CRATE &f&k&lII'
+  - '&7&oBack blings, all year round'
+  - '&d&oclassicprisonstore.tebex.io'
+  animation:
+    prefixes: []
+    type: SINGLELINE_CHANGE
+    speed: 20
+  reward-hologram: ''
+  reward-hologram-duration: 60
+  reward-hologram-yoffset: 0.0
+reward-display:
+  type: IN_ORDER_MULTIPAGE
+  require-permission: false
+  custom-multipage-display:
+    nextpageitem: e0
+    items:
+      e0:
+        material: ARROW
+        damage: 0
+        glow: false
+        amount: 1
+        name: '&b&lNext &bPage'
+        nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Next
+          ",underlined:0b},{bold:0b,color:"aqua",italic:0b,text:"Page"}],text:""},"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers"]}},count:1,id:"minecraft:arrow"}'
+        item-flags:
+        - HIDE_ATTRIBUTES
+      e1:
+        material: ARROW
+        damage: 0
+        glow: false
+        amount: 1
+        name: '&b&lPrevious &bPage'
+        nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Previous
+          ",underlined:0b},{bold:0b,color:"aqua",italic:0b,text:"Page"}],text:""},"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers"]}},count:1,id:"minecraft:arrow"}'
+        item-flags:
+        - HIDE_ATTRIBUTES
+    lastpageitem: e1
+play:
+  particles:
+    '-8233695684639850876':
+      type: UNDERWATER
+      range-x: 1.0
+      range-y: 1.0
+      range-z: 1.0
+      center-x: 0.0
+      center-y: 0.0
+      center-z: 0.0
+      speed: 1.0
+      amount: 20
+      animation: NONE
+      color:
+        enabled: false
+        red: 0
+        green: 0
+        blue: 0
+      redstone-size: 1.0
+cooldown-per-location: false
+left-click-key-preview: true
+rewards:
+  AngelicWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} angelicwings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&f&lAngelic Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"white",italic:0b,text:"Angelic Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:angelicwings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:angelicwings_backbling
+  DemonicWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} demonicwings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&8&lDemonic Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"dark_gray",italic:0b,text:"Demonic Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:demonicwings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:demonicwings_backbling
+  VineWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} vinewings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&a&lVine Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"green",italic:0b,text:"Vine Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:vinewings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:vinewings_backbling
+  CloudWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} cloudwings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&b&lCloud Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"aqua",italic:0b,text:"Cloud Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:cloudwings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:cloudwings_backbling
+  PhoenixWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} phoenixwings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&c&lPhoenix Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"red",italic:0b,text:"Phoenix Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:phoenixwings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:phoenixwings_backbling
+  CrystalWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} crystalwings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&d&lCrystal Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"light_purple",italic:0b,text:"Crystal Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:crystalwings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:crystalwings_backbling
+  ButterflyWings_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} butterflywings
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&9&lButterfly Wings Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"blue",italic:0b,text:"Butterfly Wings Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:butterflywings_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:butterflywings_backbling
+  HaloRing_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} haloring
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&e&lHalo Ring Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"yellow",italic:0b,text:"Halo Ring Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:haloring_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:haloring_backbling
+  ShadowCape_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} shadowcape
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&5&lShadow Cape Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"dark_purple",italic:0b,text:"Shadow Cape Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:shadowcape_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:shadowcape_backbling
+  LightningBolt_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} lightningbolt
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&e&lLightning Bolt Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"yellow",italic:0b,text:"Lightning Bolt Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:lightningbolt_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:lightningbolt_backbling
+  BattleAxe_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} battleaxe
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&7&lBattle Axe Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"gray",italic:0b,text:"Battle Axe Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:battleaxe_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:battleaxe_backbling
+  ExplorerBackpack_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} explorerbackpack
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&6&lExplorer Backpack Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"gold",italic:0b,text:"Explorer Backpack Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:explorerbackpack_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:explorerbackpack_backbling
+  TreasureChest_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} treasurechest
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&6&lTreasure Chest Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"gold",italic:0b,text:"Treasure Chest Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:treasurechest_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:treasurechest_backbling
+  Jetpack_BackBling:
+    commands:
+    - prisoncore cosmetic unlock {name} jetpack
+    chance: 10.0
+    repeatChance: 0.0
+    maxRepeat: 1
+    rarity: rare
+    give-display-item:
+      value: false
+      with-lore: false
+      with-name: true
+    display-item:
+      material: PAPER
+      damage: 0
+      glow: true
+      amount: 1
+      name: '&c&lJetpack Back Bling'
+      lore:
+      - '&d&oFound only in the &d&oCosmetics Crate'
+      - '&7-'
+      - '&eChance: &610.0'
+      nbt-tags: '{DataVersion:4671,components:{"minecraft:custom_name":{extra:[{bold:1b,color:"red",italic:0b,text:"Jetpack Back Bling"}],text:""},"minecraft:enchantments":{"minecraft:lure":1},"minecraft:item_model":"classicprison:jetpack_backbling","minecraft:lore":[{extra:[{bold:0b,color:"light_purple",italic:1b,text:"Found only in the "},{bold:0b,color:"light_purple",italic:1b,text:"Cosmetics Crate"}],text:""},{extra:[{bold:0b,color:"gray",italic:0b,text:"-"}],text:""},{extra:[{bold:0b,color:"yellow",italic:0b,text:"Chance: "},{bold:0b,color:"gold",italic:0b,text:"10.0"}],text:""}],"minecraft:tooltip_display":{hidden_components:["minecraft:attribute_modifiers","minecraft:enchantments"]}},count:1,id:"minecraft:paper"}'
+      item-flags:
+      - HIDE_ATTRIBUTES
+      item-model: classicprison:jetpack_backbling
